@@ -340,4 +340,4 @@ Use the [source inventory](INVENTORY.md) to pick a topic, or search **All instru
 4. Check representative behavior: a small edit, a logic change needing tests, an expensive-test decision, a performance request, and an explicitly rigorous long-running task.
 5. Show the resulting diff and proof before reporting the revision complete. Publish or install it only under the applicable authorization.
 
-Snapshot: Kishu 0.1.8; source-content SHA-256 6102ded6cd2bab249b5c98b6bc166d0150a3a5d557b057f0a4a47927f20d1184; pstack 21fd23b108e61ccfbc99f48a07a3168dbec8e052. Kishu links open current main; exact captured text and hashes are retained in the review. Impeccable and the ADHD communication policy are outside this review.
+Snapshot: Kishu 0.1.8; source-content SHA-256 49388c68953d5a691a7d6b090dfd0e1f398e2576bbb657561016130948cef2b8; pstack 21fd23b108e61ccfbc99f48a07a3168dbec8e052. Kishu links open current main; exact captured text and hashes are retained in the review. Impeccable and the ADHD communication policy are outside this review.
