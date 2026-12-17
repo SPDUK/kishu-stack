@@ -13,19 +13,61 @@ let state = createBooking();
 let filters = { category: "all", date: "all" };
 let feedback = "";
 
+const photo = document.querySelector("#gallery-photo");
+const photoTitle = document.querySelector("#photo-title");
+const photoIndex = document.querySelector("#photo-index");
+const photoControls = document.querySelector(".photo-controls");
+const photos = [{ image: photo.src, alt: photo.alt, title: photoTitle.textContent }, ...WORKSHOPS];
+let currentPhoto = 0;
+
+function showPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+  const { image, alt, title } = photos[currentPhoto];
+  photo.src = image;
+  photo.alt = alt;
+  photoTitle.textContent = title;
+  photoIndex.textContent = `${String(currentPhoto + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+}
+
+photoControls.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-step]");
+  if (button) showPhoto(currentPhoto + Number(button.dataset.step));
+});
+photoControls.hidden = false;
+showPhoto(0);
+
 function renderWorkshops() {
   const visible = filterWorkshops(filters);
   filterStatus.textContent = `${visible.length} ${visible.length === 1 ? "workshop" : "workshops"} shown.`;
   if (!visible.length) {
-    list.innerHTML = '<div class="empty-results"><h3>A different kind of pause?</h3><p>No workshops match this type and date. Try another date or see everything on the table.</p><button class="text-button" type="button" data-reset-filters>Show all workshops</button></div>';
+    list.innerHTML = '<div class="empty-results"><h3>No workshops found</h3><p>Try a different date or clear both filters.</p><button class="text-button" type="button" data-reset-filters>Show all workshops</button></div>';
     return;
   }
   list.innerHTML = visible.map((workshop) => {
     const sessions = sessionsFor(workshop.id).filter((session) => filters.date === "all" || session.date === filters.date);
     const available = sessions.filter((session) => session.seats > 0);
     const selected = state.workshopId === workshop.id;
-    const availability = !available.length ? '<span class="sold-out-note">This date is sold out · try another</span>' : `${available.length} ${available.length === 1 ? "session" : "sessions"} available in November`;
-    return `<article class="workshop${selected ? " is-selected" : ""}" aria-labelledby="${workshop.id}-title"><img class="workshop-photo" src="${workshop.image}" width="600" height="400" alt="${workshop.alt}" loading="lazy" /><div class="workshop-content"><h3 id="${workshop.id}-title">${workshop.title}</h3><p class="workshop-meta"><span>${workshop.category} workshop</span><span>${workshop.duration}</span></p><p class="workshop-description">${workshop.description}</p><div class="workshop-bottom"><p class="workshop-price">${formatMoney(workshop.price)} <small>/ person</small></p><button class="choose-workshop" type="button" data-workshop="${workshop.id}" aria-label="${selected ? "Change dates for" : "Choose dates for"} ${workshop.title}" aria-controls="reservation"><span>${selected ? "Your workshop" : "Choose dates"}</span>${selected ? check : arrow}</button></div><p class="row-availability">${availability}</p></div></article>`;
+    const availability = !available.length
+      ? '<span class="sold-out-note">Sold out on this date</span>'
+      : filters.date === "all"
+        ? `${available.length} ${available.length === 1 ? "date" : "dates"} available`
+        : `${available[0].seats} places left`;
+    const action = selected ? "Edit dates" : available.length ? "Choose dates" : "Other dates";
+    return `
+      <article class="workshop${selected ? " is-selected" : ""}" aria-labelledby="${workshop.id}-title">
+        <img class="workshop-photo" src="${workshop.image}" width="1536" height="1024" alt="${workshop.alt}" loading="lazy" />
+        <div class="workshop-content">
+          <h3 id="${workshop.id}-title">${workshop.title}</h3>
+          <p class="workshop-meta"><span>${workshop.duration}</span><span>${availability}</span></p>
+          <p class="workshop-description">${workshop.description}</p>
+        </div>
+        <div class="workshop-bottom">
+          <p class="workshop-price">${formatMoney(workshop.price)} <small>/ person</small></p>
+          <button class="choose-workshop" type="button" data-workshop="${workshop.id}" aria-label="${action} for ${workshop.title}" aria-controls="reservation">
+            <span>${action}</span>${selected ? check : arrow}
+          </button>
+        </div>
+      </article>`;
   }).join("");
 }
 
@@ -34,29 +76,98 @@ function bookingErrorMarkup() {
 }
 
 function summaryMarkup(summary) {
-  return `<dl class="summary-list"><div><dt>Workshop</dt><dd>${summary.workshop.title}</dd></div><div><dt>Your session · November 2026</dt><dd class="summary-date">${formatDate(summary.session.date, true)}<br />${summary.session.time}</dd></div><div><dt>Participants</dt><dd>${summary.participants} ${summary.participants === 1 ? "person" : "people"} × ${formatMoney(summary.workshop.price)}</dd></div></dl><div class="booking-total"><span>Total · USD</span><strong>${formatMoney(summary.total)}</strong></div><p class="total-detail">Materials included. No added fees.</p>`;
+  return `<dl class="summary-list"><div><dt>Workshop</dt><dd>${summary.workshop.title}</dd></div><div><dt>Your session</dt><dd class="summary-date">${formatDate(summary.session.date, true)}, 2026<br />${summary.session.time}</dd></div><div><dt>Participants</dt><dd>${summary.participants} ${summary.participants === 1 ? "person" : "people"} × ${formatMoney(summary.workshop.price)}</dd></div></dl><div class="booking-total"><span>Total · USD</span><strong>${formatMoney(summary.total)}</strong></div><p class="total-detail">Materials included. No added fees.</p>`;
 }
 
 function renderReservation() {
   if (!state.workshopId) {
-    reservation.innerHTML = `<div class="booking-empty">${sun}<h3 id="booking-title" tabindex="-1">A little space,<br />just for you.</h3><p>Choose a workshop, find a date, and make room for something good.</p><p class="booking-bottom-note">This is a working demo for a fictional studio. No payment or reservation is sent.</p></div>`;
+    reservation.innerHTML = `<div class="booking-empty">${sun}<h3 id="booking-title" tabindex="-1">A little space,<br />just for you.</h3><p>Choose dates for a workshop to see session times, spaces left and your total.</p></div>`;
     return;
   }
   const workshop = WORKSHOPS.find((entry) => entry.id === state.workshopId);
-  if (state.stage === "review") {
-    const summary = bookingSummary(state);
-    reservation.innerHTML = `<h3 id="booking-title" tabindex="-1">Your time,<br />well spent.</h3><p class="booking-step">Review your demo booking</p>${summaryMarkup(summary)}<p class="review-intro">Looking good? Confirm below to try the final step.</p>${bookingErrorMarkup()}<button class="button button-cream booking-primary" type="button" data-action="confirm">Confirm demo booking ${arrow}</button><button class="booking-secondary" type="button" data-action="edit">Modify booking</button><p class="booking-bottom-note">Demo booking — no payment or reservation is sent.</p>`;
-    return;
-  }
-  if (state.stage === "confirmed") {
-    const summary = bookingSummary(state);
-    reservation.innerHTML = `<div class="confirmation-mark">${check}</div><h3 id="booking-title" tabindex="-1">A morning,<br />made.</h3><p class="review-intro">Your demo booking is complete.</p>${summaryMarkup(summary)}<p class="confirmation-note">Nothing has been reserved. No payment was taken. Your choices stay only on this page.</p><div class="confirmation-actions"><button class="button button-cream booking-primary" type="button" data-action="reset">Try another workshop ${arrow}</button><button class="booking-secondary" type="button" data-action="edit">Modify booking</button></div>${bookingErrorMarkup()}`;
+  if (state.stage === "review" || state.stage === "confirmed") {
+    const confirmed = state.stage === "confirmed";
+    reservation.innerHTML = `
+      ${confirmed ? `<div class="confirmation-mark">${check}</div>` : ""}
+      <h3 id="booking-title" tabindex="-1">${confirmed ? "Demo complete" : "Review your booking"}</h3>
+      ${confirmed ? '<p class="review-intro">No reservation or payment was made.</p>' : ""}
+      ${summaryMarkup(bookingSummary(state))}
+      ${bookingErrorMarkup()}
+      <button class="button button-cream booking-primary" type="button" data-action="${confirmed ? "reset" : "confirm"}">
+        ${confirmed ? "Try another workshop" : "Confirm demo booking"} ${arrow}
+      </button>
+      <button class="booking-secondary" type="button" data-action="edit">Modify booking</button>`;
     return;
   }
   const session = SESSIONS.find((entry) => entry.id === state.sessionId);
   const limit = participantLimit(session);
-  const total = workshop.price * state.participants;
-  reservation.innerHTML = `<h3 id="booking-title" tabindex="-1">${workshop.title}</h3><p class="booking-workshop-price">${formatMoney(workshop.price)} per person · ${workshop.duration}</p><form id="booking-form" novalidate><fieldset class="booking-sessions" aria-describedby="booking-feedback"><legend>Choose your session</legend>${sessionsFor(workshop.id).map((entry) => `<label class="session"><input type="radio" name="session" id="session-${entry.id}" value="${entry.id}" ${entry.id === state.sessionId ? "checked" : ""} ${entry.seats === 0 ? "disabled" : ""} /><span class="session-label"><span class="radio-circle" aria-hidden="true"></span><span><span class="session-title">${formatDate(entry.date)}</span><span class="session-time">${entry.time}</span><span class="session-seats">${entry.seats ? `${entry.seats} places available` : "Sold out — try another date"}</span></span></span></label>`).join("")}</fieldset><div class="quantity-row"><label class="quantity-label" for="participants">Participants<small>${session ? `Up to ${limit} per booking` : "Choose a session first"}</small></label><div class="stepper"><button type="button" data-action="decrease" aria-label="Remove one participant" ${!session || state.participants <= 1 ? "disabled" : ""}>${minus}</button><input type="number" id="participants" name="participants" min="1" max="${limit || 1}" step="1" value="${state.participants}" inputmode="numeric" aria-describedby="booking-feedback" ${!session ? "disabled" : ""} /><button type="button" data-action="increase" aria-label="Add one participant" ${!session || state.participants >= limit ? "disabled" : ""}>${plus}</button></div></div><div class="booking-total"><span>Total · USD</span><strong id="booking-price" aria-live="polite">${formatMoney(total)}</strong></div><p class="total-detail">${state.participants} ${state.participants === 1 ? "person" : "people"} × ${formatMoney(workshop.price)} · materials included</p>${bookingErrorMarkup()}<button class="button button-cream booking-primary" type="submit">Review demo booking ${arrow}</button></form><button class="booking-secondary" type="button" data-action="reset">Clear selection</button><p class="booking-bottom-note">Demo booking — no payment or reservation is sent.<br />Illustrative prices in USD. No added fees.</p>`;
+  reservation.innerHTML = `
+    <h3 id="booking-title" tabindex="-1">${workshop.title}</h3>
+    <p class="booking-workshop-price">${formatMoney(workshop.price)} per person · ${workshop.duration}</p>
+    <form id="booking-form" novalidate>
+      <fieldset class="booking-sessions" aria-describedby="booking-feedback">
+        <legend>Choose your session</legend>
+        ${!session ? bookingErrorMarkup() : ""}
+        ${sessionsFor(workshop.id).map((entry) => `
+          <label class="session">
+            <input type="radio" name="session" id="session-${entry.id}" value="${entry.id}" ${entry.id === state.sessionId ? "checked" : ""} ${entry.seats === 0 ? "disabled" : ""} />
+            <span class="session-label">
+              <span class="radio-circle" aria-hidden="true"></span>
+              <span>
+                <span class="session-date">
+                  <span class="session-title">${formatDate(entry.date)}</span>
+                  <span class="session-seats">${entry.seats ? `${entry.seats} places left` : "Sold out"}</span>
+                </span>
+                <span class="session-time">${entry.time}</span>
+              </span>
+            </span>
+          </label>`).join("")}
+      </fieldset>
+      <div class="quantity-row">
+        <label class="quantity-label" for="participants">Participants<small>${session ? `Up to ${limit} per booking` : "Choose a session first"}</small></label>
+        <div class="stepper">
+          <button type="button" data-action="decrease" aria-label="Remove one participant">${minus}</button>
+          <input type="number" id="participants" name="participants" min="1" max="${limit || 1}" step="1" value="${state.participants}" inputmode="numeric" aria-describedby="booking-feedback" ${!session ? "disabled" : ""} />
+          <button type="button" data-action="increase" aria-label="Add one participant">${plus}</button>
+        </div>
+      </div>
+      <div class="booking-total"><span>Total · USD</span><strong id="booking-price" aria-live="polite"></strong></div>
+      <p class="total-detail"></p>
+      ${session ? bookingErrorMarkup() : ""}
+      <button class="button button-cream booking-primary" type="submit">Review booking ${arrow}</button>
+    </form>
+    <button class="booking-secondary" type="button" data-action="reset">Clear selection</button>`;
+  updateTotals();
+}
+
+// Keep the controls mounted while typing so blur cannot cancel a click on Review.
+function updateTotals() {
+  const input = reservation.querySelector("#participants");
+  const price = WORKSHOPS.find((entry) => entry.id === state.workshopId).price;
+  const count = state.participants;
+  reservation.querySelector('[data-action="decrease"]').disabled = input.disabled || count <= 1;
+  reservation.querySelector('[data-action="increase"]').disabled = input.disabled || count >= Number(input.max);
+  reservation.querySelector("#booking-price").textContent = formatMoney(price * count);
+  reservation.querySelector(".total-detail").textContent = `${count} ${count === 1 ? "person" : "people"} × ${formatMoney(price)} · materials included`;
+}
+
+function readParticipants() {
+  const input = reservation.querySelector("#participants");
+  const message = reservation.querySelector("#booking-feedback");
+  try {
+    state = updateBooking(state, { type: "participants", value: input.valueAsNumber });
+    feedback = "";
+    input.removeAttribute("aria-invalid");
+    updateTotals();
+  } catch (error) {
+    if (!(error instanceof BookingError)) throw error;
+    input.setAttribute("aria-invalid", "true");
+    feedback = error.message;
+    reservation.querySelector("#booking-price").textContent = "—";
+    reservation.querySelector(".total-detail").textContent = "";
+  }
+  message.textContent = feedback;
+  return !feedback;
 }
 
 function restoreFocus(target) {
@@ -85,13 +196,15 @@ function applyAction(action, focusTarget) {
 
 function scrollToReservation() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (window.innerWidth <= 760) reservation.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+  const rect = reservation.getBoundingClientRect();
+  if (window.innerWidth <= 760 || rect.top < 0 || rect.bottom > window.innerHeight) reservation.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
 }
 
 list.addEventListener("click", (event) => {
   const workshopButton = event.target.closest("[data-workshop]");
   if (workshopButton) {
-    applyAction({ type: "workshop", id: workshopButton.dataset.workshop }, "#booking-title");
+    const id = workshopButton.dataset.workshop;
+    applyAction(state.workshopId === id ? { type: "edit" } : { type: "workshop", id }, "#booking-title");
     if (filters.date !== "all") {
       const matching = SESSIONS.find((entry) => entry.workshopId === state.workshopId && entry.date === filters.date && entry.seats > 0);
       if (matching) applyAction({ type: "session", id: matching.id }, "#booking-title");
@@ -119,11 +232,19 @@ dateFilter.addEventListener("change", () => {
 });
 reservation.addEventListener("change", (event) => {
   if (event.target.name === "session") applyAction({ type: "session", id: event.target.value }, `#${event.target.id}`);
-  if (event.target.name === "participants") applyAction({ type: "participants", value: event.target.value === "" ? NaN : Number(event.target.value) }, "#participants");
+});
+reservation.addEventListener("input", (event) => {
+  if (event.target.name === "participants") readParticipants();
 });
 reservation.addEventListener("submit", (event) => {
   event.preventDefault();
+  const input = reservation.querySelector("#participants");
+  if (!input.disabled && !readParticipants()) {
+    input.focus();
+    return;
+  }
   applyAction({ type: "review" }, "#booking-title");
+  scrollToReservation();
 });
 reservation.addEventListener("click", (event) => {
   const button = event.target.closest("[data-action]");
@@ -133,9 +254,11 @@ reservation.addEventListener("click", (event) => {
     applyAction({ type: "participants", value: state.participants + (action === "increase" ? 1 : -1) }, `[data-action="${action}"]`);
   } else {
     applyAction({ type: action }, "#booking-title");
-    if (action === "reset") document.querySelector(".choose-workshop")?.focus({ preventScroll: true });
+    if (action === "reset") (document.querySelector(".choose-workshop") || dateFilter).focus();
+    else scrollToReservation();
   }
 });
 
 renderWorkshops();
 renderReservation();
+reservation.hidden = false;

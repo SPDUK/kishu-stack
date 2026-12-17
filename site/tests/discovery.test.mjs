@@ -9,6 +9,10 @@ test("canonical, social image, sitemap, and entity URLs retain a project subpath
   assert.match(discovery.head, /rel="canonical" href="https:\/\/example.com\/projects\/kishu\/"/);
   assert.match(discovery.head, /content="https:\/\/example.com\/projects\/kishu\/assets\/kishu-social.jpg"/);
   assert.match(discovery.files["sitemap.xml"], /<loc>https:\/\/example.com\/projects\/kishu\/<\/loc>/);
+  for (const filename of ["sitemap.xml", "llms.txt", "index.md"]) {
+    assert.ok(discovery.files[filename].includes("https://example.com/projects/kishu/built-with-kishu.html"));
+    assert.ok(discovery.files[filename].includes("https://example.com/projects/kishu/case-studies/mmo.html"));
+  }
   assert.match(discovery.files["robots.txt"], /Sitemap: https:\/\/example.com\/projects\/kishu\/sitemap.xml/);
   assert.match(discovery.files["llms.txt"], /https:\/\/example.com\/projects\/kishu\/index.md/);
   assert.equal(discovery.graph["@graph"][1].mainEntity["@id"], discovery.graph["@graph"][2]["@id"]);

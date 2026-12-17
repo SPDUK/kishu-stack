@@ -1,10 +1,12 @@
-import { getScenario, getCommand, getInstallCommand, createDemoController, DEFAULT_ROLES, getRoleProfile, getSetupPrompt } from "./demo-engine.mjs";
+import { renderSample } from "./samples.mjs";
+import { getScenario, getCommand, getInstallCommand, createDemoController } from "./demo-engine.mjs";
 const $ = (selector) => document.querySelector(selector);
 const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const roles = { ...DEFAULT_ROLES };
-const phaseLabels = { route: "Route", plan: "Plan", build: "Build", design: "Design", verify: "Review" };
+const roleNames = { router: "Kishu router", planner: "Planner", designer: "Designer", implementer: "Implementer", reviewer: "Reviewer" };
+const shortNames = { router: "Route", planner: "Plan", designer: "Design", implementer: "Build", reviewer: "Review" };
+const symbols = { router: "terminal", planner: "plan", designer: "design", implementer: "code", reviewer: "verify" };
 let host = "codex";
 let toastTimer;
 let renderedScenario;
@@ -36,10 +38,6 @@ async function copy(text, button) {
     }
     toast("Copied. Ready for your next chat.");
   } catch { toast("Clipboard unavailable. Select and copy the text directly."); }
-}
-function modelFor(phase) {
-  if (phase.role === "router") return { label: "Kishu router", className: "current" };
-  return getRoleProfile(roles, phase.role);
 }
 function updateDetail(html, key) {
   if (renderedDetail === key) return;
@@ -73,80 +71,83 @@ function renderDemo(state) {
   if (renderedScenario !== state.scenarioId) {
     renderedScenario = state.scenarioId;
     $("#workflow-steps").innerHTML = scenario.phases.map((step, i) =>
-      '<li><button class="step-button" data-step="' + i + '" aria-controls="demo-detail"><span class="step-symbol">' + (i + 1) + '</span><span class="step-text"><strong>' + phaseLabels[step.name] + '</strong><small></small></span></button></li>'
+      '<li><button class="step-button" data-step="' + i + '" aria-controls="demo-detail">' +
+      '<span class="step-symbol">' + icon(symbols[step.role]) + icon("check") + '</span>' +
+      '<span class="step-text"><strong>' + roleNames[step.role] + '</strong>' +
+      '<strong class="compact" aria-hidden="true">' + shortNames[step.role] + '</strong><small>' +
+      escapeHtml(step.action) + '</small></span></button></li>'
     ).join("");
     document.querySelectorAll("[data-step]").forEach((button) => button.addEventListener("click", () => controller.seek(Number(button.dataset.step))));
-    $("#workflow-steps").style.gridTemplateColumns = "repeat(" + scenario.phases.length + ", minmax(0, 1fr))";
+    $("#workflow-steps").style.setProperty("--steps", scenario.phases.length);
   }
   document.querySelectorAll("[data-step]").forEach((button, i) => {
     const done = complete || i < index;
     button.classList.toggle("done", done);
     if (!complete && i === index) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
-    button.querySelector(".step-symbol").innerHTML = done ? icon("check") : String(i + 1);
-    button.querySelector("small").textContent = modelFor(scenario.phases[i]).label;
-    button.setAttribute("aria-label", phaseLabels[scenario.phases[i].name] + ": " + modelFor(scenario.phases[i]).label);
   });
+  const next = scenario.phases[index + 1];
+  $("#next-step span").textContent = complete ? "Back to the start" : next ? "Open the " + roleNames[next.role].toLowerCase() + "’s brief" : "See the result";
   if (complete) {
-    updateDetail('<div class="handoff-meta"><span>Clear output</span><span class="model-badge">Example handback</span></div><h3 class="handoff-content-title">' + escapeHtml(scenario.result.title) + '</h3><dl class="result-list"><div><dt>Changed</dt><dd>' + escapeHtml(scenario.result.summary) + '</dd></div><div><dt>Checked</dt><dd>' + escapeHtml(scenario.result.checks) + '</dd></div><div><dt>Still to do</dt><dd>' + escapeHtml(scenario.result.gap) + '</dd></div></dl><p class="handoff-path">' + icon("check") + 'The outcome first. The useful detail close by.</p>', state.scenarioId + ":complete");
-    $("#demo-benefit").textContent = scenario.result.payoff;
+    updateDetail('<div class="handoff-meta">' + icon("gem") + 'Polished output</div>' +
+      '<h3 class="handoff-content-title">' + escapeHtml(scenario.result.title) + '</h3>' +
+      '<dl class="result-list">' + [["Changed", "summary"], ["Checked", "checks"], ["Still to do", "gap"]]
+        .map(([label, key]) => '<div><dt>' + label + '</dt><dd>' + escapeHtml(scenario.result[key]) + '</dd></div>').join("") +
+      '</dl>', state.scenarioId + ":complete");
     announce(scenario.label + " walkthrough complete. " + scenario.result.title);
   } else {
-    const profile = modelFor(phase);
-    const next = scenario.phases[index + 1];
-    const html = '<div class="handoff-meta"><span>Step ' + (index + 1) + ' of ' + scenario.phases.length + '</span><span class="model-badge ' + profile.className + '">' + escapeHtml(profile.label) + '</span></div><h3 class="handoff-content-title">' + escapeHtml(phase.title) + '</h3><p class="handoff-description">' + escapeHtml(phase.detail) + '</p><div class="artifact"><h4>' + escapeHtml(phase.artifact) + '</h4><ul>' + phase.lines.map((line) => '<li>' + escapeHtml(line) + '</li>').join("") + '</ul></div><p class="handoff-path">' + icon("arrow") + (next ? 'Next: ' + phaseLabels[next.name] + ' · ' + escapeHtml(modelFor(next).label) : "Next: a clear, checked handback") + '</p>';
-    updateDetail(html, state.scenarioId + ":" + index + ":" + JSON.stringify(roles));
-    $("#demo-benefit").textContent = phase.benefit;
+    const name = roleNames[phase.role];
+    const html = '<div class="handoff-meta">' + icon(symbols[phase.role]) + name +
+      '<span>Step ' + (index + 1) + ' of ' + scenario.phases.length + '</span></div>' +
+      '<h3 class="handoff-content-title">' + escapeHtml(phase.title) + '</h3>' +
+      '<p class="handoff-description">' + escapeHtml(phase.detail) + '</p>' +
+      renderSample(scenario, phase);
+    updateDetail(html, state.scenarioId + ":" + index);
     if (state.status === "idle") announce(scenario.label + " selected. Choose a step or play the flow.");
-    else announce("Step " + (index + 1) + " of " + scenario.phases.length + ". " + phase.title + " " + profile.label + ".");
+    else announce(scenario.label + ". " + name + ". " + phase.title);
   }
 }
-const controller = createDemoController({ onChange: renderDemo, stageDelay: motion.matches ? 0 : 2600 });
+// Consult the live motion preference on Play. It may change after page load.
+const controller = createDemoController({ onChange: renderDemo, stageDelay: 3900 });
 renderDemo(controller.getState());
+
+// Leave interactive examples in place while someone explores them.
+function pauseSample(event) {
+  const state = controller.getState();
+  if (state.status === "running" && event.target.closest(".work-sample")) controller.seek(state.phaseIndex);
+}
+$("#handoff-content").addEventListener("pointerdown", pauseSample);
+$("#handoff-content").addEventListener("focusin", pauseSample);
 $("#run-demo").addEventListener("click", () => {
   const state = controller.getState();
   if (state.status === "running") controller.seek(state.phaseIndex);
   else if (motion.matches) controller.finish();
   else controller.run();
 });
+$("#next-step").addEventListener("click", () => {
+  const state = controller.getState();
+  const next = Math.max(0, state.phaseIndex) + 1;
+  if (state.status === "complete") controller.reset();
+  else if (next < getScenario(state.scenarioId).phases.length) controller.seek(next);
+  else controller.finish();
+});
 $("#show-result").addEventListener("click", () => controller.finish());
 document.querySelectorAll("[data-scenario]").forEach((tab) => tab.addEventListener("click", () => controller.select(tab.dataset.scenario)));
+$("#hero-demo").href = "#demo-panel";
 $("#hero-demo").addEventListener("click", () => {
-  controller.select("build");
+  if (motion.matches) controller.reset();
+  else controller.run();
 });
-$("#copy-demo").addEventListener("click", (event) => copy(getCommand(host, getScenario(controller.getState().scenarioId).prompt), event.currentTarget));
-function renderRoles() {
-  for (const role of Object.keys(DEFAULT_ROLES)) {
-    const profile = getRoleProfile(roles, role);
-    const allocation = $("#allocation-" + role);
-    allocation.className = profile.className;
-    allocation.querySelector("strong").textContent = profile.label;
-  }
-  $("#model-summary").textContent = roles.implementer === "coding" && roles.planner === "reasoning"
-    ? "Deeper thinking at the decision points. Efficient coding for the implementation."
-    : Object.values(roles).every((value) => value === "current")
-      ? "One familiar model across the workflow. Kishu still chooses the relevant guidance."
-      : roles.implementer === "reasoning"
-        ? "Deeper reasoning through implementation, too. More thinking may mean more cost and waiting."
-        : "Your mix follows the work. Choose deeper reasoning or faster execution for each role.";
-  $("#setup-request").textContent = getSetupPrompt(roles);
+for (const link of document.querySelectorAll("[data-jump]")) {
+  link.href = "#demo-panel";
+  link.addEventListener("click", () => controller.showRole(link.dataset.jump));
 }
-document.querySelectorAll("[data-model-role]").forEach((select) => select.addEventListener("change", () => {
-  roles[select.dataset.modelRole] = select.value;
-  renderRoles();
-  renderDemo(controller.getState());
-  announce(select.dataset.modelRole + " model profile changed to " + getRoleProfile(roles, select.dataset.modelRole).label + ". Walkthrough updated.");
-}));
-renderRoles();
-$("#copy-setup").addEventListener("click", (event) => copy(getSetupPrompt(roles), event.currentTarget));
+$("#copy-demo").addEventListener("click", (event) => copy(getCommand(host, getScenario(controller.getState().scenarioId).prompt), event.currentTarget));
 const installDetails = {
   codex: "Select Kishu through /skills, or use the command above. Python 3.11+ and Git are needed for installation.",
   cursor: "Reload Cursor and check Customize after installation. Local plugin imports must be allowed by your organization. Python 3.11+ and Git are needed.",
   claude: "The installer uses the Claude Code CLI marketplace flow. Refresh the plugin or start a new session after installation. Python 3.11+ and Git are needed.",
 };
-function installCommands() {
-  return "git clone --branch v0.1.7 --single-branch https://github.com/SPDUK/kishu-stack.git\ncd kishu-stack\n" + getInstallCommand(host);
-}
 document.querySelectorAll("[data-host]").forEach((tab) => tab.addEventListener("click", () => {
   host = tab.dataset.host;
   document.querySelectorAll("[data-host]").forEach((item) => {
@@ -155,12 +156,12 @@ document.querySelectorAll("[data-host]").forEach((tab) => tab.addEventListener("
     item.tabIndex = selected ? 0 : -1;
   });
   $("#install-content").setAttribute("aria-labelledby", "host-" + host);
-  $("#install-command").textContent = installCommands();
+  $("#host-install").textContent = getInstallCommand(host);
   $("#invoke-command").textContent = getCommand(host);
   $("#demo-invocation").textContent = getCommand(host);
   $("#install-detail").textContent = installDetails[host];
 }));
-$("#copy-install").addEventListener("click", (event) => copy(installCommands(), event.currentTarget));
+$("#copy-install").addEventListener("click", (event) => copy($("#install-command").textContent, event.currentTarget));
 $("#copy-invoke").addEventListener("click", (event) => copy(getCommand(host), event.currentTarget));
 document.querySelectorAll('[role="tablist"]').forEach((tablist) => tablist.addEventListener("keydown", (event) => {
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
@@ -189,6 +190,7 @@ window.addEventListener("pagehide", (event) => {
   clearTimeout(toastTimer);
   $("#toast").classList.remove("visible");
   detailAnimation?.cancel();
-  if (event.persisted) controller.reset();
-  else controller.dispose();
+  if (!event.persisted) controller.dispose();
 });
+
+document.documentElement.classList.add("interactive-ready");

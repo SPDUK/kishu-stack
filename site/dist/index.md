@@ -1,27 +1,31 @@
 # Kishu — AI workflows and model routing for coding agents
 
-> Kishu coordinates AI coding workflows in Codex, Cursor, and Claude Code. Customize model roles, add design guidance, and get clear, checked results.
+> Route coding tasks in Codex, Cursor and Claude Code with Kishu. Follow a handoff, see how shorter briefs can save tokens and try the site checks.
 
-Kishu is an open-source workflow plugin, used inside an existing coding agent. It is not a hosted coding service. The website’s interactive scenarios and model profiles are demonstrations, not live model sessions or measured benchmarks.
+Kishu is an open-source workflow plugin, used inside an existing coding agent. It is not a hosted coding service. The examples illustrate the workflow without calling AI models.
 
 ## How Kishu works
 
 1. Describe the outcome in one prompt.
-2. Kishu selects the relevant workflow and applies your preferences.
-3. pstack playbooks guide planning, implementation, and useful review.
-4. Impeccable guidance joins when interface design or polish matters.
-5. Receive a clear account of what changed, what was checked, and what remains.
+2. Kishu mode selects the workflow and applies your preferences.
+3. Assign planning, implementation and review when useful.
+4. Kishu’s design taste engine guides interface work.
+5. Read what changed, what was checked and what remains.
 
-## Models and cost
+## Roles and token usage
 
-Choose supported models and reasoning effort for planning, implementation, review, and other roles. A deeper reasoning model can resolve uncertain decisions, while an efficient coding model implements a bounded brief. Independent assignments can run in parallel after agreeing shared boundaries. Actual savings depend on model prices, context, task complexity, and coordination overhead. These preferences guide delegated roles, not the model running the current chat.
+You can choose a supported model and reasoning effort for each role. Unset roles inherit the parent model. A small task can stay with the current agent.
+
+[See how Kishu splits the work](https://spduk.github.io/kishu-stack/#subagents). Kishu uses pstack’s playbooks to decide when to bring in subagents. The planner identifies dependencies, the designer shapes the interface, implementers can build separate parts in parallel and a reviewer checks the changes. The main agent integrates and tests the result.
+
+You can use a frontier model to plan a feature and a faster coding model to implement it. Each subagent gets the goal, relevant files and checks. Leaving out unrelated chat history can save input tokens.
 
 ## Installation and activation
 
-The commands below install the v0.1.7 release. You need Python 3.11+ and Git. Choose one native plugin or standalone export per harness.
+The commands below install the v0.1.8 release. You need Python 3.11+ and Git. Choose one native plugin or standalone export per harness.
 
 ```sh
-git clone --branch v0.1.7 --single-branch https://github.com/SPDUK/kishu-stack.git
+git clone --branch v0.1.8 --single-branch https://github.com/SPDUK/kishu-stack.git
 cd kishu-stack
 python scripts/kishu.py install --harness codex
 ```
@@ -38,7 +42,7 @@ Use `--harness cursor` or `--harness claude` for those hosts. Start a fresh sess
 
 ### What is Kishu?
 
-Kishu is an open-source workflow plugin for AI coding agents. It brings task routing, customizable model roles, design guidance, and ADHD-aware communication together in one entrypoint: Kishu mode.
+Kishu is an open-source workflow plugin for AI coding agents. It brings task routing, customizable model roles, design guidance, and ADHD-aware communication together in Kishu mode.
 
 ### Which coding agents does Kishu support?
 
@@ -46,23 +50,23 @@ Kishu provides native plugin entrypoints for Codex, Cursor, and Claude Code, plu
 
 ### Can I choose different AI models for different roles?
 
-Yes. Kishu setup helps you choose supported models and reasoning effort for planning, implementation, review, and other roles. Saved preferences guide delegation when it is useful. Available models depend on your host; role preferences do not change the model running your current chat.
+Yes. Kishu setup helps you choose supported models and reasoning effort for planning, implementation, review, and other roles. Saved preferences guide delegation when it is useful. Available models depend on your host. Role preferences leave the model running your current chat unchanged.
 
 ### Can I ask for a plan before Kishu writes code?
 
 Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The bundled checker validates the plan’s structure. Live checks use your configured worker model. Implementation waits for your go-ahead.
 
-### Can model routing reduce coding costs or save time?
+### How can Kishu save tokens?
 
-It can concentrate expensive reasoning on difficult decisions, give efficient coding models a focused brief, and let independent assignments run in parallel. Savings depend on the task, model prices, context, and coordination overhead. The examples on this site are illustrative, not benchmarks.
+You can use a frontier model to plan the difficult parts and a faster coding agent to carry out the plan. A focused brief can save tokens by leaving out unrelated chat history. Savings depend on which steps need that context.
 
-### Which projects does Kishu build on?
+### What happens on a simple task?
 
-Each release pins three reviewed dependencies. Kishu v0.1.7 uses pstack 0.15.44 for engineering playbooks, Impeccable 4.10.0 for design and motion review, and i-have-adhd 0.4.1 for ADHD-aware communication.
+Kishu can handle a quick question or a small edit in your current chat. It brings in another agent when the work benefits from a separate assignment and your host and instructions allow it.
 
 ## A real project
 
-This website was built using Kishu mode. Its source, behavior tests, and browser-verification record are in the repository’s site directory. The example engineering tasks are illustrative.
+This website was built using Kishu mode. [Trace the actual handoffs and run five browser checks](https://spduk.github.io/kishu-stack/built-with-kishu.html). See [how focused briefs can save tokens](https://spduk.github.io/kishu-stack/#tokens) or [explore the three case studies](https://spduk.github.io/kishu-stack/case-studies/mmo.html).
 
 ## Open-source foundations
 

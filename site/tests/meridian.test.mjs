@@ -31,6 +31,23 @@ test("asset and timeframe changes produce distinct history ending at the visible
   assert.ok(daily.every((point, index) => index === 0 || point.time > daily[index - 1].time));
 });
 
+test("declining markets chart the quoted 24-hour loss before and after a price tick", () => {
+  const market = createMarket();
+  const declining = market.assets.filter((asset) => asset.change < 0);
+  assert.ok(declining.length > 0);
+  for (const { symbol } of declining) {
+    const selected = selectAsset(market, symbol);
+    for (const state of [selected, advanceMarket(selected)]) {
+      const quote = state.assets.find((asset) => asset.symbol === symbol);
+      const history = getSeries(state);
+      assert.equal(history.at(-1).price, quote.price);
+      assert.ok(history.at(-1).price < history[0].price);
+      const plottedChange = (history.at(-1).price / history[0].price - 1) * 100;
+      assert.equal(plottedChange.toFixed(2), quote.change.toFixed(2));
+    }
+  }
+});
+
 test("watchlist membership toggles without changing selected market", () => {
   const original = createMarket();
   const removed = toggleWatchlist(original, "BTC");

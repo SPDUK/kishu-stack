@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f1e8" />
-    <meta name="description" content="A fictional creative studio. Find a little space for clay, printmaking, and good company in this interactive workshop booking demo." />
+    <meta name="description" content="Discover Stillroom’s creative workshops in clay, botanical printmaking and floral arranging. Explore the studio and plan a session." />
     <title>STILLROOM — Make room for making</title>
     <link rel="icon" href="./mark.svg" type="image/svg+xml" />
     <link rel="preload" href="../fonts/bricolage-700.ttf" as="font" type="font/ttf" crossorigin />
@@ -16,42 +16,102 @@
     <a class="skip-link" href="#workshops">Skip to workshops</a>
     <header class="site-header wrap">
       <a class="wordmark" href="#" aria-label="Stillroom home"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="currentColor" stroke-width="3" /></svg>STILLROOM</a>
-      <nav aria-label="Main navigation"><a href="#workshops">The workshops</a><a href="#studio">The studio</a></nav>
-      <a class="back-link" href="../index.html#examples">A Kishu demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" /></svg></a>
+      <nav aria-label="Main navigation"><a href="#workshops">Workshops</a><a href="#studio">The studio</a></nav>
+      <a class="back-link" href="../index.html#examples">Back to Kishu <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.7" /></svg></a>
     </header>
 
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">Make room<br />for <span>making.</span></h1>
-          <p>A morning away from the usual. Clay, ink, a shared table — and something to take home.</p>
-          <a class="button button-blue" href="#workshops">Find your workshop <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" /></svg></a>
-          <div class="hero-footnote"><span class="small-sun" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="currentColor" stroke-width="2" /></svg></span><p>Good company. <br />No experience needed.</p></div>
+          <p>Shape a bowl, print with leaves or arrange flowers for a long Sunday lunch. There’s a seat for you at the studio table.</p>
+          <div class="hero-actions">
+            <a class="button button-blue" href="#workshops">Find your workshop <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" /></svg></a>
+            <a class="studio-link" href="#studio">The studio</a>
+          </div>
         </div>
-        <figure class="hero-photo"><img src="./assets/studio.webp" width="1440" height="1080" alt="A sunlit studio worktable with clay bowls, tools, coffee, and fresh flowers" fetchpriority="high" /><figcaption><span>A little time. Something made.</span><span>Slow mornings, by design.</span></figcaption><div class="photo-label" aria-hidden="true">A place<br />to begin.</div></figure>
+        <figure class="hero-photo" aria-label="Studio photographs">
+          <div class="photo-window">
+            <img id="gallery-photo" src="./assets/studio.webp" width="1536" height="1024" alt="A sunlit studio worktable with clay bowls, tools, coffee, and fresh flowers" fetchpriority="high" />
+            <div class="photo-label">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="currentColor" stroke-width="2.5" /></svg>
+              Beginners<br />welcome
+            </div>
+          </div>
+          <figcaption>
+            <span class="photo-caption" aria-live="polite" aria-atomic="true"><span id="photo-index"></span><span id="photo-title">The studio table</span></span>
+            <span class="photo-controls" hidden>
+              <button type="button" aria-label="Previous photograph" aria-controls="gallery-photo" data-step="-1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7" stroke="currentColor" stroke-width="1.7" /></svg></button>
+              <button type="button" aria-label="Next photograph" aria-controls="gallery-photo" data-step="1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" /></svg></button>
+            </span>
+          </figcaption>
+        </figure>
       </section>
 
-      <div class="welcome-strip wrap"><p>Come as you are.<br /><span>Leave with something you made.</span></p><p>Small groups, thoughtful materials,<br />and a little space to try.</p><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5v36m-12-12 12 12 12-12" stroke="currentColor" stroke-width="1.5" /></svg></div>
-
       <section id="workshops" class="workshops-section wrap" aria-labelledby="workshops-title">
-        <div class="section-intro"><h2 id="workshops-title">Pick your pause.</h2><p>Three ways to spend a few good hours.<br />All materials and a warm welcome included.</p></div>
-        <div class="demo-notice"><span>Fictional studio · November 2026</span><span>Demo booking — no payment or reservation is sent.</span></div>
+        <div class="section-intro">
+          <h2 id="workshops-title">November workshops</h2>
+          <p>Small groups, tools and materials included.<br />Come on your own or bring a friend.</p>
+        </div>
         <div class="filters">
-          <fieldset class="category-filter"><legend class="sr-only">Filter by workshop type</legend><label><input type="radio" name="category" value="all" checked /><span>All workshops</span></label><label><input type="radio" name="category" value="clay" /><span>Clay</span></label><label><input type="radio" name="category" value="print" /><span>Print</span></label><label><input type="radio" name="category" value="table" /><span>Table</span></label></fieldset>
-          <label class="date-filter" for="date-filter">Make time on <select id="date-filter"><option value="all">Any date</option><option value="2026-11-14">Sat, Nov 14</option><option value="2026-11-15">Sun, Nov 15</option><option value="2026-11-21">Sat, Nov 21</option><option value="2026-11-22">Sun, Nov 22</option><option value="2026-11-28">Sat, Nov 28</option><option value="2026-11-29">Sun, Nov 29</option></select></label>
+          <fieldset class="category-filter">
+            <legend class="sr-only">Filter by workshop type</legend>
+            <label><input type="radio" name="category" value="all" checked /><span>All workshops</span></label>
+            <label><input type="radio" name="category" value="clay" /><span>Clay</span></label>
+            <label><input type="radio" name="category" value="print" /><span>Print</span></label>
+            <label><input type="radio" name="category" value="table" /><span>Table</span></label>
+          </fieldset>
+          <label class="date-filter" for="date-filter">November 2026
+            <select id="date-filter">
+              <option value="all">Any date</option>
+              <option value="2026-11-14">Sat, Nov 14</option>
+              <option value="2026-11-15">Sun, Nov 15</option>
+              <option value="2026-11-21">Sat, Nov 21</option>
+              <option value="2026-11-22">Sun, Nov 22</option>
+              <option value="2026-11-28">Sat, Nov 28</option>
+              <option value="2026-11-29">Sun, Nov 29</option>
+            </select>
+          </label>
         </div>
         <div class="workshop-layout">
-          <div class="workshop-list-region"><p id="filter-status" class="sr-only" role="status" aria-live="polite"></p><div id="workshop-list" class="workshop-list"></div><noscript><p class="no-script">Workshop browsing and demo booking need JavaScript. The studio is fictional; no reservations or payments are sent.</p></noscript><p class="price-note">Illustrative prices in USD, per person. Materials included. No added fees.</p></div>
-          <aside id="reservation" class="reservation" aria-label="Your demo booking"></aside>
+          <div class="workshop-list-region">
+            <p id="filter-status" class="sr-only" role="status"></p>
+            <div id="workshop-list" class="workshop-list"></div>
+            <noscript><p class="no-script">Enable JavaScript to choose a workshop and see available dates.</p></noscript>
+          </div>
+          <aside id="reservation" class="reservation" aria-label="Your booking" hidden></aside>
         </div>
       </section>
 
       <section id="studio" class="studio-section wrap" aria-labelledby="studio-title">
-        <figure class="studio-image"><img src="./assets/table.webp" width="1200" height="800" alt="Handmade pottery and seasonal flowers gathered around a linen-covered table" loading="lazy" /></figure>
-        <div class="studio-copy"><h2 id="studio-title">A space for<br />the in-between.</h2><p>Bring a little curiosity to a few unhurried hours with clay, ink, flowers, and good company.</p><p>At our imagined studio, we keep the groups small, the kettle on, and the door open to first-timers. Everything you need is already on the table.</p><details><summary>What should I bring?<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.5" /></svg></summary><p>Just yourself and clothes you don’t mind getting a little messy. Tools, materials, aprons, and refreshments are part of every illustrative session.</p></details><details><summary>Can I come on my own?<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.5" /></svg></summary><p>Absolutely. These fictional workshops are designed for solo makers, friends, and anyone trying something for the first time.</p></details></div>
+        <figure class="studio-image"><img src="./assets/table.webp" width="1536" height="1024" alt="Handmade pottery and seasonal flowers gathered around a linen-covered table" loading="lazy" /></figure>
+        <div class="studio-copy">
+          <h2 id="studio-title">Come as you are.</h2>
+          <p>We keep the groups small, the kettle on and the door open to first-timers. From your first handful of clay to the last print pulled from the block, there’s time to try things twice.</p>
+          <details>
+            <summary>What should I bring?<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.5" /></svg></summary>
+            <p>Just yourself and clothes you don’t mind getting messy. We provide the tools, materials, aprons and refreshments.</p>
+          </details>
+          <details>
+            <summary>Can I come on my own?<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.5" /></svg></summary>
+            <p>Yes. We all work around one table, so you’ll have company as soon as you sit down.</p>
+          </details>
+          <details>
+            <summary>When can I take my work home?<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.5" /></svg></summary>
+            <p>Prints and flowers go home with you on the day. Clay needs time to dry and fire. Your cup or bowl will be ready to collect in three weeks.</p>
+          </details>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="wrap"><a class="footer-wordmark" href="#">STILLROOM<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="currentColor" stroke-width="2" /></svg></a><div class="footer-bottom"><p>A fictional studio for the simple joy of making.</p><a href="../index.html#examples">Explore more Kishu demos <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" /></svg></a></div></div></footer>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="footer-wordmark" href="#" aria-label="Stillroom, back to top">STILLROOM<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="currentColor" stroke-width="2" /></svg></a>
+        <nav class="footer-bottom" aria-label="Kishu">
+          <a href="../case-studies/mmo.html#stillroom">How Kishu built Stillroom <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" /></svg></a>
+          <a href="../index.html#examples">Explore more Kishu demos <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" /></svg></a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

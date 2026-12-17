@@ -1,5 +1,5 @@
 <!-- kishu:begin -->
-Use the installed kishu:kishu-mode skill from this host's skill inventory as the default working mode and let Kishu route the work. Apply the user's current request and project instructions first. Load detailed workflows only when useful.
+Apply the user's current request and project instructions first. If the user excludes plugins, skills or Kishu, skip Kishu for that scope. Otherwise use the installed kishu:kishu-mode skill as the default working mode. Load detailed workflows only when useful.
 <!-- kishu:end -->
 
 ## Kishu website context

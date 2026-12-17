@@ -94,7 +94,7 @@ Evidence: [R-ff9cf9be8767](https://github.com/SPDUK/kishu-stack/blob/main/plugin
 
 [Read exact instructions and leave feedback](index.html#R-a77e544cae7e). Topic ID: `statechart-limits`.
 
-Evidence: [R-a77e544cae7e](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/ir.ts#L137), [R-ef53ac2ea5ac](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/ir.ts#L139), [R-183db4a452b6](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/SKILL.md#L69), [R-97a03fa14f47](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/SKILL.md#L74).
+Evidence: [R-a77e544cae7e](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/ir.ts#L137), [R-ef53ac2ea5ac](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/ir.ts#L139), [R-e2bbf15701e1](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/SKILL.md#L86), [R-07306dd573ee](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/SKILL.md#L127).
 
 ## 2. Scope & how much work to do
 
@@ -232,7 +232,7 @@ Keep quality high while matching verification to the behavior and its risk.
 
 [Read exact instructions and leave feedback](index.html#R-d5df73cfda40). Topic ID: `kishu-tests`.
 
-Evidence: [R-d5df73cfda40](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L14), [R-21a51dcf0c4d](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L16), [R-117fe2c9fe11](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/tdd/SKILL.md#L1), [R-e7bd6aa230a6](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/tdd/SKILL.md#L26).
+Evidence: [R-d5df73cfda40](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L14), [R-21a51dcf0c4d](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L16), [R-117fe2c9fe11](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/tdd/SKILL.md#L1), [R-e7bd6aa230a6](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/tdd/SKILL.md#L26).
 
 ### Evidence should match the claim and can be reused
 
@@ -278,7 +278,7 @@ These influence how the work is carried out, not what your software is allowed t
 
 [Read exact instructions and leave feedback](index.html#R-59cc76650833). Topic ID: `models-and-delegation`.
 
-Evidence: [R-59cc76650833](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/SKILL.md#L46), [R-2b7f04b637de](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/codex.md#L7), [R-fdb08a8cdd1f](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/arena/SKILL.md#L28).
+Evidence: [R-59cc76650833](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/SKILL.md#L46), [R-2b7f04b637de](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/codex.md#L7), [R-92c62dc18c9a](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/arena/SKILL.md#L28).
 
 ### Phase and turn budgets should organize work, not shrink the goal
 
@@ -340,4 +340,4 @@ Use the [source inventory](INVENTORY.md) to pick a topic, or search **All instru
 4. Check representative behavior: a small edit, a logic change needing tests, an expensive-test decision, a performance request, and an explicitly rigorous long-running task.
 5. Show the resulting diff and proof before reporting the revision complete. Publish or install it only under the applicable authorization.
 
-Snapshot: Kishu 0.1.7; source-content SHA-256 75fa9b48c6f31c9abb242ceb3e80e28a903f85edf9fcc29332154edac9243c92; pstack 50b3a3234bf2e0293849a48784d72030948e44ee. Kishu links open current main; exact captured text and hashes are retained in the review. Impeccable and the ADHD communication policy are outside this review.
+Snapshot: Kishu 0.1.8; source-content SHA-256 6102ded6cd2bab249b5c98b6bc166d0150a3a5d557b057f0a4a47927f20d1184; pstack 21fd23b108e61ccfbc99f48a07a3168dbec8e052. Kishu links open current main; exact captured text and hashes are retained in the review. Impeccable and the ADHD communication policy are outside this review.

@@ -1,8 +1,8 @@
 # Kishu
 
-> Kishu coordinates AI coding workflows in Codex, Cursor, and Claude Code. Customize model roles, add design guidance, and get clear, checked results.
+> Route coding tasks in Codex, Cursor and Claude Code with Kishu. Follow a handoff, see how shorter briefs can save tokens and try the site checks.
 
-Kishu is an open-source plugin for existing coding agents. Kishu mode coordinates work; it does not run visitor prompts on this website. Model choices depend on the host. Cost and time savings are task dependent, and the walkthroughs are illustrative.
+Kishu is an open-source plugin for existing coding agents. Kishu mode coordinates work. The website runs examples locally. Model choices depend on the host. Focused briefs can reduce repeated context. The walkthroughs are illustrative.
 
 ## Product and setup
 
@@ -11,6 +11,8 @@ Kishu is an open-source plugin for existing coding agents. Kishu mode coordinate
 
 ## Project evidence
 
+- [Case studies](https://spduk.github.io/kishu-stack/case-studies/mmo.html) covering the three parallel builds.
+- [Interactive build log](https://spduk.github.io/kishu-stack/built-with-kishu.html): actual handoffs and browser checks.
 - [Site build story](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/site/BUILD_STORY.md): the site as a real Kishu project.
 - [Executed verification](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/site/VERIFICATION.md): actual checks and limitations.
 - [Third-party notices](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/THIRD_PARTY_NOTICES.md): upstream authors and licenses.

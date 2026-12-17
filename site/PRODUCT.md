@@ -18,19 +18,19 @@ Developers evaluating Kishu for everyday engineering work. Show the value of one
 
 Kishu mode owns the working experience. It is a skill bundle inside an agent harness, not a standalone hosted coding agent. The product coordinates routing, a design taste engine, ADHD-aware communication, and useful proof through one entrypoint.
 
-Explicit attribution credits pstack, Impeccable, and i-have-adhd. The user also requested their roles be visible in the workflow diagram. Preserve upstream licenses and technical identifiers.
+The role diagram explains the work in Kishu language. Explicit attribution credits pstack, Impeccable and i-have-adhd in the credits. Preserve upstream licenses and technical identifiers.
 
 Kishu keeps rigor proportional to the task, delegates when useful, runs meaningful checks, discloses verification gaps, respects personal model choices, and communicates results first.
 
 ## Capabilities and constraints
 
-The site contains illustrative walkthroughs. It does not execute prompts, run visitor code, configure their agent, or claim measured productivity gains. Host-specific commands must match the repository README. Preserve unrelated uncommitted changes.
+The site contains illustrative walkthroughs. Interactive invitations, webhook traces and dashboard states use local examples with no external effects. It does not execute prompts, run visitor code, configure their agent, or claim measured productivity gains. Host-specific commands must match the repository README. Preserve unrelated uncommitted changes.
 
 ## Visual commitments
 
-Kishu is the product. The puppy is unnamed decorative flair for the logo, website, README, and favicon. Do not introduce a character name, mascot showcase, or downloadable identity package. Preserve warm paper, deep green, mint, vermilion, and curved display lettering. Routing and model handoffs lead the visual story.
+Preserve the Kishu logo and concept. The December cover puts four versions of the original puppy in a woodblock landscape. Each opens a brief. The visitor can change the light, follow a paper plane or step through a local example. Keep routing and model handoffs central. No separate character identity or downloadable mascot pack.
 
-The user wants a polished, premium feel through restrained motion: a playful puppy greeting and beautiful, brief entrances. Respect reduced-motion preferences, avoid distracting loops, and keep keyboard focus and all content usable without animation.
+Motion follows a handoff from prompt to result. Keep keyboard navigation, touch use and reduced-motion support equally useful. Preserve the three existing demos and their return links.
 
 ## Search and AI discovery
 
@@ -38,10 +38,10 @@ The user confirmed `https://spduk.github.io/kishu-stack/` as the public canonica
 
 ## Model-routing demonstrations
 
-Show prompt → Kishu router → pstack planning/implementation → Impeccable when interface work needs it → verified, clear output. High-cost reasoning can handle uncertain decisions while efficient coding models carry a bounded plan forward. Independent assignments can run in parallel after shared boundaries are decided. These are configurable choices supported by the host, not mandatory stages or a guarantee of cost, token, or latency reduction.
+The map links to Planner, Designer, Implementer and Reviewer. Kishu’s design taste engine guides interface work. The examples show when design happens before or after implementation, and when the router can skip it. Roles may use the current model or another supported by the host.
 
-The local role playground updates the walkthrough and exports a natural-language setup request. It does not configure the visitor’s agent. No vendor prices, invented model IDs, savings percentages, or simulated measurements.
+Explain when Kishu handles a task directly, how it splits independent work and how the main agent checks the combined result. The four illustrated assignments describe common responsibilities. The specialist list connects additional roles to pstack workflows. Pairing a frontier planner with a faster coding agent illustrates a possible role setup. Unset roles inherit the parent model. Attribute potential savings to sending a shorter brief and avoid price comparisons or guaranteed savings. The examples run locally.
 
 ## Evidence on hand
 
-The repository README and Kishu router describe current behavior. This website was built using Kishu mode, and the user authorized its use as a real example. BUILD_STORY.md records the work; VERIFICATION.md records executed checks. The engineering scenarios remain illustrative. No customer logos, adoption metrics, or performance benchmarks were supplied.
+This website was built using Kishu mode. The user authorized its use as a real example. The [build log](dist/built-with-kishu.html) records handoffs, unexpected results and corrections. [BUILD_STORY.md](BUILD_STORY.md) and [VERIFICATION.md](VERIFICATION.md) distinguish historical checks from this revision. No build-cost benchmark or adoption data was supplied.

@@ -7,11 +7,11 @@ The user confirmed `https://spduk.github.io/kishu-stack/` as the public address.
 Edit `discovery.config.mjs` for the public address, title, description, social image, and FAQ answers. Run `npm run discovery` to update the marked regions of `dist/index.html` and the accompanying discovery files. The normal `npm run check` fails if generated files are out of date. The generator preserves the rest of the hand-authored page.
 
 - Descriptive title and description identify Kishu as an AI coding workflow and model-routing plugin for Codex, Cursor, and Claude Code.
-- An absolute canonical, Open Graph and Twitter image metadata, and a one-page sitemap use the same project-subpath address.
+- The canonical URLs, social previews and three-page sitemap use the same project subpath.
 - JSON-LD describes a `WebSite`, `WebPage`, and `SoftwareSourceCode`, tied to the repository and actual license. No invented reviews, ratings, prices, or endorsements.
-- Product explanations and native FAQ disclosures are present in the HTML before JavaScript. The initial demo also has a readable static handoff.
+- Product explanations, install instructions and native FAQ disclosures are present in the HTML before JavaScript. A static example and the complete explanation of token usage are available without JavaScript. The sitemap and text summaries link to the build log and the case studies. Each has its own canonical URL.
 - `index.md` provides a compact textual product, setup, limitations, evidence, and attribution reference. `llms.txt` links to that reference and the repository documentation. These are optional convenience files, not a ranking promise or a replacement for crawlable HTML.
-- `assets/kishu-social.jpg` is a 1200 × 630 browser-rendered card from `brand-render.html`, using the original unnamed puppy artwork. Preview locally at `/__brand` to regenerate it.
+- `assets/kishu-social.jpg` is a 1200 × 630 browser-rendered card from `brand-render.html` using the Kishu stamp and woodblock landscape. Preview locally at `/__brand` to regenerate it.
 
 ## Crawling and GitHub Pages
 

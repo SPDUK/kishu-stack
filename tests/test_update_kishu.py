@@ -2,7 +2,6 @@ import contextlib
 import importlib.util
 import io
 import json
-import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -30,14 +29,12 @@ class PublishedUpdateTests(unittest.TestCase):
         (self.remote / "scripts").mkdir()
         (self.remote / "plugin").mkdir()
         (self.remote / "scripts/kishu.py").write_text(
-            "import json, os, pathlib, sys\n"
-            "pathlib.Path(os.environ['KISHU_INSTALL_LOG']).write_text(json.dumps(sys.argv[1:]))\n")
+            "import json, pathlib, sys\n"
+            "log = pathlib.Path(__file__).resolve().parents[2] / 'installation.json'\n"
+            "log.write_text(json.dumps(sys.argv[1:]))\n")
         self.releases = {}
         self.publish("1.0.0")
         self.requests = []
-        environment = mock.patch.dict(os.environ, {"KISHU_INSTALL_LOG": str(self.log)})
-        environment.start()
-        self.addCleanup(environment.stop)
         http = mock.patch.object(updater, "urlopen", side_effect=self.release_response)
         self.http = http.start()
         self.addCleanup(http.stop)

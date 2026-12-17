@@ -11,8 +11,9 @@ in upstreams.lock.json.
 - Impeccable, by Paul Bakaus. Apache-2.0.
   https://github.com/pbakaus/impeccable
   Bundled under lib/impeccable, including its license and any upstream notices.
-  Its skill and runtime scripts are retained; Kishu adds scoped routing and
-  a host-permission-preserving setting for live copy editing.
+  Kishu adds scoped routing and chat-mediated live copy editing. Kishu modifies
+  both launchers to avoid treating its enclosing plugin manifest as a
+  standalone Impeccable installation. Engine version and digests are upstream.
 - i-have-adhd, by Ayoub G. MIT. https://github.com/ayghri/i-have-adhd
   The adapted communication guidance is under lib/communication and is
   incorporated into Kishu's router. Its independent startup hooks are not

@@ -5,7 +5,7 @@ description: "Kishu administration: use for /kishu setup to configure models and
 
 # Kishu
 
-Dispatch the argument without loading an unrelated work playbook:
+Respect explicit opt-outs. Only run these commands when the user asks to configure or update Kishu itself.
 
 - `setup`: follow [setup](../../guides/setup.md).
 - `update`: follow [update](../../guides/update.md).

@@ -55,35 +55,39 @@ export function buildDiscovery(config, faqs) {
     '    <script type="application/ld+json">\n' + JSON.stringify(graph, null, 2).replace(/</g, "\\u003c") + '\n    </script>',
   ].join("\n");
   const faq = '      <section id="faq" class="faq-section wrap" aria-labelledby="faq-heading">\n' +
-    '        <div class="faq-intro" data-reveal="text"><h2 id="faq-heading">Kishu, explained.</h2><p>Learn how to choose your models and ask for a plan before you start a build.</p></div>\n' +
+    '        <div class="faq-intro"><h2 id="faq-heading">Kishu, explained.</h2><img class="studio" src="./assets/kishu-leap.webp" width="1536" height="1024" loading="lazy" alt=""/></div>\n' +
     '        <div class="faq-list" data-reveal="surface">\n' + faqs.map(({ question, answer }, index) =>
       '          <details' + (index === 0 ? ' open' : '') + '><summary>' + escapeHtml(question) + '<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>' + escapeHtml(answer) + '</p></details>'
     ).join("\n") + '\n        </div>\n      </section>';
   const markdown = [
     "# Kishu — AI workflows and model routing for coding agents",
     "> " + config.description,
-    "Kishu is an open-source workflow plugin, used inside an existing coding agent. It is not a hosted coding service. The website’s interactive scenarios and model profiles are demonstrations, not live model sessions or measured benchmarks.",
+    "Kishu is an open-source workflow plugin, used inside an existing coding agent. It is not a hosted coding service. The examples illustrate the workflow without calling AI models.",
     "## How Kishu works",
-    "1. Describe the outcome in one prompt.\n2. Kishu selects the relevant workflow and applies your preferences.\n3. pstack playbooks guide planning, implementation, and useful review.\n4. Impeccable guidance joins when interface design or polish matters.\n5. Receive a clear account of what changed, what was checked, and what remains.",
-    "## Models and cost",
-    "Choose supported models and reasoning effort for planning, implementation, review, and other roles. A deeper reasoning model can resolve uncertain decisions, while an efficient coding model implements a bounded brief. Independent assignments can run in parallel after agreeing shared boundaries. Actual savings depend on model prices, context, task complexity, and coordination overhead. These preferences guide delegated roles, not the model running the current chat.",
+    "1. Describe the outcome in one prompt.\n2. Kishu mode selects the workflow and applies your preferences.\n3. Assign planning, implementation and review when useful.\n4. Kishu’s design taste engine guides interface work.\n5. Read what changed, what was checked and what remains.",
+    "## Roles and token usage",
+    "You can choose a supported model and reasoning effort for each role. Unset roles inherit the parent model. A small task can stay with the current agent.",
+    "[See how Kishu splits the work](" + base + "#subagents). Kishu uses pstack’s playbooks to decide when to bring in subagents. The planner identifies dependencies, the designer shapes the interface, implementers can build separate parts in parallel and a reviewer checks the changes. The main agent integrates and tests the result.",
+    "You can use a frontier model to plan a feature and a faster coding model to implement it. Each subagent gets the goal, relevant files and checks. Leaving out unrelated chat history can save input tokens.",
     "## Installation and activation",
-    "The commands below install the v0.1.7 release. You need Python 3.11+ and Git. Choose one native plugin or standalone export per harness.",
-    "```sh\ngit clone --branch v0.1.7 --single-branch " + config.repository + ".git\ncd kishu-stack\npython scripts/kishu.py install --harness codex\n```",
+    "The commands below install the v0.1.8 release. You need Python 3.11+ and Git. Choose one native plugin or standalone export per harness.",
+    "```sh\ngit clone --branch v0.1.8 --single-branch " + config.repository + ".git\ncd kishu-stack\npython scripts/kishu.py install --harness codex\n```",
     "Use `--harness cursor` or `--harness claude` for those hosts. Start a fresh session after installation. To refresh an existing development install, run the install command from that checkout. Kishu’s update command installs the latest published stable release.",
     "| Host | Work command | Model setup |\n| --- | --- | --- |\n| Codex plugin | `$kishu:kishu-mode` | `$kishu:kishu setup` |\n| Cursor | `/kishu-mode` | `/kishu setup` |\n| Claude Code | `/kishu:kishu-mode` | `/kishu:kishu setup` |",
     "## Common questions",
     ...faqs.map(({ question, answer }) => "### " + question + "\n\n" + answer),
     "## A real project",
-    "This website was built using Kishu mode. Its source, behavior tests, and browser-verification record are in the repository’s site directory. The example engineering tasks are illustrative.",
+    "This website was built using Kishu mode. [Trace the actual handoffs and run five browser checks](" + absolute("built-with-kishu.html") + "). See [how focused briefs can save tokens](" + base + "#tokens) or [explore the three case studies](" + absolute("case-studies/mmo.html") + ").",
     "## Open-source foundations",
     "- pstack, Lauren Tan, MIT: engineering playbooks, adapted by Kishu.\n- Impeccable, Paul Bakaus, Apache-2.0: design guidance.\n- i-have-adhd, Ayoub G., MIT: the starting point for ADHD-aware communication.\n\nKishu’s code is MIT licensed. Original upstream licenses and notices remain with the bundle. Attribution does not imply endorsement.",
     "## Source and documentation",
     "- [Website](" + base + ")\n- [Repository and setup guide](" + config.repository + ")\n- [Build story](" + config.repository + "/blob/main/site/BUILD_STORY.md)\n- [Verification record](" + config.repository + "/blob/main/site/VERIFICATION.md)\n- [Licenses and attribution](" + config.repository + "/blob/main/THIRD_PARTY_NOTICES.md)",
   ].join("\n\n") + "\n";
-  const llms = "# Kishu\n\n> " + config.description + "\n\nKishu is an open-source plugin for existing coding agents. Kishu mode coordinates work; it does not run visitor prompts on this website. Model choices depend on the host. Cost and time savings are task dependent, and the walkthroughs are illustrative.\n\n## Product and setup\n\n- [Product overview and common questions](" + absolute("index.md") + "): model roles, multi-PR plans, stable installation commands, and attribution.\n- [Source and full installation guide](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/README.md): authoritative repository documentation.\n\n## Project evidence\n\n- [Site build story](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/site/BUILD_STORY.md): the site as a real Kishu project.\n- [Executed verification](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/site/VERIFICATION.md): actual checks and limitations.\n- [Third-party notices](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/THIRD_PARTY_NOTICES.md): upstream authors and licenses.\n";
+  const llms = "# Kishu\n\n> " + config.description + "\n\nKishu is an open-source plugin for existing coding agents. Kishu mode coordinates work. The website runs examples locally. Model choices depend on the host. Focused briefs can reduce repeated context. The walkthroughs are illustrative.\n\n## Product and setup\n\n- [Product overview and common questions](" + absolute("index.md") + "): model roles, multi-PR plans, stable installation commands, and attribution.\n- [Source and full installation guide](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/README.md): authoritative repository documentation.\n\n## Project evidence\n\n- [Case studies](" + absolute("case-studies/mmo.html") + ") covering the three parallel builds.\n- [Interactive build log](" + absolute("built-with-kishu.html") + "): actual handoffs and browser checks.\n- [Site build story](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/site/BUILD_STORY.md): the site as a real Kishu project.\n- [Executed verification](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/site/VERIFICATION.md): actual checks and limitations.\n- [Third-party notices](https://raw.githubusercontent.com/SPDUK/kishu-stack/main/THIRD_PARTY_NOTICES.md): upstream authors and licenses.\n";
   const robots = "# Serve at the host root to control crawling.\n# A GitHub Pages project-subpath copy does not override the host's robots.txt.\nUser-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: " + absolute("sitemap.xml") + "\n";
-  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>' + escapeHtml(base) + '</loc></url>\n</urlset>\n';
+  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    [base, absolute("built-with-kishu.html"), absolute("case-studies/mmo.html")].map(url => '  <url><loc>' + escapeHtml(url) + '</loc></url>\n').join("") +
+    '</urlset>\n';
   return { head, faq, graph, files: { "index.md": markdown, "llms.txt": llms, "robots.txt": robots, "sitemap.xml": sitemap } };
 }
 

@@ -78,8 +78,8 @@
     "locators":[
       {"source":"current:skills/statechart/scripts/ir.ts","contains":"RERUN_STATES = 100_000"},
       {"source":"current:skills/statechart/scripts/ir.ts","contains":"CHART_STATES = 500"},
-      {"source":"current:skills/statechart/SKILL.md","contains":"After the first break"},
-      {"source":"current:skills/statechart/SKILL.md","contains":"budget of 500 states"}
+      {"source":"current:skills/statechart/SKILL.md","contains":"Reruns after the first break"},
+      {"source":"current:skills/statechart/SKILL.md","contains":"the chart budget is 500 states"}
     ]
   },
   {

@@ -5,6 +5,8 @@ description: "Kishu's general working mode: use for /kishu-mode, $kishu-mode, $k
 
 # Kishu mode
 
+If the user excludes plugins, skills or Kishu, skip Kishu and its libraries for that scope.
+
 For `/kishu setup` or `kishu-mode setup`, use the [setup walkthrough](../../guides/setup.md). For `/kishu update` or `kishu-mode update`, use the [Kishu updater](../../guides/update.md). These are administration requests, not ordinary implementation tasks.
 
 Read [Kishu's router](../../lib/pstack/skills/kishu-mode/SKILL.md) once for this task, then follow the route that fits the user's request. Resolve that link from this file, not the project working directory. Keep the mode active for the chat unless the user turns it off; reuse instructions already loaded and still in context.

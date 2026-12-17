@@ -1,0 +1,14 @@
+{
+  "name": "@cursor-skill/statechart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "fast-check": "5.0.1",
+    "jsdom": "31.3.0",
+    "mermaid": "13.0.0",
+    "pele": "1.13.0"
+  }
+}

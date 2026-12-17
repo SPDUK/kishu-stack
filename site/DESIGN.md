@@ -1,111 +1,86 @@
 ---
 name: Kishu
-description: Warm editorial design that makes model routing and useful handoffs visible.
+description: A Japanese woodblock print meets an interactive routing diagram.
 colors:
-  paper: "#f6f3e9"
-  ink: "#192c26"
-  vermilion: "#ed5035"
-  mint: "#b7d4bd"
-  mint-light: "#e5ece0"
-  ivory: "#fff9ec"
-  muted: "#56605a"
-  line: "#d2d5c8"
-  coral-light: "#f1d7c9"
+  moonlight: "#011021"
+  daylight: "#ffeac9"
+  brush: "#ff552f"
+  paper: "#fdf4e7"
+  ink: "#102736"
+  vermilion: "#e73619"
+  action: "#de3217"
+  link: "#c22d17"
+  mint: "#94e8c7"
+  peach: "#ff8968"
+  muted: "#394956"
+  wash: "#fffcf6"
+  soft: "#f5ebdc"
 typography:
   display:
-    fontFamily: "Bricolage, Georgia, serif"
-    fontSize: "clamp(54px, 6.6vw, 88px)"
-    fontWeight: 700
-    lineHeight: 1.02
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(57px, 7.07vw, 146px)"
+    fontWeight: 790
+    lineHeight: 1
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Bricolage, Georgia, serif"
-    fontSize: "clamp(36px, 4.2vw, 56px)"
-    fontWeight: 700
-    lineHeight: 1.08
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(44px, 4.95vw, 74px)"
+    fontWeight: 790
+    lineHeight: 1.02
     letterSpacing: "-0.04em"
   title:
-    fontFamily: "Bricolage, Georgia, serif"
-    fontSize: "26px"
+    fontFamily: "Bricolage, Geist, sans-serif"
+    fontSize: "clamp(24px, 2vw, 32px)"
     fontWeight: 700
-    lineHeight: 1.08
+    lineHeight: 1.14
   body:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "15px"
+    fontFamily: "Geist, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.65
-  introduction:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.7
-  detail:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.65
-  compact:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "13px"
-    fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "Geist, Arial, sans-serif"
-    fontSize: "12px"
-    fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.55
   code:
     fontFamily: "Geist Mono, monospace"
-    fontSize: "12px"
-    lineHeight: 1.85
+    fontSize: "14px"
+    lineHeight: 1.6
 rounded:
-  control: "6px"
-  panel: "14px"
+  control: "99px"
+  panel: "18px"
 spacing:
   related: "12px"
   control: "16px"
   group: "24px"
-  panel: "32px"
-  gutter: "48px"
-  section: "104px"
+  panel: "36px"
+  section: "clamp(74px, 8vw, 124px)"
 ---
 
 # Kishu design system
 
-The existing Japanese-inspired studio identity remains: warm paper, deep green ink, mint, restrained vermilion accents, Bricolage display type, and an unnamed puppy. The hierarchy now leads with routing and handoffs. The puppy appears as a small accent and logo, without a character name, separate showcase, or download offer.
+Four Kishu agents frame the title. The planner reads a map, the designer carries a brush, the implementer types and the reviewer inspects the work. Directly below, a folded message takes the visitor’s task through the router. Use large areas of pale paper for reading and deep ink for the network, night flight, installation and executable checks.
 
-## Composition
+## Identity and type
 
-The hero pairs a value statement with a concrete request → router → planner → implementer illustration. The full-width footer ties this to the visitor’s existing editor. A five-step editorial flow then names the mechanism explicitly: prompt, Kishu router, pstack plan/build, conditional Impeccable guidance, and clear output. The sequence numbers convey order.
+Keep the original stamp and lowercase wordmark with its red stop. Pair Fraunces headlines with brush lettering. Bricolage identifies the brand and subheads. Geist handles reading and controls, with Geist Mono for commands. The scarf and printed sun pick up the vermilion display text. Use the deeper red for small links. Each of the four roles has a distinct icon and signal color. A peach title and a vermilion brushstroke connect the token explanation to the moonlit paper plane. Keep the illustration full bleed at the bottom of the hero and clear of actions at intermediate widths.
 
-The mint walkthrough section holds one joined workspace: prompt above, dark route controls on the left, and a light handoff artifact on the right. The benefit below explains why the current step helps. Visitors can play, pause, resume, inspect any step, or go directly to the result. Backend work omits the design stage.
+## Layout
 
-The model section pairs concrete benefits with a role picker. Peach marks deep reasoning, mint marks efficient coding, and a quiet neutral marks the current model. Text names every choice; color never stands alone. These are illustrative profiles, not measured cost or latency. A dark output section shows a concise handback. The real site case study, installation, and explicit upstream attribution follow.
+The reading area runs to 1270px. The landscape artwork spans up to 2160px. At 740px and below, a separate tall print places the characters below the actions. Check all four links in both lighting conditions after any illustration change. The navigation becomes a menu at 900px. The walkthrough switches to a horizontal step selector there. The main columns stack at 740px. At 535px the graph becomes vertical, with the agents sharing a row. Test the two extreme positions of the screenshot divider at 320px.
 
-## Type and surfaces
+The case studies use the same brand header, type, ink and paper as the homepage. The three arches lead to individual project spreads. Keep the phone capture clear of the main subject of the desktop shot. Each demo retains its own controls and type.
 
-Bricolage carries display headings. Geist carries explanations, labels, and controls. Geist Mono is reserved for commands and sequence numbers. Supporting text has a 12px minimum, including narrow screens; ordinary paragraphs are 14–18px. Artifact headings range from 26–32px, section headings from 34–56px, and the hero from 45–88px across breakpoints. Tracking never falls below -0.04em.
+On the build log, a sticky index follows the seven chapters on larger screens. The list carries the full account without that index on phones and short windows. The matched routing captures must have identical bounds and remain legible through the text summary and explicit before and after controls.
 
-Most sections use open editorial spacing and thin rules. The route illustration and walkthrough use selective soft depth, with no extra outer border. The model picker has a single fine border and no shadow. Controls use a 6px radius; major work surfaces use 14px. The puppy is an original raster asset, not a replacement drawing.
+## Interaction
 
-## Responsive behavior
+The map presents four common roles. Each role opens its brief in the selected task. Designer uses the invitation example when the current task has no interface. The token section links to the subagent guide. Each portrait comes from the matching wide or tall night print. Preserve the common roles in the same order as the map. Keep the pstack specialists in a native disclosure that works without JavaScript.
 
-- Above 850px: hero, model section, output, and installation use paired columns. The workflow overview runs horizontally.
-- At 850px and below: those major regions stack. The overview becomes a readable vertical sequence; its copy is not reduced to a row of tiny cards.
-- At 600px and below: the demo steps become a compact horizontal control strip directly above the artifact. The active role remains visible in the detail pane. The five-step and four-step scenarios each fill the available width.
-- At 400px and below: each model selector sits beneath its label at full width, so long profile names remain readable.
-- Gutters change from 48px to 36px, 28px, 20px, then 16px. Touch controls remain at least 44px tall.
+A 4.8-second loop follows the measured endpoints. Pause when hidden or off screen. Preserve the visitor’s explicit pause. Under reduced motion keep the colored lines and role links visible with no moving planes. Scale the paper shape inside the moving group on small screens to keep its origin on the path.
 
-## Motion and accessibility
+The walkthrough advances at 3.9 seconds per step with pause, resume, step selection and a direct result. Reduced motion prevents the flight and automatic step transitions. The mobile menu moves keyboard focus into its links and returns it on Escape.
 
-Motion has a quiet, deliberate rhythm. Hero copy arrives in a short stagger; the route surface settles over 850ms, then the puppy gives a 1.25s curious tilt and small lift. Hover, keyboard focus, or a tap offers another greeting. The wordmark stamp also tips briefly on hover or focus. These are bounded gestures with no idle loop.
+The cover starts at night. Switching to daylight loads the corresponding print at the current width. The sky has an independent pause button. Suspend painting off screen and in background tabs. Reduced motion removes drift and the circular transition. Keep text, characters and host marks still while the sky moves.
 
-Section text and surfaces enter once as they reach the viewport: a 620–760ms fade with 8–14px of travel and gentle deceleration. An open FAQ answer settles over 320ms. Focus immediately cancels a section entrance so controls remain fully visible. A bounded line draw connects the hero’s routing stages. Selecting a demo step replaces the artifact with a 360ms horizontal reveal; interrupted transitions cancel cleanly. Step selection and model choices use 180–250ms color feedback.
+Tapping or focusing an interactive work sample pauses its timer. The showcase uses one front link, two project controls and a swipe. Its side previews extend past the frame on purpose. With scripts off, show three regular links. On the build log, present both covers in document order.
 
-Playback advances at 2.6 seconds per step and always has pause/resume and direct step controls. Leaving the visible page pauses it and cancels decorative motion. Reduced-motion preference removes spatial animation, including greetings and entrances, and completes playback immediately; manually inspecting steps still works. Motion uses progressive enhancement: content is visible without JavaScript, and no entrance leaves persistent hidden styles behind.
+## Evidence
 
-Use semantic headings, ordered flows, native select controls, keyboard-operable tab lists, visible focus, live status messages, and a skip link. Content is visible before JavaScript. Failed clipboard access leaves the commands and setup request available for manual selection.
-
-## Product language and attribution
-
-Kishu owns the working experience. Explain model roles through user outcomes: focus expensive reasoning, reduce repeated exploration, and parallelize independent work when helpful. Do not claim universal savings or invent benchmark numbers. Explicit credits retain pstack, Impeccable, i-have-adhd, their authors, and their licenses. Historical raster prompts remain provenance, not public mascot naming.
+The [build story](BUILD_STORY.md), [references](COMPONENTS.md) and [checks](VERIFICATION.md) document the artwork, component adaptations, actual handoffs and local testing. Preserve attribution for the three Kishu foundations in the dedicated credits section.

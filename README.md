@@ -36,10 +36,10 @@ Kishu is a resourceful generalist. Your instructions, project requirements and h
 
 Python 3.11+ is needed for the maintenance/install script. Git is needed to fetch or update upstreams. The generated `plugin/` is self-contained; installing it does not require the upstream checkouts.
 
-These commands install [Kishu v0.1.7](https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.7).
+These commands install [Kishu v0.1.8](https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.8).
 
 ```sh
-git clone --branch v0.1.7 --single-branch https://github.com/SPDUK/kishu-stack.git
+git clone --branch v0.1.8 --single-branch https://github.com/SPDUK/kishu-stack.git
 cd kishu-stack
 python scripts/kishu.py install --harness codex
 ```
@@ -176,7 +176,7 @@ Kishu brings three open-source foundations together with its own working prefere
 
 Original licenses, notices, and upstream links remain in the bundle. See [third-party notices](THIRD_PARTY_NOTICES.md) and [pinned source revisions](upstreams.lock.json) for provenance. Credit does not imply endorsement by the upstream authors.
 
-Kishu v0.1.7 bundles **pstack 0.15.44**, **Impeccable 4.10.0** (engine **0.1.27**), and **i-have-adhd 0.4.1**. The refresh keeps Kishu's adapted plan checker and adds motion review guidance to its design taste engine. [Verification record](docs/verification.md#dependency-refresh--november-19-2026)
+[Kishu v0.1.8](docs/releases/v0.1.8.md) bundles **pstack 0.15.51**, **Impeccable 4.13.16** (engine **0.1.51**) and **i-have-adhd 0.5.0**.
 
 [Publication and license notes](docs/licensing.md) cover the code, fonts and generated showcase artwork.
 

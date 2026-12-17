@@ -11,7 +11,12 @@ The same unnamed puppy is used as decorative flair across the website, README an
 - `favicon-32.png`, `favicon.ico`: browser icons.
 - `apple-touch-icon.png`: 180 × 180 touch icon.
 - `kishu-readme-light.svg`, `kishu-readme-dark.svg`: self-contained wordmark lockups with embedded mascot and font.
-- `kishu-social.jpg`: current 1200 × 630 social preview, rendered from `site/brand-render.html` with the original puppy asset.
+- `kishu-social.jpg` is the current 1200 × 630 social preview, rendered from `site/brand-render.html` with the stamp and the new illustrated landscape.
+- `kishu-night.webp` and `kishu-day.webp` are 1672 × 941 cover plates. Their `-tall.webp` counterparts have separate 941 × 1672 compositions. Keep role links aligned with the painted props in both views.
+- `role-stamps.webp` is a transparent four-portrait strip in planner, designer, implementer and reviewer order. `whole-team.webp` is the brush lettering mask. Each has a generation record alongside it.
+- `draft-before.jpg` and `draft-after.jpg` are local Edge screenshots for the cover comparison at 1360 × 882, both with reduced motion.
+- `kishu-leap.webp`, `kishu-flight.webp` and `kishu-studio.webp` are original 1536 × 1024 illustrations. See their adjacent JSON files.
+- `route-before.png` and `route-after.png` show the original animation and its first correction in Edge. These captures predate the role portraits. Both use the same 1170 × 240 view around the center of the routing diagram around seven seconds after it entered view.
 - `kishu-social.png`: preserved artwork from the earlier page revision; no longer referenced in public metadata.
 
 ## Colors
@@ -37,4 +42,4 @@ Use the stamp at 24 pixels and above; use the full puppy at 96 pixels and above.
 
 For a simple stamp: `<img src="docs/brand/kishu-stamp.png" width="96" alt="Kishu puppy">`.
 
-The Bricolage Grotesque, Geist and Geist Mono typefaces are distributed under the SIL Open Font License; their license notices are included with the site. No third-party character artwork was used as a reference.
+Fraunces, Bricolage Grotesque, Geist and Geist Mono use the SIL Open Font License. Their license notices ship with the site. No third-party character artwork was used as a reference.

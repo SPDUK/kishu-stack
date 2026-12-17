@@ -1,0 +1,12 @@
+{
+  "reference": [
+    "kishu-stamp-256.png",
+    "kishu-day.webp"
+  ],
+  "createdAt": "2026-12-17",
+  "generator": "OpenAI Image Generation",
+  "width": 2172,
+  "height": 724,
+  "format": "WebP",
+  "prompt": "A transparent extra-wide single horizontal row sprite sheet, aspect ratio 4:1. Exactly FOUR separate immaculate developer app icons, each a distinct Kishu dog, arranged in a row across the image, total four heads, equally spaced at 12.5%, 37.5%, 62.5%, and 87.5% across the image on a transparent background, all four in one horizontal line. Each individual head fills its own square with a generous consistent transparent margin. No overlap. Use the simple shape and proportions of the supplied puppy head icon as the exact template for all four. Each is the same cute chibi Japanese white Kishu dog face, black oval eyes, tiny rounded black triangular nose, soft pink circular cheeks, pointed ears, happy smile, vermilion scarf with one cream star, bold midnight blue outline. Face and neckerchief only, NO body. Adapt each with one different prop inspired by the four characters in the second picture. Left to right: (1) a wise planner dog wearing thin circular dark reading glasses, (2) an artist dog wearing a tilted red beret, holding a single small bamboo red-tipped paint brush on the right side, (3) developer dog wearing dark navy studio headphones with one closed laptop with a tiny white paw print just seen at the bottom under its face, (4) a detective dog peering through a single big brass-rimmed magnifying glass over his right eye. All different. They are smiling, smart-looking, endearing and iconic. Each symbol is instantly readable at tiny size, solid flat colors, clean line work. Crisp professional brand graphics, transparent backgrounds. No backdrop or drop shadow, no writing, no labels, no border, no circles or geometric containers, no dividers. Transparent gaps around and between the four."
+}

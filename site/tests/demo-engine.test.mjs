@@ -6,9 +6,6 @@ import {
   getCommand,
   getInstallCommand,
   createDemoController,
-  DEFAULT_ROLES,
-  getRoleProfile,
-  getSetupPrompt,
 } from "../dist/demo-engine.mjs";
 
 function fakeClock() {
@@ -59,9 +56,9 @@ function setup(options = {}) {
 }
 
 test("visual scenarios include design while the backend fix skips it", () => {
-  assert.equal(getScenario("debug").phases.some(({ name }) => name === "design"), false);
-  assert.equal(getScenario("build").phases.some(({ name }) => name === "design"), true);
-  assert.equal(getScenario("refactor").phases.some(({ name }) => name === "design"), true);
+  assert.equal(getScenario("debug").phases.some(({ role }) => role === "designer"), false);
+  assert.equal(getScenario("build").phases.some(({ role }) => role === "designer"), true);
+  assert.equal(getScenario("refactor").phases.some(({ role }) => role === "designer"), true);
   assert.equal(getScenario("unknown").id, "build");
   assert.equal(getScenario().id, "build");
 });
@@ -283,15 +280,33 @@ test("showing the result cancels playback and still allows inspection and replay
   assert.deepEqual(controller.getState(), disposed);
 });
 
-test("role choices propagate into a usable setup request with safe fallbacks", () => {
-  const roles = { ...DEFAULT_ROLES, implementer: "reasoning", reviewer: "current" };
-  const request = getSetupPrompt(roles);
-  assert.match(request, /deep reasoning for implementation/);
-  assert.match(request, /current chat model for review/);
-  assert.match(request, /supported model IDs and reasoning effort/);
-  assert.equal(getRoleProfile({ planner: "toString" }, "planner").label, "Deep reasoning");
-  assert.equal(getRoleProfile({}, "implementer").label, "Fast coding");
-  assert.equal(DEFAULT_ROLES.implementer, "coding");
+test("opening Designer from the backend task gives a usable UI example in one update", () => {
+  const { controller, clock, changes } = setup();
+  controller.select("debug");
+  controller.run();
+  const [old] = clock.ids;
+  const before = changes.length;
+  const state = controller.showRole("designer");
+  assert.equal(state.scenarioId, "build");
+  assert.equal(state.status, "paused");
+  assert.equal(getScenario(state.scenarioId).phases[state.phaseIndex].role, "designer");
+  clock.fireStale(old);
+  assert.equal(changes.length, before + 1);
+  assert.deepEqual(controller.getState(), state);
+});
+
+test("a role link preserves the current task when it has that role", () => {
+  for (const task of SCENARIOS) {
+    const { controller } = setup();
+    controller.select(task.id);
+    task.phases.forEach((step, index) => {
+      const state = controller.showRole(step.role);
+      assert.equal(state.scenarioId, task.id);
+      assert.equal(state.phaseIndex, index);
+    });
+    const before = controller.getState();
+    assert.deepEqual(controller.showRole("unknown"), before);
+  }
 });
 
 test("resume continues from the inspected step instead of restarting", () => {

@@ -75,7 +75,14 @@ export function getSeries(state) {
     };
   });
   const offset = asset.price - points.at(-1).price;
-  return points.map((point) => ({ ...point, price: point.price + offset }));
+  // Anchor both ends of the daily series to the quoted 24h change.
+  const openingOffset = state.timeframe === "24H"
+    ? asset.price / (1 + asset.change / 100) - points[0].price - offset
+    : 0;
+  return points.map((point, index) => ({
+    ...point,
+    price: point.price + offset + openingOffset * (1 - index / (points.length - 1)),
+  }));
 }
 
 export function placeOrder(state, { side, symbol = state.selected, amount }) {

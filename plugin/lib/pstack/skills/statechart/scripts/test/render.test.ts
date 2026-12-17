@@ -1,11 +1,8 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import { createRequire } from "node:module";
-import os from "node:os";
 import path from "node:path";
 import { before, test } from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { mermaid as chartText } from "../backends/mermaid.ts";
 import type { Graph } from "../ir.ts";
 import { walk } from "../passes/reach.ts";
@@ -22,31 +19,15 @@ const guide = fs.readFileSync(path.join(here, "../../references/render.md"), "ut
 const css = guide.match(/```css\n([\s\S]*?)```/);
 assert.ok(css, "references/render.md has no css block");
 const theme = css[1];
-const cache = path.join(
-  process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), ".cache"),
-  "statechart",
-);
-const install = (name: string, ...packages: string[]) => {
-  const dir = path.join(cache, name);
-  execFileSync(
-    "npm",
-    ["install", "--prefix", dir, "--no-audit", "--no-fund", "--save-exact", ...packages],
-    { stdio: ["ignore", "pipe", "pipe"] },
-  );
-  return createRequire(path.join(dir, "package.json"));
-};
-
 let render: Render;
 let mermaid: Mermaid;
 let html: Html;
 before(async () => {
-  const pele = install("test-pele-1.9.0", "pele@1.9.0");
-  ({ render } = await import(pathToFileURL(pele.resolve("pele")).href));
-
-  const parser = install("test-mermaid-11.16.0", "mermaid@11.16.0", "jsdom@26.1.0");
-  const { window } = new (parser("jsdom").JSDOM)("");
+  ({ render } = await import("pele"));
+  const { JSDOM } = await import("jsdom");
+  const { window } = new JSDOM("");
   Object.assign(globalThis, { window, document: window.document, DOMParser: window.DOMParser });
-  mermaid = (await import(pathToFileURL(parser.resolve("mermaid")).href)).default;
+  mermaid = (await import("mermaid")).default;
   html = (markup) => {
     const t = window.document.createElement("template");
     t.innerHTML = markup;
@@ -61,7 +42,7 @@ for (const chart of charts) {
   const marks = [...text.matchAll(/^ {2}class (\w+) (\w+)$/gm)];
   for (const [, , mark] of marks) classes.add(mark);
 
-  test(`${name} renders in Pele 1.9.0 with each class on its node`, () => {
+  test(`${name} renders in Pele with each class on its node`, () => {
     const { svg } = render(text);
     assert.match(svg, /^<svg /);
     for (const [, id, mark] of marks)
@@ -102,7 +83,7 @@ const pathPoints = (d: string) => {
   return points;
 };
 
-test("an arrow into a parent from its only way in stays out of the parent's title bar in Pele 1.9.0", () => {
+test("an arrow into a parent from its only way in stays out of the parent's title bar in Pele", () => {
   const graph: Graph = { states: new Map(), steps: [] };
   for (const [id, at] of [
     ["ask", "Asking your view for labels"],

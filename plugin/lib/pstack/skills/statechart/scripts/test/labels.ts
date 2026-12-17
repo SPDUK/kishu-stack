@@ -18,17 +18,14 @@ type MermaidNode = {
 
 export type Mermaid = {
   parse: (text: string) => Promise<unknown>;
-  mermaidAPI: {
-    getDiagramFromText: (text: string) => Promise<{
-      db: {
-        getData: () => {
-          nodes: MermaidNode[];
-          edges: { start: string; end: string; label?: string }[];
-          direction?: string;
-        };
-      };
-    }>;
-  };
+  prepare: (text: string) => Promise<{
+    parse: { model: {
+      direction: string;
+      states: { id: string; kind: string; parent?: string; direction?: string; descriptions: string[] }[];
+      regions: { id: string; parent: string }[];
+      transitions: { from: string; to: string; label: string }[];
+    } };
+  }>;
 };
 
 export type Html = (markup: string) => string;
@@ -449,7 +446,20 @@ const edgeKeys = (edges: string[][], withLabels: boolean) => {
 async function readMermaid(text: string, want: Want, { mermaid, html }: Tools, problems: string[]) {
   let data;
   try {
-    data = (await mermaid.mermaidAPI.getDiagramFromText(text)).db.getData();
+    const { model } = (await mermaid.prepare(text)).parse;
+    const parents = new Map(model.regions.map((r) => [r.id, r.parent]));
+    data = {
+      direction: model.direction,
+      nodes: model.states.map((s) => ({
+        id: s.id,
+        shape: s.kind === "start" ? "stateStart" : s.kind === "end" ? "stateEnd" : s.kind,
+        isGroup: s.kind === "composite",
+        parentId: s.parent && (parents.get(s.parent) ?? s.parent),
+        dir: s.direction,
+        label: s.descriptions.join(" "),
+      })),
+      edges: model.transitions.map((e) => ({ start: e.from, end: e.to, label: e.label })),
+    };
   } catch (e) {
     if (!(e instanceof Error)) throw e;
     problems.push(`mermaid-refuses: ${e.message.split("\n")[0]}`);

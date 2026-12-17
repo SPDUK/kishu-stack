@@ -24,15 +24,19 @@ function announce(message) { $("#announcer").textContent = message; }
 
 function renderMarkets() {
   const focused = document.activeElement?.dataset?.focusKey;
+  const gainers = state.assets.filter((asset) => asset.change >= 0).length;
+  $("#advancers").textContent = `${gainers} advancing`;
+  $("#decliners").textContent = `${state.assets.length - gainers} declining`;
+  $(".breadth-bar").innerHTML = state.assets.map((_, i) => `<i class="${i < gainers ? "positive" : "negative"}"></i>`).join("");
   const assets = state.assets.filter((asset) => (!onlyWatchlist || state.watchlist.includes(asset.symbol)) && `${asset.name} ${asset.symbol}`.toLowerCase().includes(query));
   $("#market-list").innerHTML = assets.map((asset) => {
     const watched = state.watchlist.includes(asset.symbol);
-    return `<div class="market-row${asset.symbol === state.selected ? " selected" : ""}"><button class="market-select" data-asset="${asset.symbol}" data-focus-key="select-${asset.symbol}" aria-pressed="${asset.symbol === state.selected}" aria-label="View ${asset.name}, ${money(asset.price)}, ${percent(asset.change)} in 24 hours">${coin(asset)}<div class="market-identity"><div><div class="market-symbol">${asset.symbol}</div><div class="market-name">${asset.name}</div></div><div class="market-quote"><div class="market-price">${number(asset.price)}</div><div class="market-change ${asset.change >= 0 ? "positive" : "negative"}">${percent(asset.change)}</div></div></div></button><button class="star-button" data-watch="${asset.symbol}" data-focus-key="watch-${asset.symbol}" aria-label="${watched ? "Remove" : "Add"} ${asset.name} ${watched ? "from" : "to"} watchlist" aria-pressed="${watched}">${icon("i-star")}</button></div>`;
+    return `<div class="market-row${asset.symbol === state.selected ? " selected" : ""}"><button class="market-select" data-asset="${asset.symbol}" data-focus-key="select-${asset.symbol}" aria-pressed="${asset.symbol === state.selected}">${coin(asset)}<div class="market-identity"><div><div class="market-symbol">${asset.symbol}</div><div class="market-name">${asset.name}</div></div><div class="market-quote"><div class="market-price">${number(asset.price)}</div><div class="market-change ${asset.change >= 0 ? "positive" : "negative"}">${percent(asset.change)}</div></div></div></button><button class="star-button" data-watch="${asset.symbol}" data-focus-key="watch-${asset.symbol}" aria-label="${watched ? "Remove" : "Add"} ${asset.name} ${watched ? "from" : "to"} watchlist" aria-pressed="${watched}">${icon("i-star")}</button></div>`;
   }).join("");
   $("#market-empty").hidden = assets.length > 0;
-  $("#market-empty").textContent = query ? "No assets match. Try a name or symbol, like ETH." : "Your watchlist is clear. Choose All assets and star a market to add it here.";
+  if (!assets.length) $("#market-empty").textContent = query ? "No assets match. Try a name or symbol, like ETH." : "Your watchlist is clear. Choose All assets and star a market to add it here.";
   $("#watchlist-count").textContent = state.watchlist.length;
-  if (focused) document.querySelector(`[data-focus-key="${focused}"]`)?.focus({ preventScroll: true });
+  if (focused) ($(`[data-focus-key="${focused}"]`) || $("[data-watch]") || $("#all-markets")).focus({ preventScroll: true });
 }
 
 function renderPortfolio() {
@@ -58,15 +62,16 @@ function renderQuote() {
   $("#selected-price").textContent = money(asset.price);
   $("#selected-change").innerHTML = `${percent(asset.change)} <span>24h</span>`;
   $("#selected-change").className = `price-change ${asset.change >= 0 ? "positive" : "negative"}`;
-  $("#day-high").textContent = number(asset.price * 1.0126);
-  $("#day-low").textContent = number(asset.price * 0.9651);
+  const day = getSeries({ ...state, timeframe: "24H" }).map(point => point.price);
+  $("#day-high").textContent = number(Math.max(...day));
+  $("#day-low").textContent = number(Math.min(...day));
   $("#day-volume").textContent = `$${asset.volume}`;
   const watched = state.watchlist.includes(asset.symbol);
   $("#asset-watch").setAttribute("aria-pressed", String(watched));
   $("#asset-watch").setAttribute("aria-label", `${watched ? "Remove" : "Add"} ${asset.name} ${watched ? "from" : "to"} watchlist`);
 }
 
-function renderChart() {
+function renderChart(transition = false) {
   const asset = selectedAsset();
   lastSeries = getSeries(state);
   const prices = lastSeries.map((point) => point.price);
@@ -76,16 +81,42 @@ function renderChart() {
   const y = (price) => 12 + (1 - (price - lower) / (upper - lower)) * 226;
   const points = lastSeries.map((point, index) => [x(index), y(point.price)]);
   const path = points.map(([px, py], index) => `${index ? "L" : "M"}${px.toFixed(2)},${py.toFixed(2)}`).join(" ");
+  const chart = $(".price-chart");
+  const last = y(asset.price);
+  chart.classList.toggle("down", asset.price < prices[0]);
+  chart.style.setProperty("--last-price", `${last / 320 * 100}%`);
   const grid = [0, 1, 2, 3, 4].map((index) => {
     const py = 15 + index * 55;
     return `<path d="M0 ${py}H800" stroke="#2a3543" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
   }).join("");
   const volume = lastSeries.map((point, index) => {
     const isUp = !index || point.price >= lastSeries[index - 1].price;
-    return `<rect x="${x(index) - 2.4}" y="${320 - point.volume * 0.43}" width="4.8" height="${point.volume * 0.43}" fill="${isUp ? "#3e6a61" : "#6a444d"}" opacity=".48"/>`;
+    return `<rect x="${x(index) - 2.4}" y="${320 - point.volume * 0.43}" width="4.8" height="${point.volume * 0.43}" fill="${isUp ? "#4c9f8d" : "#b36175"}" opacity=".58"/>`;
   }).join("");
-  $("#price-svg").innerHTML = `${grid}<path d="${path} L800,252 L0,252 Z" fill="#8bdfc5" opacity=".035"/><g>${volume}</g><path d="${path}" fill="none" stroke="#8bdfc5" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M0 ${y(asset.price)}H800" stroke="#8bdfc5" opacity=".26" stroke-width="1" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><circle cx="800" cy="${y(asset.price)}" r="3" fill="#8bdfc5"/><g id="crosshair" hidden><path id="crosshair-line" stroke="#8c9fb5" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><circle id="crosshair-point" r="4" fill="#101721" stroke="#a0e8d1" stroke-width="2" vector-effect="non-scaling-stroke"/></g>`;
-  $("#price-axis").innerHTML = [0, 1, 2, 3, 4].map((index) => `<span style="top:${(15 + index * 55) / 320 * 100}%">${number(upper - (upper - lower) * ((15 + index * 55 - 12) / 226), asset.price < 10 ? 3 : 0)}</span>`).join("");
+  $("#price-svg").innerHTML = `
+    <defs><linearGradient id="price-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="var(--trend)" stop-opacity=".26"/>
+      <stop offset="1" stop-color="var(--trend)" stop-opacity=".01"/>
+    </linearGradient></defs>
+    ${grid}
+    <path d="M200 15V235 M400 15V235 M600 15V235" stroke="#2a3543" stroke-dasharray="3 5" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="${path} L800,252 L0,252 Z" fill="url(#price-fill)"/>
+    <g>${volume}</g>
+    <path d="${path}" fill="none" stroke="var(--trend)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <path d="M0 ${last}H800" stroke="var(--trend)" opacity=".58" stroke-width="1" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>
+    <g id="crosshair" hidden>
+      <path id="crosshair-line" stroke="#a7b9ce" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+      <circle id="crosshair-point" r="4" fill="#101721" stroke="var(--trend)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </g>`;
+  const precision = Math.max(0, Math.ceil(-Math.log10((upper - lower) / 5)));
+  const labels = [15, 70, 125, 180, 235].filter(py => Math.abs(py - last) > 36).map(py => {
+    const price = upper - (upper - lower) * ((py - 12) / 226);
+    return `<span style="top:${py / 320 * 100}%">${number(price, precision)}</span>`;
+  });
+  $("#price-axis").innerHTML = labels.join("") + `<span class="price-marker">${number(asset.price)}</span>`;
+  if (transition && !reducedMotion.matches) {
+    $("#price-svg").animate([{ opacity: .45 }, { opacity: 1 }], {duration: 200, easing: "ease-out"});
+  }
   const date = ["1W", "1M"].includes(state.timeframe);
   $("#time-axis").innerHTML = [0, 20, 40, 60, 80].map((index) => `<span>${shortTime(lastSeries[index].time, date)}</span>`).join("");
   $("#chart-summary").textContent = `${asset.name} simulated ${state.timeframe} price history, from ${money(lastSeries[0].price)} to ${money(asset.price)}. Low ${money(min)}, high ${money(max)}. Volume bars are fictional.`;
@@ -108,7 +139,8 @@ function showInspection(index) {
   tooltip.hidden = false;
   tooltip.innerHTML = `<span>${shortTime(point.time, ["1W", "1M"].includes(state.timeframe))} UTC · ${state.selected}</span>${money(point.price)}`;
   const width = $("#chart-plot").clientWidth;
-  tooltip.style.left = `${Math.max(4, Math.min(width - 156, inspection / 80 * width - 70))}px`;
+  tooltip.style.left = `${Math.max(4, Math.min(width - tooltip.offsetWidth - 4, inspection / 80 * width - tooltip.offsetWidth / 2))}px`;
+  tooltip.style.top = y < 120 ? "48%" : "8px";
 }
 
 function hideInspection() {
@@ -119,6 +151,7 @@ function hideInspection() {
 
 function renderOrder() {
   const asset = selectedAsset();
+  $("#order-pair").textContent = `${asset.symbol} / USD`;
   const amount = Math.max(0, Number($("#order-amount").value) || 0);
   $("#order-available").textContent = side === "buy" ? `${number(state.cash)} USD` : `${number(asset.holding, 6)} ${asset.symbol}`;
   $("#order-quantity").textContent = `${number(amount / asset.price, 6)} ${asset.symbol}`;
@@ -138,7 +171,7 @@ function renderBook() {
     const level = direction === "ask" ? 4 - index : index + 1;
     const price = asset.price * (1 + (direction === "ask" ? 1 : -1) * level * 0.00011);
     const size = quantity * (7 + ((state.tick + index * 13 + (direction === "ask" ? 5 : 9)) % 41));
-    return `<div class="book-row ${direction}" style="--depth:${26 + ((index * 23 + state.tick * 3) % 70)}%"><span>${number(price)}</span><span>${number(size, asset.symbol === "BTC" ? 4 : 3)}</span><span>${number(size * price, 0)}</span></div>`;
+    return `<div class="book-row ${direction}" style="--depth:${size / (quantity * 47) * 100}%"><span>${number(price)}</span><span>${number(size, asset.symbol === "BTC" ? 4 : 3)}</span><span>${number(size * price, 0)}</span></div>`;
   }).join("");
   $("#asks").innerHTML = rows("ask");
   $("#bids").innerHTML = rows("bid");
@@ -162,7 +195,10 @@ function renderStatus() {
   $("#simulation-time").dateTime = new Date(time).toISOString();
 }
 
-function render() { renderMarkets(); renderPortfolio(); renderQuote(); renderChart(); renderOrder(); renderBook(); renderActivity(); renderStatus(); }
+function render(transition = false) {
+  renderMarkets(); renderPortfolio(); renderQuote(); renderChart(transition);
+  renderOrder(); renderBook(); renderActivity(); renderStatus();
+}
 function clearOrderMessage() {
   $("#order-error").textContent = "";
   $("#order-amount").removeAttribute("aria-invalid");
@@ -191,7 +227,7 @@ $("#market-list").addEventListener("click", (event) => {
   const watch = event.target.closest("[data-watch]");
   if (select) {
     state = selectAsset(state, select.dataset.asset);
-    hideInspection(); clearOrderMessage(); render();
+    hideInspection(); clearOrderMessage(); render(true);
     announce(`${selectedAsset().name} market selected.`);
   }
   if (watch) {
@@ -215,18 +251,29 @@ $("#asset-watch").addEventListener("click", () => { state = toggleWatchlist(stat
 $$('[data-timeframe]').forEach((button) => button.addEventListener("click", () => {
   state = selectTimeframe(state, button.dataset.timeframe);
   $$('[data-timeframe]').forEach((item) => { const active = item.dataset.timeframe === state.timeframe; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
-  hideInspection(); renderChart(); announce(`${state.timeframe} price history selected.`);
+  hideInspection(); renderChart(true); announce(`${state.timeframe} price history selected.`);
 }));
 $("#simulation-toggle").addEventListener("click", () => { state = { ...state, paused: !state.paused }; syncTimer(); renderStatus(); announce(state.paused ? "Market simulation paused." : "Market simulation resumed."); });
 document.addEventListener("visibilitychange", syncTimer);
 window.addEventListener("pagehide", () => { clearInterval(interval); interval = null; });
 window.addEventListener("pageshow", syncTimer);
 reducedMotion.addEventListener("change", (event) => { if (event.matches) { state = { ...state, paused: true }; syncTimer(); renderStatus(); } });
-$("#chart-plot").addEventListener("pointermove", (event) => { const rect = event.currentTarget.getBoundingClientRect(); showInspection(Math.round((event.clientX - rect.left) / rect.width * 80)); });
+function inspectPointer(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  showInspection(Math.round((event.clientX - rect.left) / rect.width * 80));
+}
+$("#chart-plot").addEventListener("pointermove", inspectPointer);
+$("#chart-plot").addEventListener("pointerdown", (event) => {
+  // Touch can dispatch pointerleave before the browser's synthetic click.
+  if (event.pointerType === "touch") event.currentTarget.focus({ preventScroll: true });
+  inspectPointer(event);
+});
+$("#chart-plot").addEventListener("pointercancel", hideInspection);
 $("#chart-plot").addEventListener("pointerleave", () => { if (document.activeElement !== $("#chart-plot")) hideInspection(); });
 $("#chart-plot").addEventListener("focus", () => showInspection(inspection ?? 80));
 $("#chart-plot").addEventListener("blur", hideInspection);
 $("#chart-plot").addEventListener("keydown", (event) => {
+  if (event.key === "Escape") hideInspection();
   if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
     event.preventDefault();
     showInspection(event.key === "Home" ? 0 : event.key === "End" ? 80 : (inspection ?? 80) + (event.key === "ArrowLeft" ? -1 : 1));
@@ -254,7 +301,7 @@ $("#order-form").addEventListener("submit", (event) => {
   clearOrderMessage();
   $("#order-amount").value = "";
   render(); setTab("activity");
-  $("#order-feedback").textContent = `Simulated ${side}: ${number(result.order.quantity, 6)} ${result.order.symbol} for ${money(result.order.amount)}. Added to Activity.`;
+  $("#order-feedback").textContent = `${side === "buy" ? "Bought" : "Sold"} ${number(result.order.quantity, 6)} ${result.order.symbol} for ${money(result.order.amount)}. Added to Activity.`;
 });
 for (const item of ["holdings", "activity"]) $(`#${item}-tab`).addEventListener("click", () => setTab(item));
 $(".ledger-tabs").addEventListener("keydown", (event) => {
@@ -263,6 +310,17 @@ $(".ledger-tabs").addEventListener("keydown", (event) => {
     setTab(event.key === "Home" ? "holdings" : event.key === "End" ? "activity" : currentTab === "holdings" ? "activity" : "holdings", true);
   }
 });
-document.querySelector('nav a[href="#activity"]').addEventListener("click", () => setTab("activity"));
+function followSection(hash) {
+  const section = hash || "#workspace";
+  for (const link of $$("nav a")) {
+    if (link.hash === section) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  if (section === "#activity") setTab("activity");
+  if (section === "#portfolio") setTab("holdings");
+}
+for (const link of $$("nav a")) link.addEventListener("click", () => followSection(link.hash));
+window.addEventListener("hashchange", () => followSection(location.hash));
+followSection(location.hash);
 render();
 syncTimer();

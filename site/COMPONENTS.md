@@ -1,0 +1,34 @@
+# Design references and component sources
+
+The [homepage](dist/index.html) and [build log](dist/built-with-kishu.html) are static HTML, CSS and ES modules. All imagery, type, icons and client code are local. No visitor prompt goes to a model. The diagram and the linked walkthroughs share the same task controller.
+
+## November and December 2026 references
+
+Reviewed on December 17. Reddit totals are approximate scores in the indexed snapshots. The dates identify the showcase or award, which may differ from the first deployment. I inspected the public sites at entry and after scrolling. Popularity is a discovery signal here. It says little about conversions, readability or speed.
+
+| Reference | Observed | Decision for Kishu |
+| --- | --- | --- |
+| [Hearthly, Nov 18](https://www.reddit.com/r/ClaudeAI/comments/1xzgq2x/my_prompt_i_want_you_to_create_a_website_that/) · about 13,400 votes | The [fictional product site](https://jikol1906.github.io/Hearthly/) changes meaning as small details emerge on later screens. It becomes a horror story. | Revisit the route diagram on the build log. The two browser captures show how it changed after feedback. |
+| [Oversight, Nov 6](https://www.reddit.com/r/ClaudeDesign/comments/1xpgfef/building_websites_with_claude_is_getting/) · about 2,700 votes for the collection | The [section gallery](https://supply.madebyoversight.com/sections) makes tiny interactive previews useful for judging an effect. [Transmission](https://supply.madebyoversight.com/sections/transmission) uses movement to reveal a subject. | The route map itself is a control. Folded messages travel between real endpoints. Picking a role opens its assignment. No preview videos or proprietary sections were copied. |
+| [Monody, Dec 9](https://www.reddit.com/r/ClaudeAI/comments/1ygrppq/i_finally_made_one_of_those_cool_scroll_animation/) · 159 votes | The [live homepage](https://monody.ai/) makes it possible to compare two states of an actual music example immediately. | Compare two versions of the same routing animation at about seven seconds, when a single trip has already finished. |
+| [Yogi Suria, One Thread, Dec 14](https://www.awwwards.com/sites/yogi-suria-one-thread) · Site of the Day | The [portfolio](https://ysuriadesign.co/) uses a red thread and a chapter index to orient visitors through one scene. | A vermilion route connects the build log. The role index stays visible on desktop and tracks the current assignment. The visitor controls the scroll position. |
+| [Beacon, November leaderboard](https://www.producthunt.com/leaderboard/monthly/2026/11) · first on the featured list | [Beacon](https://beacon.sh/) puts compatible hosts and the setup action close together. | Keep Codex, Cursor and Claude Code visible under the install action. Show copyable commands for the chosen host. |
+
+## Component adaptations
+
+Read the public documentation and retrieved the free registry sources during design. These are small local implementations adapted to this project’s existing platform. The original React, Tailwind, Motion and shadcn runtimes are unnecessary here.
+
+- Magic UI [Animated Beam](https://magicui.design/docs/components/animated-beam) provided the endpoint measurement and resize approach. [Ripple](https://magicui.design/docs/components/ripple) informed the timed rings at the router and the output. [Highlighter](https://magicui.design/docs/components/highlighter) informed the in-view brushstroke on the token heading. [Interactive Hover Button](https://magicui.design/docs/components/interactive-hover-button) informed the expanding fill under the action label. See [motion.mjs](dist/motion.mjs) and [styles.css](dist/styles.css).
+- Kokonut UI [Swipe Tabs](https://kokonutui.com/docs/navigation/smooth-tab) supplied the measured indicator and drag interpolation idea. The original controller owns tab selection, keyboard behavior and playback. [AI Plan](https://kokonutui.com/docs/ai/ai-plan) informed the connected progress line and checks that draw as each assignment finishes. [AI Handoff](https://kokonutui.com/docs/ai/ai-handoff) was a reference for the handover states.
+- Aceternity UI [Timeline](https://ui.aceternity.com/components/timeline) and [Compare](https://ui.aceternity.com/components/compare) informed the build log. The independent browser implementations use scroll position and a native range with matching keyboard shortcuts and buttons.
+- The Codex, Cursor and Claude marks come from [LobeHub icons](https://github.com/lobehub/lobe-icons) 1.107.0. The GitHub mark comes from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/github.svg). Each brand belongs to its owner. [MIT notices](dist/assets/component-licenses.txt) cover Magic UI, Kokonut UI and LobeHub. The type licenses are in [dist/fonts](dist/fonts).
+
+## Original assets
+
+The cover uses four original compositions with the same roles. See [night](dist/assets/kishu-night.webp.json), [day](dist/assets/kishu-day.webp.json), [portrait night](dist/assets/kishu-night-tall.webp.json) and [portrait day](dist/assets/kishu-day-tall.webp.json). [Role portraits](dist/assets/role-stamps.webp.json) tie the map to the cover. The [lettering](dist/assets/whole-team.webp.json) is a transparent mask paired with a local cut of [Fraunces](https://fonts.google.com/specimen/Fraunces) from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/fraunces) under the [SIL OFL](dist/fonts/LICENSE-fraunces.txt). We used fontTools to pin wght 790, opsz 101, SOFT 27 and WONK 1, then encoded the full glyph set as WOFF2.
+
+[The poster module](dist/poster.mjs) draws the maple silhouettes and light with Canvas 2D. It changes the background using browser view transitions where available. The three demos stack like prints, with keyboard and swipe navigation. The cover comparison uses two real browser captures at the same size.
+
+The earlier illustrations use the Kishu stamp as the starting point. See the [leaping dog](dist/assets/kishu-leap.webp.json), [night flight](dist/assets/kishu-flight.webp.json) and [studio team](dist/assets/kishu-studio.webp.json) generation records. The site serves WebP at the original dimensions. The build log uses two local browser captures of the routing diagram. [Verification](VERIFICATION.md) records the reproduction. The social image comes from [brand-render.html](brand-render.html).
+
+The [subagent guide](dist/index.html#subagents) frames portraits from the corresponding night cover at each width. The final node and walkthrough share a faceted gem. The [case studies](dist/case-studies/mmo.html) reuse the demos’ own artwork. [Meridian’s arch](dist/case-studies/collection.mjs) plots the seeded daily series from the market module. Each spread pairs an Edge capture at 1425 × 990 with one at 390 × 844. The adjacent JSON files record the source page, dimensions and SHA-256 of each JPEG.

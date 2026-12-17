@@ -4,19 +4,19 @@
     "pstack": {
       "url": "https://github.com/cursor/plugins.git",
       "branch": "main",
-      "commit": "50b3a3234bf2e0293849a48784d72030948e44ee",
+      "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
       "subdir": "pstack"
     },
     "impeccable": {
       "url": "https://github.com/pbakaus/impeccable.git",
       "branch": "main",
-      "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "commit": "476a2f7f355f3787f9239d553344305d546c070d",
       "subdir": ".agents/skills/impeccable"
     },
     "i-have-adhd": {
       "url": "https://github.com/ayghri/i-have-adhd.git",
       "branch": "main",
-      "commit": "1ecea1993b7fce257ffbd686c070948b5e07eda6",
+      "commit": "658a9d0ff51e087300d864d8fa3569426337f997",
       "subdir": "skills/i-have-adhd"
     }
   }

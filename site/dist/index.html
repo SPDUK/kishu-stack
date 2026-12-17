@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f3e9" />
+    <meta name="theme-color" content="#011021" />
     <!-- discovery:head:start -->
     <title>Kishu — AI Workflows &amp; Model Routing for Coding Agents</title>
-    <meta name="description" content="Kishu coordinates AI coding workflows in Codex, Cursor, and Claude Code. Customize model roles, add design guidance, and get clear, checked results." />
+    <meta name="description" content="Route coding tasks in Codex, Cursor and Claude Code with Kishu. Follow a handoff, see how shorter briefs can save tokens and try the site checks." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://spduk.github.io/kishu-stack/" />
     <link rel="alternate" type="text/markdown" href="./index.md" title="Kishu in plain text" />
@@ -16,18 +16,18 @@
     <meta property="og:site_name" content="Kishu" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Kishu — AI Workflows &amp; Model Routing for Coding Agents" />
-    <meta property="og:description" content="Kishu coordinates AI coding workflows in Codex, Cursor, and Claude Code. Customize model roles, add design guidance, and get clear, checked results." />
+    <meta property="og:description" content="Route coding tasks in Codex, Cursor and Claude Code with Kishu. Follow a handoff, see how shorter briefs can save tokens and try the site checks." />
     <meta property="og:url" content="https://spduk.github.io/kishu-stack/" />
     <meta property="og:image" content="https://spduk.github.io/kishu-stack/assets/kishu-social.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kishu — Think big. Build smarter. AI workflows and model routing for Codex, Cursor, and Claude Code." />
+    <meta property="og:image:alt" content="Kishu. One prompt. A whole team. Four Kishu agents above a moonlit river." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kishu — AI Workflows &amp; Model Routing for Coding Agents" />
-    <meta name="twitter:description" content="Kishu coordinates AI coding workflows in Codex, Cursor, and Claude Code. Customize model roles, add design guidance, and get clear, checked results." />
+    <meta name="twitter:description" content="Route coding tasks in Codex, Cursor and Claude Code with Kishu. Follow a handoff, see how shorter briefs can save tokens and try the site checks." />
     <meta name="twitter:image" content="https://spduk.github.io/kishu-stack/assets/kishu-social.jpg" />
-    <meta name="twitter:image:alt" content="Kishu — Think big. Build smarter. AI workflows and model routing for Codex, Cursor, and Claude Code." />
+    <meta name="twitter:image:alt" content="Kishu. One prompt. A whole team. Four Kishu agents above a moonlit river." />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
       "@id": "https://spduk.github.io/kishu-stack/#website",
       "url": "https://spduk.github.io/kishu-stack/",
       "name": "Kishu",
-      "description": "Kishu coordinates AI coding workflows in Codex, Cursor, and Claude Code. Customize model roles, add design guidance, and get clear, checked results.",
+      "description": "Route coding tasks in Codex, Cursor and Claude Code with Kishu. Follow a handoff, see how shorter briefs can save tokens and try the site checks.",
       "inLanguage": "en",
       "sameAs": "https://github.com/SPDUK/kishu-stack"
     },
@@ -46,7 +46,7 @@
       "@id": "https://spduk.github.io/kishu-stack/#webpage",
       "url": "https://spduk.github.io/kishu-stack/",
       "name": "Kishu — AI Workflows & Model Routing for Coding Agents",
-      "description": "Kishu coordinates AI coding workflows in Codex, Cursor, and Claude Code. Customize model roles, add design guidance, and get clear, checked results.",
+      "description": "Route coding tasks in Codex, Cursor and Claude Code with Kishu. Follow a handoff, see how shorter briefs can save tokens and try the site checks.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://spduk.github.io/kishu-stack/#website"
@@ -66,7 +66,7 @@
       "@id": "https://spduk.github.io/kishu-stack/#kishu",
       "name": "Kishu",
       "alternateName": "Kishu mode",
-      "description": "Kishu is an open-source workflow plugin for AI coding agents. It brings task routing, customizable model roles, design guidance, and ADHD-aware communication together in one entrypoint: Kishu mode.",
+      "description": "Kishu is an open-source workflow plugin for AI coding agents. It brings task routing, customizable model roles, design guidance, and ADHD-aware communication together in Kishu mode.",
       "url": "https://spduk.github.io/kishu-stack/",
       "codeRepository": "https://github.com/SPDUK/kishu-stack",
       "license": "https://github.com/SPDUK/kishu-stack/blob/main/LICENSE",
@@ -104,17 +104,15 @@
       type="font/ttf"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="./assets/kishu-puppy.webp"
-      as="image"
-      fetchpriority="high"
-    />
+    <link rel="preload" href="./fonts/fraunces-display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./samples.css" />
+    <link rel="stylesheet" href="./poster.css" />
+    <script src="./poster.mjs" type="module"></script>
     <script src="./app.mjs" type="module"></script>
     <script src="./motion.mjs" type="module"></script>
   </head>
-  <body>
+  <body class="home" id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <svg
       class="icon-library"
@@ -134,6 +132,11 @@
       <symbol id="i-check" viewBox="0 0 24 24">
         <path d="m5 12 4 4L19 6" />
       </symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-opacity=".14" d="M2 9l4.5-6h11L22 9 12 21Z"/>
+        <path fill="currentColor" fill-opacity=".38" stroke="none" d="M2 9h6l4 12ZM8 9l4-6 4 6Z"/>
+        <path d="M2 9h20M6.5 3 8 9l4 12 4-12 1.5-6M8 9l4-6 4 6"/>
+      </symbol>
       <symbol id="i-play" viewBox="0 0 24 24">
         <path d="m8 5 11 7-11 7Z" />
       </symbol>
@@ -151,164 +154,234 @@
       <symbol id="i-replay" viewBox="0 0 24 24">
         <path d="M4 9a8 8 0 1 1 0 7M4 3v6h6" />
       </symbol>
-      <symbol id="i-github" viewBox="0 0 24 24">
-        <path
-          d="M9 19c-4 1-4-2-6-2m12 5v-3.4c0-1 .1-1.5-.5-2 3-.3 6-1.5 6-6.7 0-1.5-.5-2.7-1.4-3.7.2-.4.6-1.8-.1-3.7 0 0-1.1-.4-3.8 1.4a13 13 0 0 0-6.8 0C5.8 2.1 4.7 2.5 4.7 2.5 4 4.4 4.4 5.8 4.6 6.2a5.4 5.4 0 0 0-1.4 3.7c0 5.2 3 6.4 6 6.7-.6.5-.7 1.1-.7 2V22"
-        />
-      </symbol>
       <symbol id="i-plus" viewBox="0 0 24 24">
         <path d="M12 5v14M5 12h14" />
       </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m10-1h6"/></symbol>
+      <symbol id="i-plan" viewBox="0 0 24 24"><path d="M15 4h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><rect x="9" y="2" width="6" height="5" rx="1.5"/><path d="M8 12h8m-8 4h5"/></symbol>
+      <symbol id="i-design" viewBox="0 0 24 24"><path d="m12 5 7 7-3 7-13 2 2-13 7-3Zm0 0 3-3 7 7-3 3M3 21l6-6"/><circle cx="10.5" cy="13.5" r="2.1"/></symbol>
+      <symbol id="i-verify" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 3.5 9 8.5 11 5-2 8.5-6 8.5-11V5L12 2Z"/><path d="m8 12 2.5 2.5 5.5-6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2m17 0h2M4.6 4.6l1.5 1.5m11.8 11.8 1.5 1.5m0-14.8-1.5 1.5M6.1 17.9l-1.5 1.5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14a9.4 9.4 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/><path d="m17 1 1.5 4L22 6.5 18.5 8 17 12l-1.5-4L12 6.5 15.5 5Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="m2 11 20-9-7 20-4.4-8.5L2 11Zm8.6 2.5L22 2"/></symbol>
     </svg>
 
     <header class="site-header wrap">
-      <a class="wordmark" href="#" aria-label="Kishu home"
-        ><img
-          src="./assets/kishu-stamp-128.png"
-          width="44"
-          height="44"
-          alt=""
-        /><span>kishu<span class="wordmark-dot">.</span></span></a
-      >
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#flow">How it works</a><a href="#demo">See the handoffs</a><a href="#examples">Made with Kishu</a>
+      <a class="wordmark" href="./index.html" aria-label="Kishu home"><img src="./assets/kishu-stamp-128.png" width="48" height="48" alt=""/><span>kishu<span class="dot">.</span></span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#flow">How it works</a>
+        <a href="#tokens">Token savings</a>
+        <a href="#examples">Showcase</a>
+        <a href="./built-with-kishu.html">Build log<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
       </nav>
       <div class="header-actions">
-        <a
-          class="github-link"
-          href="https://github.com/SPDUK/kishu-stack"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Kishu on GitHub (opens in new tab)"
-          ><svg class="icon"><use href="#i-github" /></svg></a
-        ><a class="button button-small" href="#get-kishu"
-          >Get Kishu <svg class="icon"><use href="#i-external" /></svg
-        ></a>
+        <button class="icon-button" id="daylight" hidden aria-label="Switch to daylight" title="Switch to daylight"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <a class="source-link" href="https://github.com/SPDUK/kishu-stack" aria-label="Kishu on GitHub"><img src="./assets/github.svg" width="21" height="21" alt=""/><span>GitHub</span></a>
+        <a class="button small" href="#get-kishu">Get Kishu <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button class="menu" hidden aria-controls="navigation" aria-label="Menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero wrap" aria-labelledby="hero-heading">
+      <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-copy">
-          <h1 id="hero-heading">Think big.<br /><span>Build smarter.</span></h1>
-          <p class="hero-description"><strong>Kishu is the workflow layer for your AI coding agent.</strong> Route hard decisions to a thinking model, give the build to an efficient one, and get clear, checked work back.</p>
-          <div class="hero-cta">
-            <a href="#demo" class="button" id="hero-demo">See how it works <svg class="icon"><use href="#i-arrow" /></svg></a>
-            <a href="#models" class="text-button">Make it yours <svg class="icon"><use href="#i-arrow" /></svg></a>
+          <h1 id="hero-heading">
+            One prompt.
+            <span class="brush"><span class="visually-hidden">A whole team.</span><img fetchpriority="high" src="./assets/whole-team.webp" alt="" width="2172" height="724"/></span>
+          </h1>
+          <p>Kishu routes each part of your coding task to the right AI agent, from planning to review.</p>
+          <div class="actions">
+            <a href="#demo" id="hero-demo" class="button vermilion"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> See it in action</a>
+            <a href="#get-kishu" class="button outline">Install Kishu <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
-          <p class="hero-note">One workflow. Your models. Less work to manage.</p>
-        </div>
-        <div class="hero-routing" aria-label="Example: a prompt flows through Kishu to a planning model, an implementation model, and a clear result">
-          <div class="routing-window">
-            <div class="routing-top"><span class="route-live-dot" aria-hidden="true"></span><span>A little coordination goes a long way.</span></div>
-            <div class="routing-prompt"><svg class="icon"><use href="#i-code" /></svg><span>“Build team workspaces with invites.”</span></div>
-            <div class="route-connector" aria-hidden="true"></div>
-            <div class="router-node"><img src="./assets/kishu-stamp-128.png" width="36" height="36" alt="" /><div><strong>Kishu routes the work</strong><span>Your brief + your model preferences</span></div><svg class="icon"><use href="#i-arrow" /></svg></div>
-            <div class="route-connector" aria-hidden="true"></div>
-            <div class="hero-models"><div><span class="role-tag reasoning">Plan</span><strong>Deep thinker</strong><p>Set the boundaries.<br />Resolve the hard parts.</p></div><svg class="icon handoff-arrow"><use href="#i-arrow" /></svg><div><span class="role-tag coding">Build</span><strong>Fast implementer</strong><p>Take a focused brief.<br />Turn decisions into code.</p></div></div>
-            <div class="routing-result"><svg class="icon"><use href="#i-check" /></svg><span>Design care. Relevant checks. Clear output.</span></div>
+          <div class="hosts" aria-label="Works with">
+            <span><img src="./assets/codex.svg" width="22" height="22" alt=""/>Codex</span>
+            <span><img src="./assets/cursor.svg" width="20" height="20" alt=""/>Cursor</span>
+            <span><img src="./assets/claude.svg" width="22" height="22" alt=""/>Claude Code</span>
           </div>
-          <button class="mascot-flair" type="button" aria-label="Make the puppy tilt" title="A little hello"><img class="hero-puppy" src="./assets/kishu-puppy.webp" alt="" width="768" height="768" fetchpriority="high" /></button>
-          <span id="mascot-message" class="visually-hidden" role="status" aria-live="polite"></span>
         </div>
-        <div class="hero-footer"><span>An open-source plugin for the agents you already use.</span><div class="host-list"><span>Codex</span><span>Cursor</span><span>Claude Code</span></div></div>
+        <div class="panorama">
+          <picture class="plate night">
+            <source media="(max-width: 740px)" srcset="./assets/kishu-night-tall.webp"/>
+            <img fetchpriority="high" width="1672" height="941" src="./assets/kishu-night.webp" alt=""/>
+          </picture>
+          <template id="day-plate">
+            <picture class="plate day">
+              <source media="(max-width: 740px)" srcset="./assets/kishu-day-tall.webp"/>
+              <img width="1672" height="941" src="./assets/kishu-day.webp" alt=""/>
+            </picture>
+          </template>
+          <div class="cast interactive" role="group" aria-label="Open an agent’s brief">
+            <a class="player" href="#demo" data-jump="planner" aria-label="Open the planner’s brief"><span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><b>Planner</b></span></a>
+            <a class="player" href="#demo" data-jump="designer" aria-label="Open the designer’s brief"><span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><b>Designer</b></span></a>
+            <a class="player" href="#demo" data-jump="implementer" aria-label="Open the implementer’s brief"><span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><b>Implementer</b></span></a>
+            <a class="player" href="#demo" data-jump="reviewer" aria-label="Open the reviewer’s brief"><span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><b>Reviewer</b></span></a>
+          </div>
+        </div>
+        <canvas class="breeze" aria-hidden="true"></canvas>
+        <button class="icon-button" id="sky-motion" aria-label="Pause scenery" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
       </section>
 
-      <section id="flow" class="flow-section wrap" aria-labelledby="flow-heading">
-        <div class="section-heading" data-reveal="text"><h2 id="flow-heading">One prompt.<br />A considered route.</h2><p>One prompt connects task routing, model roles, and design guidance. Kishu works inside Codex, Cursor, and Claude Code.</p></div>
-        <ol class="flow-track" data-reveal="surface">
-          <li><span class="flow-number">01</span><h3>Your prompt</h3><p>Describe what you want to make or fix.</p><svg class="icon flow-arrow" aria-hidden="true"><use href="#i-arrow" /></svg></li>
-          <li class="flow-router"><span class="flow-number">02</span><h3>Kishu router</h3><p>Choose the approach and the roles your task needs.</p><svg class="icon flow-arrow" aria-hidden="true"><use href="#i-arrow" /></svg></li>
-          <li><span class="flow-number">03</span><h3>Plan &amp; build</h3><p>pstack playbooks.<br />Your models for each role.</p><svg class="icon flow-arrow" aria-hidden="true"><use href="#i-arrow" /></svg></li>
-          <li><span class="flow-number">04</span><h3>Design care</h3><p>Impeccable guides interface work, when needed.</p><svg class="icon flow-arrow" aria-hidden="true"><use href="#i-arrow" /></svg></li>
-          <li><span class="flow-number">05</span><h3>Clear output</h3><p>What changed, what was checked, and what’s left.</p></li>
-        </ol>
-        <p class="flow-note">A route, not a ritual. Small tasks stay small. Specialists and extra agents join when they help.</p>
+      <section id="flow" aria-label="How Kishu routes your prompt" class="flow ink">
+        <svg class="contours" aria-hidden="true" viewBox="0 0 1440 340" preserveAspectRatio="none"></svg>
+        <div class="route-map wrap">
+          <svg class="beams" aria-hidden="true"></svg>
+          <div class="hub" id="input-node"><span class="ring"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>Your prompt</div>
+          <div class="hub" id="router-node"><span class="ring"><img src="./assets/kishu-stamp-128.png" width="56" height="56" alt=""/></span>Kishu router</div>
+          <div class="agents">
+            <a href="#demo" data-jump="planner"><span class="portrait" aria-hidden="true"></span>Planner</a>
+            <a href="#demo" data-jump="designer"><span class="portrait" aria-hidden="true"></span>Designer</a>
+            <a href="#demo" data-jump="implementer"><span class="portrait" aria-hidden="true"></span>Implementer</a>
+            <a href="#demo" data-jump="reviewer"><span class="portrait" aria-hidden="true"></span>Reviewer</a>
+          </div>
+          <div class="hub" id="result-node"><span class="ring"><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg></span>Polished output</div>
+        </div>
+        <button id="flight-control" class="icon-button" hidden aria-label="Pause route animation">
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
       </section>
 
-      <section id="demo" class="demo-section" aria-labelledby="demo-heading">
-        <div class="wrap">
-          <div class="section-heading" data-reveal="text"><h2 id="demo-heading">Watch the handoff.<br />That’s the difference.</h2><p>Explore AI coding workflows for a new feature, a tricky bug, and a refactor. See each model’s assignment and the handoff that moves the work forward.</p></div>
-          <div class="demo-toolbar"><div class="scenario-tabs" role="tablist" aria-label="Choose an engineering challenge">
+      <section class="demo wrap panel-space" id="demo" aria-labelledby="demo-title">
+        <div class="section-heading">
+          <h2 id="demo-title">Follow the handoff.</h2>
+          <p>An invite form needs a designer. A backend bug can skip that step. Pick a task to see what each agent gets.</p>
+        </div>
+        <div class="interactive">
+          <div class="switch" role="tablist" aria-label="Choose a walkthrough">
             <button role="tab" id="tab-build" aria-selected="true" aria-controls="demo-panel" data-scenario="build">Build a feature</button>
-            <button role="tab" id="tab-debug" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-scenario="debug">Fix a tricky bug</button>
-            <button role="tab" id="tab-refactor" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-scenario="refactor">Refactor a dashboard</button>
-          </div><span class="demo-label">Illustrative walkthrough</span></div>
-          <div class="demo-workspace" data-reveal="surface" id="demo-panel" role="tabpanel" aria-labelledby="tab-build">
-            <div class="demo-request"><div><code id="demo-invocation">$kishu:kishu-mode</code><p id="scenario-prompt">Add team workspaces with roles and email invites.</p></div><button id="copy-demo" class="icon-button" aria-label="Copy this example prompt"><svg class="icon"><use href="#i-copy" /></svg></button></div>
-            <div class="demo-body">
-              <div class="demo-route"><div class="workflow-heading"><span id="route-label">Feature + interface design</span><span id="workflow-state">Ready</span></div><ol id="workflow-steps" class="workflow-steps"></ol><div class="playback-controls"><button id="run-demo" class="button button-mint"><svg class="icon"><use href="#i-play" /></svg><span>Play the flow</span></button><button id="show-result" class="text-button">See result <svg class="icon"><use href="#i-arrow" /></svg></button></div><p class="step-hint">Select any step to read at your own pace.</p></div>
-              <div class="demo-detail" id="demo-detail"><div id="handoff-content"><h3 class="handoff-content-title">A clear plan for the next model.</h3><p class="handoff-description">For a team invitation feature, the planner defines roles and expiry rules. The implementer receives a focused brief, relevant files, and acceptance checks. Design guidance shapes the invitation states; review checks the result.</p><div class="artifact"><h4>What gets handed over</h4><ul><li>Decisions: owner permissions and single-use invites.</li><li>Assignment: server checks, invitation lifecycle, and interface states.</li><li>Verification: unauthorized actions, expired links, and keyboard access.</li></ul></div></div></div>
-            </div>
-            <div class="demo-payoff"><svg class="icon"><use href="#i-arrow" /></svg><p id="demo-benefit">You describe the outcome once. Kishu loads the relevant guidance.</p></div>
+            <button role="tab" id="tab-debug" aria-selected="false" aria-controls="demo-panel" data-scenario="debug" tabindex="-1">Fix a bug</button>
+            <button role="tab" id="tab-refactor" aria-selected="false" aria-controls="demo-panel" data-scenario="refactor" tabindex="-1">Refactor a dashboard</button>
           </div>
-          <p class="demo-footnote">Illustrative scenarios, not live agent runs. Model profiles are examples; your host’s available models and saved preferences determine the actual choices.</p>
+          <div class="demo-board" id="demo-panel" tabindex="-1" role="tabpanel" aria-labelledby="tab-build">
+            <div class="demo-request">
+              <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+              <div><code id="demo-invocation">$kishu:kishu-mode</code><p id="scenario-prompt">Add team workspaces with roles and email invites.</p></div>
+              <button id="copy-demo" class="icon-button" aria-label="Copy this prompt"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </div>
+            <div class="walkthrough">
+              <div class="route-controls">
+                <div class="route-meta"><span id="route-label"></span><span id="workflow-state"></span></div>
+                <ol id="workflow-steps" aria-label="Workflow steps"></ol>
+                <div class="demo-actions">
+                  <button id="run-demo" class="button small">Play the flow</button>
+                  <button id="show-result" class="text-link">See result <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+              <div class="handoff" id="demo-detail">
+                <div id="handoff-content"></div>
+                <button id="next-step" class="text-link"><span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="aside">These examples run in your browser without calling an AI model.</p>
+        </div>
+        <noscript><p>For a team invitation feature, the planner defines permissions. The designer maps the invitation states. The implementer builds the form and the reviewer checks permissions and expired links. Enable JavaScript to step through the examples.</p></noscript>
+      </section>
+
+      <section id="tokens" class="token-story ink" aria-labelledby="token-title">
+        <div id="models" class="wrap">
+          <div class="token-copy">
+            <h2 id="token-title">Less to reread.<br/><em>Fewer tokens.<svg aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none"><path d="M2 18Q102 1 232 3C286 3 355 6 398 14Q345 10 312 11L347 14Q206 6 39 19L57 16Z"/></svg></em></h2>
+            <p>Use a frontier model to plan the architecture and weigh tricky trade-offs. Once the plan is clear, Kishu can hand it to a faster coding model.</p>
+            <p>Each subagent gets a focused brief with its goal, the files it needs and the checks to run. Leaving out unrelated chat history can save input tokens.</p>
+            <a href="#subagents" class="text-link">Meet the subagents <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+        </div>
+        <img class="night-print" width="1536" height="1024" src="./assets/kishu-flight.webp" loading="lazy" alt="Kishu flies a folded paper plane over moonlit mountains."/>
+      </section>
+
+      <section id="subagents" class="team wrap panel-space" aria-labelledby="team-title">
+        <div class="team-intro">
+          <h2 id="team-title">How Kishu <br/><em>splits the work.</em></h2>
+          <p>Kishu picks a pstack playbook for your request. Your main agent handles small fixes itself and delegates independent tasks to subagents.</p>
+          <p>Once the planner defines a feature’s API, two subagents can work in parallel. One builds the server while the other builds the interface.</p>
+          <p>The main agent tests both pieces together and reports what changed, what passed and what still needs attention.</p>
+        </div>
+        <div class="team-roles">
+          <ul class="roster">
+            <li>
+              <span class="cameo planner" aria-hidden="true"></span>
+              <div>
+                <h3>Planner</h3>
+                <p>Breaks your request into tasks, maps dependencies and defines how to test each part.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cameo designer" aria-hidden="true"></span>
+              <div>
+                <h3>Designer</h3>
+                <p>Shapes the layout and interactions, including mobile views, loading states and error messages.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cameo implementer" aria-hidden="true"></span>
+              <div>
+                <h3>Implementer</h3>
+                <p>Owns a set of files, writes the code for one part of the plan and runs the relevant tests.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cameo reviewer" aria-hidden="true"></span>
+              <div>
+                <h3>Reviewer</h3>
+                <p>Takes a fresh look at the changes to catch missed requirements, edge cases and regressions.</p>
+              </div>
+            </li>
+          </ul>
+          <details class="specialists">
+            <summary>Specialist roles in pstack <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <dl>
+              <div><dt>Explorers <small>How</small></dt><dd>Trace a request through the code. An explainer connects their findings into a walkthrough.</dd></div>
+              <div><dt>Investigators <small>Why</small></dt><dd>Read commits and pull requests to uncover the reasons behind a decision.</dd></div>
+              <div><dt>Architects <small>Architect</small></dt><dd>Compare ways to organize modules and decide where each piece of data belongs.</dd></div>
+              <div><dt>Workers <small>Swarm</small></dt><dd>Run separate tasks or checks in parallel. The lead collects their evidence in one report.</dd></div>
+              <div><dt>Runners &amp; judges <small>Arena</small></dt><dd>Runners solve the same problem independently. A judge can compare the solutions before the lead combines the strongest parts.</dd></div>
+              <div><dt>Reviewers <small>Interrogate</small></dt><dd>Try to break a change and report failures they can reproduce.</dd></div>
+            </dl>
+          </details>
         </div>
       </section>
 
-      <section id="models" class="models-section wrap" aria-labelledby="models-heading">
-        <div class="models-intro" data-reveal="text"><h2 id="models-heading">Big thinking.<br />Where it counts.</h2><p>A high-cost model doesn’t need to write every line. Put deeper reasoning on the tricky decisions, and let an efficient coding model carry the plan forward.</p><ul class="value-list"><li><svg class="icon"><use href="#i-check" /></svg><span><strong>Focus premium-model tokens.</strong> Reserve expensive thinking for the parts that need it.</span></li><li><svg class="icon"><use href="#i-check" /></svg><span><strong>Cut repeated discovery.</strong> Give the builder a concise brief, relevant context, and clear checks.</span></li><li><svg class="icon"><use href="#i-check" /></svg><span><strong>Move independent work together.</strong> Parallelize separate assignments after agreeing the shared plan.</span></li></ul><p class="models-caveat">The mix can reduce cost and waiting. Actual savings depend on the task, model prices, context, and coordination overhead.</p></div>
-        <div class="model-playground" data-reveal="surface"><div class="model-playground-heading"><h3>Your team. Your call.</h3><p>Try a different mix. The walkthrough updates with you.</p></div>
-          <div class="role-select-row"><label for="model-planner"><strong>Planner</strong> <span>Decisions &amp; a bounded brief</span></label><select id="model-planner" data-model-role="planner"><option value="reasoning">Deep reasoning</option><option value="coding">Fast coding</option><option value="current">Current chat model</option></select></div>
-          <div class="role-select-row"><label for="model-implementer"><strong>Implementer</strong> <span>Code &amp; interface work</span></label><select id="model-implementer" data-model-role="implementer"><option value="coding">Fast coding</option><option value="reasoning">Deep reasoning</option><option value="current">Current chat model</option></select></div>
-          <div class="role-select-row"><label for="model-reviewer"><strong>Reviewer</strong> <span>Risk &amp; relevant checks</span></label><select id="model-reviewer" data-model-role="reviewer"><option value="reasoning">Deep reasoning</option><option value="coding">Fast coding</option><option value="current">Current chat model</option></select></div>
-          <div class="model-allocation" aria-label="Selected model for each role"><div id="allocation-planner" class="reasoning"><span>Plan</span><strong>Deep reasoning</strong></div><div id="allocation-implementer" class="coding"><span>Build</span><strong>Fast coding</strong></div><div id="allocation-reviewer" class="reasoning"><span>Review</span><strong>Deep reasoning</strong></div></div>
-          <p id="model-summary" class="model-summary">Deeper thinking at the decision points. Efficient coding for the implementation.</p>
-          <button class="button" id="copy-setup">Copy my setup request <svg class="icon"><use href="#i-copy" /></svg></button>
-          <details class="setup-preview"><summary>Read the setup request</summary><p id="setup-request"></p></details>
-          <p class="playground-note">A local preview of role preferences. Copy the request into your agent to choose supported models and reasoning levels with Kishu.</p>
+      <section id="examples" class="examples panel-space" aria-labelledby="examples-title">
+        <div class="showcase-heading wrap">
+          <h2 id="examples-title">Three briefs. <em>Three builds.</em></h2>
+          <p>Kishu gave each project to a different coding agent. All three builds ran in parallel.</p>
         </div>
+        <div class="exhibit" role="group" aria-label="Project previews">
+          <button hidden class="previous" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="gallery">
+            <a href="./mmo/index.html">
+              <figure><img src="./mmo/preview.jpg" width="1425" height="990" loading="lazy" alt="Painted mountains in the Veldrift MMO concept"/></figure>
+              <div><h3>Veldrift</h3><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></div><p>Explore a fantasy world</p>
+            </a>
+            <a href="./meridian/index.html">
+              <figure><img src="./meridian/preview.jpg" width="1425" height="990" loading="lazy" alt="A dark trading dashboard with a live chart"/></figure>
+              <div><h3>Meridian</h3><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></div><p>Try a simulated trade</p>
+            </a>
+            <a href="./stillroom/index.html">
+              <figure><img src="./stillroom/preview.jpg" width="1425" height="990" loading="lazy" alt="An editorial workshop and booking site"/></figure>
+              <div><h3>Stillroom</h3><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></div><p>Book a creative workshop</p>
+            </a>
+          </div>
+          <button hidden class="next" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <a class="text-link" href="./case-studies/mmo.html">Explore the case studies <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </section>
 
-      <section class="output-section" aria-labelledby="output-heading"><div class="wrap output-layout">
-        <div data-reveal="text"><h2 id="output-heading">The work comes back.<br />The noise doesn’t.</h2><p>ADHD-aware communication puts the outcome first. Find the change, the proof, and the next decision without digging through a wall of process.</p><a class="text-link" href="#get-kishu">Bring this to your next build <svg class="icon"><use href="#i-arrow" /></svg></a></div>
-        <div class="output-example" data-reveal="surface"><div class="output-author"><img src="./assets/kishu-stamp-128.png" width="32" height="32" alt="" /><strong>Kishu</strong><span>Example handback</span></div><h3>Team invitations are ready to review.</h3><dl><div><dt>Changed</dt><dd>Owner permissions and single-use invites, with clear expired-link recovery.</dd></div><div><dt>Checked</dt><dd>Permission boundaries, invitation states, and keyboard navigation.</dd></div><div><dt>Still to do</dt><dd>Verify delivery with your email provider.</dd></div></dl></div>
-      </div></section>
-
-      <section class="case-study wrap" aria-labelledby="case-heading"><div data-reveal="text"><h2 id="case-heading">You’re looking at<br />a real Kishu project.</h2><p>This site was built with Kishu mode: a routed brief, considered design, interactive examples, and checks against the actual result.</p></div><div class="case-evidence" data-reveal="surface"><p><strong>The proof is in the project.</strong><br />Explore the source, the demo’s behavior tests, and the record of browser checks behind this page.</p><a class="text-link" href="https://github.com/SPDUK/kishu-stack/tree/main/site" target="_blank" rel="noopener noreferrer">Explore the build <svg class="icon"><use href="#i-external" /></svg></a><p class="case-note">The site is real. The scenarios above are demonstrations of how the workflow can fit different tasks.</p></div></section>
-
-      <section id="examples" class="examples wrap" aria-labelledby="examples-title">
-        <div class="section-heading"><h2 id="examples-title">Different worlds.<br />The same Kishu.</h2><p>Three working demos. Three very different briefs.<br />Open one and try it for yourself.</p></div>
-        <article class="example-row">
-          <a class="example-preview fantasy-preview" href="mmo/index.html"><img src="mmo/preview.jpg" alt="Veldrift, an original fantasy world with painterly landscapes and cinematic typography." width="1425" height="990" loading="lazy" /><span>Explore Veldrift <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
-          <div class="example-copy"><h3>Veldrift</h3><p class="example-type">An immersive MMO concept</p><p>A world worth wandering through. Original generated artwork, cinematic type, and three landscapes you can explore at your own pace.</p><ul class="example-details"><li>Art direction</li><li>Responsive storytelling</li><li>Accessible exploration</li></ul><a class="text-link" href="mmo/index.html">Step into the world <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
-        </article>
-        <article class="example-row reverse">
-          <a class="example-preview market-preview" href="meridian/index.html"><img src="meridian/preview.jpg" alt="Meridian's dark trading dashboard, with a price chart, market activity and a simulated order ticket." width="1425" height="990" loading="lazy" /><span>Try the dashboard <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
-          <div class="example-copy"><h3>Meridian</h3><p class="example-type">A simulated trading workspace</p><p>A dark, focused dashboard with moving prices, explorable charts, and a working demo order flow. Every price and trade is fictional.</p><ul class="example-details"><li>Dense information</li><li>Live simulation</li><li>Interactive product UI</li></ul><a class="text-link" href="meridian/index.html">Open the terminal <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
-        </article>
-        <article class="example-row">
-          <a class="example-preview studio-preview" href="stillroom/index.html"><img src="stillroom/preview.jpg" alt="Stillroom's bright creative studio, with original workshop photography and a local booking flow." width="1425" height="990" loading="lazy" /><span>Visit the studio <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
-          <div class="example-copy"><h3>Stillroom</h3><p class="example-type">A creative workshop booking site</p><p>Warm photography, a little breathing room, and a clear path from curiosity to a class. Choose a workshop and try the local booking flow.</p><ul class="example-details"><li>Editorial commerce</li><li>Forms and validation</li><li>Light-mode design</li></ul><a class="text-link" href="stillroom/index.html">Make room for making <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
-        </article>
-        <div class="examples-story"><p>Real Kishu builds. Fictional products.<br /><span>No live markets, payments, or reservations.</span></p><a class="text-link" href="case-studies/mmo.html">What happened, and why <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
-      </section>
-
-      <section
-        class="get-section wrap"
-        id="get-kishu"
-        aria-labelledby="get-heading"
-      >
-        <div class="get-intro" data-reveal="text">
-          <svg class="closing-spark" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#i-spark" />
-          </svg>
-          <h2 id="get-heading">Your next prompt.<br />A better way to build.</h2>
-          <p>
-            Install Kishu in your agent, choose the model roles that suit you, and bring the thing you’ve been meaning to build.
-          </p>
-          <a
-            class="text-link"
-            href="https://github.com/SPDUK/kishu-stack"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Explore Kishu on GitHub
-            <svg class="icon"><use href="#i-external" /></svg
-          ></a>
-        </div>
+      <section id="get-kishu" class="get-kishu ink panel-space" aria-labelledby="get-heading">
+        <div class="wrap">
+          <div>
+            <h2 id="get-heading">Give Kishu<br/>a <em>task.</em></h2>
+            <p>Install the open-source plugin in your coding agent. Start a new chat and describe what you want to build.</p>
+            <a class="text-link" href="https://github.com/SPDUK/kishu-stack#readme">Full setup guide <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
         <div class="install-panel" data-reveal="surface">
-          <h3>A little setup. Then, just ask.</h3>
-          <div class="host-tabs" role="tablist" aria-label="Choose your editor">
+          <div class="host-tabs switch" role="tablist" aria-label="Choose your editor">
             <button
               role="tab"
               id="host-codex"
@@ -343,12 +416,12 @@
             aria-labelledby="host-codex"
           >
             <p class="install-step">
-              1. Install the <a href="https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.7">v0.1.7 release</a>.
+              1. Install the <a href="https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.8">v0.1.8 release</a>.
             </p>
             <div class="code-block">
-              <pre><code id="install-command">git clone --branch v0.1.7 --single-branch https://github.com/SPDUK/kishu-stack.git
+              <pre><code id="install-command">git clone --branch v0.1.8 --single-branch https://github.com/SPDUK/kishu-stack.git
 cd kishu-stack
-python scripts/kishu.py install --harness codex</code></pre>
+<span id="host-install">python scripts/kishu.py install --harness codex</span></code></pre>
               <button
                 class="icon-button"
                 id="copy-install"
@@ -376,87 +449,57 @@ python scripts/kishu.py install --harness codex</code></pre>
             </p>
           </div>
         </div>
+        </div>
       </section>
       <!-- discovery:faq:start -->
       <section id="faq" class="faq-section wrap" aria-labelledby="faq-heading">
-        <div class="faq-intro" data-reveal="text"><h2 id="faq-heading">Kishu, explained.</h2><p>Learn how to choose your models and ask for a plan before you start a build.</p></div>
+        <div class="faq-intro"><h2 id="faq-heading">Kishu, explained.</h2><img class="studio" src="./assets/kishu-leap.webp" width="1536" height="1024" loading="lazy" alt=""/></div>
         <div class="faq-list" data-reveal="surface">
-          <details open><summary>What is Kishu?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Kishu is an open-source workflow plugin for AI coding agents. It brings task routing, customizable model roles, design guidance, and ADHD-aware communication together in one entrypoint: Kishu mode.</p></details>
+          <details open><summary>What is Kishu?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Kishu is an open-source workflow plugin for AI coding agents. It brings task routing, customizable model roles, design guidance, and ADHD-aware communication together in Kishu mode.</p></details>
           <details><summary>Which coding agents does Kishu support?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Kishu provides native plugin entrypoints for Codex, Cursor, and Claude Code, plus a standalone skill export. It works inside your existing agent with the code and tools available in that environment.</p></details>
-          <details><summary>Can I choose different AI models for different roles?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Yes. Kishu setup helps you choose supported models and reasoning effort for planning, implementation, review, and other roles. Saved preferences guide delegation when it is useful. Available models depend on your host; role preferences do not change the model running your current chat.</p></details>
+          <details><summary>Can I choose different AI models for different roles?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Yes. Kishu setup helps you choose supported models and reasoning effort for planning, implementation, review, and other roles. Saved preferences guide delegation when it is useful. Available models depend on your host. Role preferences leave the model running your current chat unchanged.</p></details>
           <details><summary>Can I ask for a plan before Kishu writes code?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The bundled checker validates the plan’s structure. Live checks use your configured worker model. Implementation waits for your go-ahead.</p></details>
-          <details><summary>Can model routing reduce coding costs or save time?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>It can concentrate expensive reasoning on difficult decisions, give efficient coding models a focused brief, and let independent assignments run in parallel. Savings depend on the task, model prices, context, and coordination overhead. The examples on this site are illustrative, not benchmarks.</p></details>
-          <details><summary>Which projects does Kishu build on?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Each release pins three reviewed dependencies. Kishu v0.1.7 uses pstack 0.15.44 for engineering playbooks, Impeccable 4.10.0 for design and motion review, and i-have-adhd 0.4.1 for ADHD-aware communication.</p></details>
+          <details><summary>How can Kishu save tokens?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>You can use a frontier model to plan the difficult parts and a faster coding agent to carry out the plan. A focused brief can save tokens by leaving out unrelated chat history. Savings depend on which steps need that context.</p></details>
+          <details><summary>What happens on a simple task?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Kishu can handle a quick question or a small edit in your current chat. It brings in another agent when the work benefits from a separate assignment and your host and instructions allow it.</p></details>
         </div>
       </section>
     <!-- discovery:faq:end -->
+
       <section id="credits" class="credits-section wrap" aria-labelledby="credits-heading">
-        <div class="credits-intro" data-reveal="text">
-          <h2 id="credits-heading">Good roots.<br />A Kishu point of view.</h2>
-          <p>
-            Kishu brings three open-source foundations together with its own
-            working preferences: care where it counts, less process to manage,
-            and your choices at the center.
-          </p>
-          <a
-            class="text-link"
-            href="https://github.com/SPDUK/kishu-stack/blob/main/THIRD_PARTY_NOTICES.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Licenses &amp; full attribution
-            <svg class="icon"><use href="#i-external" /></svg
-          ></a>
+        <div>
+          <h2 id="credits-heading">Open-source credits</h2>
+          <p>Kishu mode combines engineering workflows, design judgment and ADHD-aware communication in a single router. These credits describe the v0.1.8 release linked above.</p>
+          <a class="text-link" href="https://github.com/SPDUK/kishu-stack/blob/main/THIRD_PARTY_NOTICES.md">Licenses and notices <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
+        <div>
         <dl class="credits-list">
           <div>
             <dt><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">pstack <svg class="icon"><use href="#i-external" /></svg></a></dt>
-            <dd>By Lauren Tan · MIT. The engineering playbooks behind Kishu’s work routing, adapted to its scope, testing, and evidence preferences.</dd>
+            <dd>0.15.51 by Lauren Tan · MIT. The engineering playbooks behind Kishu’s work routing, adapted to its scope, testing and evidence preferences.</dd>
           </div>
           <div>
             <dt><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">Impeccable <svg class="icon"><use href="#i-external" /></svg></a></dt>
-            <dd>By Paul Bakaus · Apache-2.0. The foundation of Kishu’s design taste engine, from visual direction to interaction critique and polish.</dd>
+            <dd>4.13.16 by Paul Bakaus · Apache-2.0. The foundation of Kishu’s design taste engine, from visual direction to interaction critique and polish.</dd>
           </div>
           <div>
             <dt><a href="https://github.com/ayghri/i-have-adhd" target="_blank" rel="noopener noreferrer">i-have-adhd <svg class="icon"><use href="#i-external" /></svg></a></dt>
-            <dd>By Ayoub G. · MIT. The starting point for Kishu’s ADHD-aware communication, adapted for clear outcomes, visible progress, and useful detail.</dd>
+            <dd>0.5.0 by Ayoub G. · MIT. The starting point for Kishu’s ADHD-aware communication, adapted for clear outcomes, visible progress and useful detail.</dd>
           </div>
         </dl>
-        <p class="credits-note">Original licenses and notices stay with the bundle. With thanks to the authors; attribution does not imply endorsement.</p>
+          <p class="credits-note">The original licenses stay with the bundle. This site adapts components from <a href="https://magicui.design/">Magic UI</a> and <a href="https://kokonutui.com/">Kokonut UI</a>, with icons from <a href="https://github.com/lobehub/lobe-icons">LobeHub</a>. <a href="./assets/component-licenses.txt">Site licenses</a>.</p>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer wrap">
-      <a class="wordmark" href="#" aria-label="Back to the top"
-        ><img
-          src="./assets/kishu-stamp-128.png"
-          width="36"
-          height="36"
-          alt=""
-        /><span>kishu<span class="wordmark-dot">.</span></span></a
-      >
-      <p>Good thinking. Thoughtful handoffs.</p>
-      <div>
-        <a
-          href="https://github.com/SPDUK/kishu-stack"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Source <svg class="icon"><use href="#i-external" /></svg></a
-        ><a href="#faq">FAQ</a><a href="#credits">Credits</a><a href="./index.md">Text version</a><span lang="ja">つくるを、もっと自由に。</span>
-      </div>
+      <a class="wordmark" href="#top" aria-label="Kishu. Back to the top"><img src="./assets/kishu-stamp-128.png" width="38" height="38" alt=""/><span>kishu<span class="dot">.</span></span></a>
+      <nav aria-label="Footer">
+        <a href="./case-studies/mmo.html">Case studies</a><a href="./built-with-kishu.html">Build log</a><a href="#faq">FAQ</a><a href="#credits">Credits</a><a href="./index.md">Text version</a>
+        <a href="https://github.com/SPDUK/kishu-stack">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </nav>
     </footer>
-    <div
-      id="announcement"
-      class="visually-hidden"
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    ></div>
+
+    <div id="announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="toast" class="toast" aria-hidden="true"></div>
-    <noscript
-      ><div class="noscript-note">
-        The interactive walkthrough needs JavaScript. You can still explore
-        the workflow, model-role explanation, and installation commands above.
-      </div></noscript
-    >
   </body>
 </html>

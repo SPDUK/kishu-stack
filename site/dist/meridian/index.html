@@ -19,8 +19,8 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 20v-6M12 20V4M20 20V9" stroke-width="4" stroke-linecap="butt"/></symbol>
     <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
     <symbol id="coin-BTC" viewBox="0 0 24 24"><path d="M9 6h5a3 3 0 0 1 0 6H9m0 0h6a3 3 0 0 1 0 6H9V6Zm2-3v3m4-3v3m-4 12v3m4-3v3M6 6h3M6 18h3"/></symbol>
     <symbol id="coin-ETH" viewBox="0 0 24 24"><path d="m12 2-7 11 7 4 7-4-7-11Zm-7 11 7-3 7 3M5 16l7 6 7-6M12 2v15"/></symbol>
@@ -31,60 +31,93 @@
   </defs></svg>
   <a class="skip-link" href="#workspace">Skip to market workspace</a>
   <header class="site-header">
-    <a class="brand" href="./index.html" aria-label="MERIDIAN home"><svg aria-hidden="true"><use href="#i-mark"/></svg>MERIDIAN<span class="brand-point">.</span></a>
-    <nav aria-label="Workspace"><a href="#workspace" class="current" aria-current="page">Trade</a><a href="#portfolio">Portfolio</a><a href="#activity">Activity</a></nav>
-    <div class="account-label"><span>Personal workspace</span><span class="avatar" aria-label="Fictional account Alex Morgan">AM</span></div>
+    <a class="brand" href="#workspace" aria-label="MERIDIAN home"><svg aria-hidden="true"><use href="#i-mark"/></svg>MERIDIAN<span class="brand-point">.</span></a>
+    <nav aria-label="Workspace"><a href="#workspace" aria-current="location">Trade</a><a href="#portfolio">Portfolio</a><a href="#activity">Activity</a></nav>
+    <button id="simulation-toggle" class="pause-button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause simulation</span></button>
+    <div class="project-links">
+      <a href="../index.html#examples" aria-label="Back to Kishu"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Kishu</a>
+      <a href="../case-studies/mmo.html#meridian" aria-label="Case study for Meridian">Case study<svg aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+    </div>
   </header>
-  <div class="demo-strip"><p><span class="demo-dot"></span><strong>Simulated market · Demo</strong><span class="demo-explainer">Fictional funds. Real room to explore.</span></p><a href="../index.html#examples"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to Kishu</a></div>
   <main id="workspace" class="dashboard">
     <aside class="markets" aria-labelledby="markets-heading">
       <div class="market-title"><h1 id="markets-heading">Markets</h1><span>USD</span></div>
-      <label class="search-box"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="market-search" type="search" placeholder="Find an asset" aria-label="Find an asset" autocomplete="off"></label>
-      <div class="market-filters" aria-label="Market filter"><button id="all-markets" class="active" aria-pressed="true">All assets</button><button id="watchlist-filter" aria-pressed="false">Watchlist <span id="watchlist-count">3</span></button></div>
+      <label class="search-box"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="market-search" type="search" placeholder="Search" aria-label="Find an asset" autocomplete="off"></label>
+      <div class="market-filters" role="group" aria-label="Market filter"><button id="all-markets" class="active" aria-pressed="true">All assets</button><button id="watchlist-filter" aria-pressed="false">Watchlist <span id="watchlist-count">3</span></button></div>
       <div class="market-columns" aria-hidden="true"><span>Asset</span><span>Price / 24h</span></div>
       <div id="market-list" class="market-list"></div>
-      <p id="market-empty" class="market-empty" hidden></p>
-      <div class="market-note"><svg aria-hidden="true"><use href="#i-info"/></svg><p>A market you can explore.<br>Every number here is simulated.</p></div>
-      <div class="sidebar-bottom"><span class="connection-dot"></span><span>Local simulation</span><span class="version">v.01</span></div>
+      <p id="market-empty" class="market-empty" role="status" hidden></p>
+      <div class="breadth">
+        <h2>24h market breadth</h2>
+        <div class="breadth-bar" aria-hidden="true"></div>
+        <p><span class="positive" id="advancers"></span><span class="negative" id="decliners"></span></p>
+      </div>
     </aside>
     <div class="workspace-body">
-      <section id="portfolio" class="portfolio-strip" aria-label="Fictional portfolio summary">
-        <div class="portfolio-value"><p>Portfolio value <span class="demo-tag">DEMO</span></p><strong id="portfolio-total">$73,049.81</strong><span>Across 3 assets &amp; USD</span></div>
-        <div class="cash-summary"><p>Available USD</p><strong id="cash-total">$24,860.00</strong><span>No deposits. No real funds.</span></div>
-        <div class="allocation"><div class="allocation-label"><span>Allocation</span><span id="allocation-cash">34% cash</span></div><div id="allocation-bar" class="allocation-bar" aria-label="Portfolio allocation"></div><div class="allocation-legend"><span><i class="btc-color"></i>BTC</span><span><i class="eth-color"></i>ETH</span><span><i class="sol-color"></i>SOL</span><span><i class="cash-color"></i>USD</span></div></div>
+      <section id="portfolio" class="portfolio-strip" aria-label="Portfolio summary">
+        <div class="portfolio-value"><p>Portfolio value</p><strong id="portfolio-total"></strong><span></span></div>
+        <div class="cash-summary"><p>Available USD</p><strong id="cash-total"></strong><span id="allocation-cash"></span></div>
+        <div class="allocation">
+          <p>Allocation</p>
+          <div id="allocation-bar" class="allocation-bar" role="img" aria-label="Portfolio allocation"></div>
+          <div class="allocation-legend"></div>
+        </div>
       </section>
-      <div class="workspace-title"><div><span class="workspace-dot"></span><h2>Spot workspace</h2><span class="workspace-pair">USD markets</span></div><button id="simulation-toggle" class="pause-button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause simulation</span></button></div>
       <div class="trade-grid">
         <section class="chart-panel" aria-labelledby="asset-heading">
-          <div class="asset-heading-row"><div class="asset-identity"><span id="selected-coin" class="coin coin-large"></span><div><div class="asset-name-row"><h2 id="asset-heading">Bitcoin</h2><span id="asset-pair">BTC / USD</span></div><p>Simulated spot price</p></div></div><button id="asset-watch" class="icon-button" aria-label="Remove Bitcoin from watchlist" aria-pressed="true"><svg aria-hidden="true"><use href="#i-star"/></svg></button></div>
-          <div class="quote-row"><div><strong id="selected-price" class="main-price">$68,421.80</strong><span id="selected-change" class="price-change positive">+2.84% <span>24h</span></span></div><dl class="quote-stats"><div><dt>24h high</dt><dd id="day-high">69,284.80</dd></div><div><dt>24h low</dt><dd id="day-low">66,032.70</dd></div><div><dt>24h volume</dt><dd id="day-volume">$28.42B</dd></div></dl></div>
-          <div class="chart-toolbar"><div class="timeframes" aria-label="Chart timeframe"><button data-timeframe="1H" aria-pressed="false">1H</button><button data-timeframe="24H" class="active" aria-pressed="true">24H</button><button data-timeframe="1W" aria-pressed="false">1W</button><button data-timeframe="1M" aria-pressed="false">1M</button></div><span class="chart-unit">Price <span>USD</span></span></div>
-          <figure class="price-chart"><div class="chart-frame"><div id="chart-plot" class="chart-plot" tabindex="0" role="img" aria-label="Bitcoin price chart. Use left and right arrow keys to inspect prices." aria-describedby="chart-summary"><svg id="price-svg" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true"></svg><div id="chart-tooltip" class="chart-tooltip" hidden></div></div><div id="price-axis" class="price-axis" aria-hidden="true"></div></div><div id="time-axis" class="time-axis" aria-hidden="true"></div><figcaption id="chart-summary" class="sr-only"></figcaption></figure>
-          <div class="chart-footer"><span><i></i>Simulated volume</span><span class="inspect-hint">Hover or use arrow keys to inspect</span></div>
+          <div class="asset-identity">
+            <span id="selected-coin" class="coin coin-large"></span>
+            <h2 id="asset-heading">Bitcoin</h2><span id="asset-pair">BTC / USD</span>
+            <button id="asset-watch" class="icon-button" aria-label="Remove Bitcoin from watchlist" aria-pressed="true"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
+          </div>
+          <div class="quote-row">
+            <div><strong id="selected-price" class="main-price"></strong><span id="selected-change" class="price-change"></span></div>
+            <dl class="quote-stats">
+              <div><dt>24h high</dt><dd id="day-high"></dd></div>
+              <div><dt>24h low</dt><dd id="day-low"></dd></div>
+              <div><dt>24h volume</dt><dd id="day-volume"></dd></div>
+            </dl>
+          </div>
+          <div class="timeframes" role="group" aria-label="Chart timeframe">
+            <button data-timeframe="1H" aria-pressed="false">1H</button>
+            <button data-timeframe="24H" class="active" aria-pressed="true">24H</button>
+            <button data-timeframe="1W" aria-pressed="false">1W</button>
+            <button data-timeframe="1M" aria-pressed="false">1M</button>
+          </div>
+          <figure class="price-chart">
+            <div class="chart-frame">
+              <div id="chart-plot" class="chart-plot" tabindex="0" role="img" aria-label="Bitcoin price chart" aria-describedby="chart-summary">
+                <svg id="price-svg" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+              </div>
+              <div id="price-axis" class="price-axis" aria-hidden="true"></div>
+            </div>
+            <div id="time-axis" class="time-axis" aria-hidden="true"></div>
+            <figcaption id="chart-summary" class="sr-only"></figcaption>
+          </figure>
+          <div class="chart-footer"><span><svg aria-hidden="true"><use href="#i-volume"/></svg>Volume</span><span class="inspect-hint">Hover or use arrow keys to inspect</span><span class="touch-hint">Tap or drag to inspect</span></div>
         </section>
         <section class="order-panel" aria-labelledby="order-heading">
-          <div class="panel-title"><h2 id="order-heading">Place a demo order</h2><span class="demo-tag">DEMO</span></div>
+          <div class="panel-title"><h2 id="order-heading">Market order</h2><span id="order-pair"></span></div>
           <form id="order-form" novalidate>
-            <div class="order-sides" aria-label="Order side"><button type="button" id="buy-side" class="active" aria-pressed="true">Buy</button><button type="button" id="sell-side" aria-pressed="false">Sell</button></div>
-            <div class="order-type"><span>Market order</span><span>Simulated fill</span></div>
+            <div class="order-sides" role="group" aria-label="Order side"><button type="button" id="buy-side" class="active" aria-pressed="true">Buy</button><button type="button" id="sell-side" aria-pressed="false">Sell</button></div>
             <div class="available-row"><span>Available</span><span id="order-available">24,860.00 USD</span></div>
-            <label class="amount-label" for="order-amount">Amount</label><div class="amount-input"><input type="number" id="order-amount" name="amount" min="10" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="order-error order-hint"><span>USD</span></div>
-            <div class="amount-presets" aria-label="Use a percentage of your available balance"><button type="button" data-percent="25">25%</button><button type="button" data-percent="50">50%</button><button type="button" data-percent="75">75%</button><button type="button" data-percent="100">Max</button></div>
+            <label class="amount-label" for="order-amount">Amount <span id="order-hint">$10 minimum</span></label><div class="amount-input"><input type="number" id="order-amount" name="amount" min="10" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="order-error order-hint"><span>USD</span></div>
+            <div class="amount-presets" role="group" aria-label="Use a percentage of your available balance"><button type="button" data-percent="25">25%</button><button type="button" data-percent="50">50%</button><button type="button" data-percent="75">75%</button><button type="button" data-percent="100">Max</button></div>
             <p id="order-error" class="order-error" role="alert"></p>
-            <dl class="order-estimate"><div><dt>Estimated quantity</dt><dd id="order-quantity">0.000000 BTC</dd></div><div><dt>Simulation fee</dt><dd>$0.00</dd></div><div><dt>Total</dt><dd id="order-total">$0.00</dd></div></dl>
+            <dl class="order-estimate"><div><dt>Estimated quantity</dt><dd id="order-quantity">0.000000 BTC</dd></div><div><dt>Fee</dt><dd>$0.00</dd></div><div><dt>Total</dt><dd id="order-total">$0.00</dd></div></dl>
             <button id="order-submit" class="submit-order" type="submit">Simulate buy <span>BTC</span><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <p id="order-hint" class="order-disclaimer"><svg aria-hidden="true"><use href="#i-info"/></svg>No money moves. Orders only update this fictional portfolio.</p>
             <p id="order-feedback" class="order-feedback" role="status" aria-live="polite"></p>
           </form>
         </section>
         <section id="activity" class="ledger-panel" aria-label="Portfolio holdings and simulated activity">
           <div class="ledger-tabs" role="tablist" aria-label="Portfolio data"><button id="holdings-tab" role="tab" aria-selected="true" aria-controls="holdings-panel" tabindex="0">Holdings <span id="holding-count">3</span></button><button id="activity-tab" role="tab" aria-selected="false" aria-controls="activity-panel" tabindex="-1">Activity <span id="activity-count">0</span></button></div>
           <div id="holdings-panel" role="tabpanel" aria-labelledby="holdings-tab"><table class="holdings-table"><caption class="sr-only">Fictional asset holdings</caption><thead><tr><th scope="col">Asset</th><th scope="col">Balance</th><th scope="col">Value</th><th scope="col">24h</th></tr></thead><tbody id="holdings-body"></tbody></table></div>
-          <div id="activity-panel" role="tabpanel" aria-labelledby="activity-tab" hidden><div id="activity-empty" class="activity-empty"><svg aria-hidden="true"><use href="#i-activity"/></svg><div><h3>Your first move starts here.</h3><p>Simulate a buy or sell. Your orders will appear here.</p></div></div><div id="orders-list" class="orders-list"></div></div>
+          <div id="activity-panel" role="tabpanel" aria-labelledby="activity-tab" hidden><div id="activity-empty" class="activity-empty"><svg aria-hidden="true"><use href="#i-activity"/></svg><div><h3>No orders yet</h3><p>Buy or sell an asset to see your orders here.</p></div></div><div id="orders-list" class="orders-list"></div></div>
         </section>
-        <section class="book-panel" aria-labelledby="book-heading"><div class="panel-title"><h2 id="book-heading">Order book</h2><span class="book-unit" id="book-symbol">BTC</span></div><div class="book-columns"><span>Price (USD)</span><span>Amount</span><span>Total</span></div><div id="asks" class="book-rows"></div><div class="book-mid"><strong id="book-mid-price">68,421.80</strong><span>Simulated spread <b>0.02%</b></span></div><div id="bids" class="book-rows"></div></section>
+        <section class="book-panel" aria-labelledby="book-heading"><div class="panel-title"><h2 id="book-heading">Order book</h2><span class="book-unit" id="book-symbol">BTC</span></div><div class="book-columns"><span>Price (USD)</span><span>Amount</span><span>Total</span></div><div id="asks" class="book-rows"></div><div class="book-mid"><strong id="book-mid-price">68,421.80</strong><span>Spread <b>0.02%</b></span></div><div id="bids" class="book-rows"></div></section>
       </div>
-      <footer class="workspace-footer"><div><span id="status-dot" class="connection-dot"></span><span id="simulation-status">Simulation running</span><span class="footer-separator">/</span><time id="simulation-time">16:32:00 UTC</time></div><span>Built with <a href="../index.html#examples">Kishu</a></span></footer>
+      <footer class="workspace-footer"><div><span id="status-dot" class="connection-dot"></span><span id="simulation-status">Simulation running</span><span class="footer-separator">/</span><time id="simulation-time">16:32:00 UTC</time></div><a href="#workspace">Back to markets <svg aria-hidden="true"><use href="#i-chev"/></svg></a></footer>
     </div>
   </main>
   <div id="announcer" class="sr-only" aria-live="polite"></div>

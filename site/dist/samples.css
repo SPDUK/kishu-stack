@@ -1,0 +1,165 @@
+/* Each print sits inside the active brief, which changes width independently of the viewport. */
+.work-sample {
+  container-type:inline-size;
+  min-height:156px;margin-top:22px;
+  color:var(--ink);
+  font:400 15px/1.4 Geist,sans-serif;
+}
+.work-sample :is(dl,dd,pre,figure) { margin:0 }
+.work-sample :is(div,dt,dd,td,th,span) { overflow-wrap:anywhere }
+
+/* Assignments follow the role colors on the map. */
+.work-sample .ws-jobs { display:grid;gap:12px;padding:3px 0;min-height:156px;align-content:space-between }
+.work-sample .ws-jobs > div,
+.work-sample .ws-jobs dt,
+.work-sample .ws-jobs dd { display:flex;align-items:center;gap:12px }
+.work-sample .ws-jobs dt { flex:none;font-weight:600 }
+.work-sample .ws-jobs dd { flex:1;text-align:right;color:var(--body) }
+.work-sample .ws-jobs dd::before { content:"";flex:1;border-top:2px dotted #b9ad9d }
+.work-sample .ws-jobs .icon { width:34px;height:34px;padding:8px;border-radius:50%;stroke-width:2 }
+.work-sample .ws-plan .icon { background:#ffc180 }
+.work-sample .ws-design .icon { background:#ffa6b2 }
+.work-sample .ws-code .icon { background:#99ceff }
+.work-sample .ws-verify .icon { background:#76e1bc }
+
+/* The same invitation, as a single-use ticket and as a recipient's preview. */
+.work-sample :is(.ws-ticket,.ws-letter) {
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 5cqi;min-height:164px;
+}
+.work-sample .ws-ticket { color:var(--wash);background:var(--ink) }
+.work-sample :is(.ws-ticket,.ws-letter) strong,
+.work-sample .ws-ticket dd {
+  display:block;font:790 clamp(22px,5.5cqi,32px)/1.1 var(--serif,var(--display));letter-spacing:-.03em;
+}
+.work-sample :is(.ws-ticket,.ws-letter) strong { margin-bottom:8px }
+.work-sample .ws-ticket > div { padding-right:4cqi }
+.work-sample .ws-ticket dl {
+  position:relative;align-self:stretch;display:flex;align-items:center;
+  gap:5cqi;padding-left:5cqi;border-left:1px dashed #a0adaf;flex:none;
+}
+.work-sample .ws-ticket dl::before,
+.work-sample .ws-ticket dl::after {
+  content:"";position:absolute;left:-10px;top:-32px;
+  width:19px;height:19px;border-radius:50%;background:var(--wash);
+}
+.work-sample .ws-ticket dl::after { top:auto;bottom:-32px }
+.work-sample .ws-ticket dd { color:#ffc180;margin-top:4px }
+.work-sample .ws-letter { background:var(--paper);flex-direction:row-reverse;gap:20px }
+.work-sample .ws-letter > div > span { display:block;color:var(--body);font-size:14px }
+.work-sample .ws-letter summary {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;background:var(--ink);color:var(--wash);
+  padding:10px 18px;margin-top:14px;border-radius:99px;list-style:none;
+}
+.work-sample .ws-letter summary:hover { background:var(--deep-red);color:white }
+.work-sample details:not([open]) summary span:last-child,
+.work-sample details[open] summary span:first-child { display:none }
+.work-sample .ws-letter details > span { display:block;margin-top:8px }
+.work-sample .ws-postmark {
+  flex:none;position:relative;align-self:flex-start;transform:rotate(7deg);margin:2px 6px;
+  padding:4px;border:3px dotted var(--paper);background:var(--peach,#ff8968);
+}
+.work-sample .ws-postmark img { width:clamp(42px,13cqi,68px);height:auto }
+.work-sample .ws-postmark svg {
+  position:absolute;width:110%;bottom:-27%;right:38%;transform:rotate(-19deg);color:var(--ink);
+}
+
+/* Two views of the same delivery trace or dashboard. */
+.work-sample .ws-choices { display:flex;gap:5cqi;border-bottom:1px solid var(--rule) }
+.work-sample .ws-choices label {
+  display:flex;align-items:center;gap:7px;min-height:44px;
+  cursor:pointer;font-size:14px;font-weight:600;border-bottom:2px solid transparent;
+}
+.work-sample .ws-choices input {
+  cursor:pointer;margin:0;flex:none;accent-color:var(--deep-red);width:15px;height:15px;
+}
+.work-sample .ws-choices input:focus-visible { outline-width:2px;outline-offset:1px }
+.work-sample .ws-choices label:is(:hover,:has(:checked)) { color:var(--deep-red) }
+.work-sample .ws-choices label:has(:checked) { border-color:currentColor }
+.work-sample .ws-choices:has(label:first-child :checked) + div > :last-child,
+.work-sample .ws-choices:has(label:last-child :checked) + div > :first-child { display:none }
+.work-sample .ws-trace { padding-top:12px }
+.work-sample .ws-trace > div {
+  display:grid;grid-template-columns:auto 1fr 32%;align-items:center;gap:12px;
+  min-height:40px;font-size:14px;
+}
+.work-sample .ws-trace strong { background:var(--ink);color:var(--wash);padding:4px 10px;font-family:var(--mono) }
+.work-sample .ws-trace span { display:flex;align-items:center;gap:12px }
+.work-sample .ws-trace span::after { content:"";flex:1;border-bottom:1px solid currentColor }
+.work-sample .ws-trace > div:nth-child(2) b { color:var(--deep-red) }
+.work-sample .ws-trace:last-child > div:nth-child(2) b { color:#166047 }
+.work-sample .ws-trace p { margin-top:8px }
+.work-sample .ws-projects { margin-top:12px }
+.work-sample .ws-projects div {
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding:6px 4cqi;min-height:40px;border-bottom:1px solid var(--rule);
+}
+.work-sample .ws-projects div:first-child { background:var(--ink);color:var(--wash);font-size:14px }
+.work-sample .ws-projects b { display:flex;align-items:center;gap:8px }
+.work-sample .ws-projects b::before { content:"";width:12px;height:12px;background:var(--red);border-radius:50% }
+.work-sample .ws-projects div:last-child b::before { background:#387c72 }
+.work-sample .ws-projects i { width:48%;height:12px;background:#e1d9cf }
+.work-sample .ws-projects i + i { width:68% }
+
+/* Shared ownership is shown by a single call between inputs and views. */
+.work-sample .ws-loader { text-align:center;padding:12px 0 }
+.work-sample .ws-loader > div { display:grid;grid-template-columns:1fr 1fr;align-items:center }
+.work-sample .ws-loader svg { display:block;width:100%;height:32px;fill:none;stroke:var(--ink);stroke-width:1.4 }
+.work-sample .ws-loader svg:last-of-type { transform:rotate(180deg) }
+.work-sample .ws-loader > code { display:inline-block;background:var(--ink);color:#99ceff;padding:11px 21px }
+.work-sample .ws-loader span { font-weight:600 }
+
+/* Diffs keep their +/- marks when copied, wrapped or viewed in high contrast. */
+.work-sample .ws-patch { background:var(--ink);color:var(--wash) }
+.work-sample .ws-patch figcaption {
+  padding:7px 4cqi;background:#213c4b;font:400 13px/1.5 var(--mono);color:#fff2db;
+}
+.work-sample .ws-patch pre {
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  padding:10px 4cqi;font:400 clamp(12px,3.4cqi,14px)/1.6 var(--mono);
+}
+.work-sample .ws-patch .ws-add { color:#94e8c7 }
+.work-sample .ws-patch .ws-cut { color:#ffa59a }
+
+.work-sample .ws-tests { width:100%;border-collapse:collapse;text-align:left;line-height:1.35 }
+.work-sample .ws-tests :is(td,th) { padding:9px 0;border-bottom:1px solid var(--rule) }
+.work-sample .ws-tests th:first-child { width:54%;padding-right:12px }
+.work-sample .ws-tests thead { font-size:14px }
+.work-sample .ws-tests tbody th { color:var(--body);font-weight:400 }
+.work-sample .ws-tests td { color:#166047;font-weight:600;padding-left:24px }
+.work-sample .ws-tests .icon { vertical-align:middle;width:18px;height:18px;margin:-2px 6px 0 -24px;stroke-width:2.6 }
+
+@container (width < 430px) {
+  .work-sample :is(.ws-jobs,.ws-letter,.ws-ticket,.ws-loader,.ws-tests,.ws-compare) { font-size:14px }
+  .work-sample .ws-ticket { flex-direction:column;align-items:stretch;padding:16px 0;gap:14px }
+  .work-sample .ws-ticket > div { padding:0 20px }
+  .work-sample .ws-ticket dl {
+    border-left:0;border-top:1px dashed #a0adaf;padding:10px 20px 0;gap:16cqi;
+  }
+  .work-sample .ws-ticket dl::before,
+  .work-sample .ws-ticket dl::after { top:-10px;left:0;width:10px;border-radius:0 10px 10px 0 }
+  .work-sample .ws-ticket dl::after { left:auto;right:0;transform:rotate(180deg) }
+  .work-sample .ws-letter { gap:4px;padding:15px }
+  .work-sample .ws-letter strong { max-width:calc(100% - 76px) }
+  .work-sample .ws-postmark { position:absolute;top:9px;right:9px }
+  .work-sample .ws-letter > div:last-child { width:100% }
+  .work-sample .ws-letter > div > span { font-size:13px }
+}
+@container (width < 300px) {
+  .work-sample .ws-letter strong { min-height:54px }
+}
+@container (width < 350px) {
+  .work-sample :is(.ws-jobs,.ws-tests,.ws-compare,.ws-choices label,.ws-trace > div,.ws-projects div:first-child) { font-size:13px }
+  .work-sample .ws-jobs dt { gap:6px }
+  .work-sample .ws-jobs .icon { padding:6px;width:28px;height:28px }
+  .work-sample .ws-jobs dd::before { display:none }
+  .work-sample .ws-jobs dd { justify-content:flex-end }
+  .work-sample .ws-jobs > div { min-height:36px }
+  .work-sample .ws-tests :is(td,th) { padding-block:6px }
+  .work-sample .ws-tests thead { font-size:13px }
+  .work-sample .ws-choices { gap:12px }
+  .work-sample .ws-choices label { gap:5px }
+  .work-sample .ws-trace > div { gap:8px }
+  .work-sample .ws-trace span { gap:6px }
+}

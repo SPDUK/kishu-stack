@@ -1,0 +1,13 @@
+{
+  "kind": "browser-screenshot",
+  "source": "mmo/index.html",
+  "captured": "2026-12-17",
+  "tool": "Edge 159 via Playwright with reduced motion",
+  "encoding": "JPEG quality 91, viewport capture",
+  "dimensions": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "4ba5682675242f31cefafee46258fa18c03ddbd1ff1ae0a820f75b2d99a1eaf1",
+  "artwork": "Original text-only image generation; see assets/provenance.json"
+}

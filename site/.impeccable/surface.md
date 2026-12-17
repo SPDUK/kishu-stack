@@ -1,17 +1,9 @@
 # Kishu landing page
 
-Mode: Persuade. Audience: developers evaluating a single entrypoint for thoughtful agent work. Primary action: run an illustrative example, then copy the correct Kishu invocation and install it.
+The homepage is a Persuade surface for developers. A Japanese print introduces four roles by day or moonlight. Visitors can open a role in the scene or animated diagram, try a sample, see how a short brief can save tokens and copy installation commands. The first decision is whether to explore a route or get Kishu.
 
-## Direction contract
+The [subagent guide](../dist/index.html#subagents) explains how the main agent splits a feature into parallel work and verifies the result. It introduces the four illustrated roles and expandable specialist descriptions. The [case studies](../dist/case-studies/mmo.html) pair each project’s original brief with desktop and phone views, a decision from the build and the working demo.
 
-THESIS: Ambitious engineering can begin with a small, friendly command. Japanese graphic design and a puppy identity make that promise tangible; the demo provides the substance.
+The [build log](../dist/built-with-kishu.html) is a Read surface. Turn the paired cover prints to see the previous and current pages. A chapter index and scroll-linked line trace the actual handoffs. Matched screenshots show the revised routing diagram during its second loop. Visitors can run five checks against the website’s modules.
 
-OWN-WORLD: Ivory paper, deep green-black ink, a large vermilion sun disk, mint panels and curved Bricolage Grotesque lettering. Fine rules organize editorial sections. Geist carries readable UI copy and Geist Mono is reserved for code.
-
-STORY: Understand Kishu, run one of three illustrative engineering workflows, inspect the steps and resulting example, meet the mascot, then get the host-specific command.
-
-FIRST VIEWPORT: Oversized two-line headline, a hand-sized command strip, an original chibi puppy emerging from a vermilion disk, and an unmistakable demo action. The puppy is the visual signature; the working demo is the interaction signature.
-
-FORM: Japanese graphic identity / character-led studio poster, candidate 3; seed:70f66a508a275fac. The roll service was unavailable; no reference boards were returned. Code-led implementation selected for this task under the host's authorization to resolve routine implementation choices. No standing workflow preference is stored.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+Use [DESIGN.md](../DESIGN.md) for the print palette and responsive rules. See [COMPONENTS.md](../COMPONENTS.md) for source references. The examples share the live selection. The build log records what actually happened in December 2026. The public install stays on the published release until a separate release decision.

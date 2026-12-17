@@ -1,11 +1,14 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
+import zipfile
 from unittest import mock
 
 
@@ -218,6 +221,7 @@ class BuildAndUpdateTests(unittest.TestCase):
         self.assertEqual(first, instructions.read_text())
         self.assertTrue(first.startswith("Keep my existing project rules.\n"))
         self.assertEqual(first.count("<!-- kishu:begin -->"), 1)
+        self.assertIn("skip Kishu for that scope", first)
 
     def test_malformed_activation_markers_are_not_rewritten(self):
         instructions = self.root / "custom-rules.md"
@@ -246,6 +250,48 @@ class BuildAndUpdateTests(unittest.TestCase):
 
 
 class RealPackageTests(unittest.TestCase):
+    def test_release_zip_retains_executable_launchers_and_batch_bytes(self):
+        plugin = PROJECT / "plugin"
+        with tempfile.TemporaryDirectory() as work:
+            archive = Path(work) / "release.zip"
+            kishu.write_archive(plugin, archive)
+            with zipfile.ZipFile(archive) as bundle:
+                self.assertIsNone(bundle.testzip())
+                self.assertEqual(bundle.namelist(), sorted(bundle.namelist()))
+                for path in ("lib/impeccable/scripts/impeccable",
+                             "lib/pstack/skills/kishu-mode/scripts/watch-pr/watch-pr",
+                             "lib/pstack/skills/statechart/scripts/statechart"):
+                    entry = bundle.getinfo("kishu/" + path)
+                    self.assertEqual(entry.create_system, 3)
+                    self.assertEqual(entry.external_attr >> 16, 0o100755)
+                    if os.name == "posix":
+                        self.assertTrue(os.access(plugin / path, os.X_OK))
+                self.assertEqual(bundle.getinfo("kishu/plugin.json").external_attr >> 16, 0o100644)
+                batch = "lib/impeccable/scripts/impeccable.cmd"
+                self.assertEqual(bundle.read("kishu/" + batch), (plugin / batch).read_bytes())
+
+    def test_impeccable_launchers_skip_the_enclosing_kishu_manifest(self):
+        scripts = PROJECT / "plugin/lib/impeccable/scripts"
+        for name in ("impeccable", "impeccable.cmd"):
+            launcher = kishu.read_text(scripts / name).replace("\\", "/")
+            self.assertLess(launcher.index(kishu.MARKER), launcher.index(".codex-plugin/plugin.json"))
+        batch = (scripts / "impeccable.cmd").read_bytes()
+        self.assertEqual(batch, batch.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+
+    @unittest.skipUnless(os.name == "nt", "Windows batch launcher")
+    def test_windows_launcher_forwards_context_to_the_engine(self):
+        launcher = PROJECT / "plugin/lib/impeccable/scripts/impeccable.cmd"
+        with tempfile.TemporaryDirectory() as work:
+            # Use Python as a local stand-in for the native engine.
+            (Path(work) / "context").write_text('print("context reached")\n', encoding="utf-8")
+            result = subprocess.run(["cmd.exe", "/d", "/c", launcher, "context"], cwd=work,
+                                    env={**os.environ, "IMPECCABLE_BIN": sys.executable,
+                                         "IMPECCABLE_HOME": work, "CODEX_HOME": work},
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.strip(), "context reached")
+            self.assertEqual(result.stderr, "")
+
     def test_generated_routes_cover_upstream_playbooks(self):
         original = kishu.read_text(PROJECT / "upstream/pstack/pstack/skills/poteto-mode/SKILL.md")
         runtime = PROJECT / "plugin/lib/pstack/skills/kishu-mode"

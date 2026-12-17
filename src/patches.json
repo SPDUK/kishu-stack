@@ -40,5 +40,167 @@
     "path": "skills/poteto-mode/playbooks/prototype.md",
     "old": "4. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled. This is the **exhaust-the-design-space** principle skill made cheap.",
     "new": "4. Choose alternatives that expose the decision's meaningful tradeoffs, using Impeccable for visual and interaction judgment. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled. This is the **exhaust-the-design-space** principle skill made cheap."
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/differential.test.ts",
+    "old": "import fc from \"fast-check\";",
+    "new": "import * as fc from \"fast-check\";"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/differential.test.ts",
+    "old": "fc.asyncProperty(",
+    "new": "fc.property("
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-attribute.test.ts",
+    "old": "import fc from \"fast-check\";",
+    "new": "import * as fc from \"fast-check\";"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/pipeline.test.ts",
+    "old": "path.relative(scripts, fileURLToPath(url))",
+    "new": "path.relative(scripts, fileURLToPath(url)).split(path.sep).join(\"/\")"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/pipeline.test.ts",
+    "old": "path.join(path.dirname(file), m[1])",
+    "new": "path.join(path.dirname(file), m[1]).split(path.sep).join(\"/\")"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/render.test.ts",
+    "old": "import { execFileSync } from \"node:child_process\";\nimport fs from \"node:fs\";\nimport { createRequire } from \"node:module\";\nimport os from \"node:os\";\n",
+    "new": "import fs from \"node:fs\";\n"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/render.test.ts",
+    "old": "import { fileURLToPath, pathToFileURL }",
+    "new": "import { fileURLToPath }"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/render.test.ts",
+    "old": "const cache = path.join(\n  process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), \".cache\"),\n  \"statechart\",\n);\nconst install = (name: string, ...packages: string[]) => {\n  const dir = path.join(cache, name);\n  execFileSync(\n    \"npm\",\n    [\"install\", \"--prefix\", dir, \"--no-audit\", \"--no-fund\", \"--save-exact\", ...packages],\n    { stdio: [\"ignore\", \"pipe\", \"pipe\"] },\n  );\n  return createRequire(path.join(dir, \"package.json\"));\n};\n\n",
+    "new": ""
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/render.test.ts",
+    "old": "  const pele = install(\"test-pele-1.9.0\", \"pele@1.9.0\");\n  ({ render } = await import(pathToFileURL(pele.resolve(\"pele\")).href));\n\n  const parser = install(\"test-mermaid-11.16.0\", \"mermaid@11.16.0\", \"jsdom@26.1.0\");\n  const { window } = new (parser(\"jsdom\").JSDOM)(\"\");\n",
+    "new": "  ({ render } = await import(\"pele\"));\n  const { JSDOM } = await import(\"jsdom\");\n  const { window } = new JSDOM(\"\");\n"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/render.test.ts",
+    "old": "(await import(pathToFileURL(parser.resolve(\"mermaid\")).href)).default",
+    "new": "(await import(\"mermaid\")).default"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/render.test.ts",
+    "old": "  test(`${name} renders in Pele 1.9.0 with each class on its node`, () => {",
+    "new": "  test(`${name} renders in Pele with each class on its node`, () => {"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/render.test.ts",
+    "old": "test(\"an arrow into a parent from its only way in stays out of the parent's title bar in Pele 1.9.0\", () => {",
+    "new": "test(\"an arrow into a parent from its only way in stays out of the parent's title bar in Pele\", () => {"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "import fc from \"fast-check\";",
+    "new": "import * as fc from \"fast-check\";"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "fc.asyncProperty(",
+    "new": "fc.property("
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "import { execFileSync } from \"node:child_process\";\nimport fs from \"node:fs\";\nimport { createRequire } from \"node:module\";\nimport os from \"node:os\";\n",
+    "new": "import fs from \"node:fs\";\n"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "import { fileURLToPath, pathToFileURL }",
+    "new": "import { fileURLToPath }"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "const cache = path.join(\n  process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), \".cache\"),\n  \"statechart\",\n);\n\nconst install = (name: string, checkPkg: string, ...packages: string[]) => {\n  const dir = path.join(cache, name);\n  const pkgJson = path.join(dir, \"package.json\");\n  if (fs.existsSync(pkgJson)) {\n    try {\n      const req = createRequire(pkgJson);\n      req.resolve(checkPkg);\n      return req;\n    } catch {}\n  }\n  execFileSync(\n    \"npm\",\n    [\"install\", \"--prefix\", dir, \"--no-audit\", \"--no-fund\", \"--save-exact\", ...packages],\n    { stdio: [\"ignore\", \"pipe\", \"pipe\"] },\n  );\n  return createRequire(pkgJson);\n};\n\n",
+    "new": ""
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "  const pele = install(\"test-lean-pele-1.9.0\", \"pele\", \"pele@1.9.0\");\n  ({ render } = await import(pathToFileURL(pele.resolve(\"pele\")).href));\n\n  const parser = install(\n    \"test-lean-mermaid-11.16.0\",\n    \"mermaid\",\n    \"mermaid@11.16.0\",\n    \"jsdom@26.1.0\",\n  );\n  const { window } = new (parser(\"jsdom\").JSDOM)(\"\");\n",
+    "new": "  ({ render } = await import(\"pele\"));\n  const { JSDOM } = await import(\"jsdom\");\n  const { window } = new JSDOM(\"\");\n"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "(await import(pathToFileURL(parser.resolve(\"mermaid\")).href)).default",
+    "new": "(await import(\"mermaid\")).default"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "  test(`${rel} renders in Pele 1.9.0 with every class on its SVG node`, () => {",
+    "new": "  test(`${rel} renders in Pele with every class on its SVG node`, () => {"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "  test(`${rel} parses cleanly in mermaid 11.16.0`, async () => {",
+    "new": "  test(`${rel} parses cleanly in Mermaid`, async () => {"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/lean-render.test.ts",
+    "old": "test(\"fast-check: hostile labels across all flowchart shapes parse in mermaid 11.16.0 and render in Pele 1.9.0\", async () => {",
+    "new": "test(\"fast-check: hostile labels across all flowchart shapes parse in Mermaid and render in Pele\", async () => {"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/references/render.md",
+    "old": "pele@1.9.0",
+    "new": "pele@1.13.0"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/labels.ts",
+    "old": "  mermaidAPI: {\n    getDiagramFromText: (text: string) => Promise<{\n      db: {\n        getData: () => {\n          nodes: MermaidNode[];\n          edges: { start: string; end: string; label?: string }[];\n          direction?: string;\n        };\n      };\n    }>;\n  };\n",
+    "new": "  prepare: (text: string) => Promise<{\n    parse: { model: {\n      direction: string;\n      states: { id: string; kind: string; parent?: string; direction?: string; descriptions: string[] }[];\n      regions: { id: string; parent: string }[];\n      transitions: { from: string; to: string; label: string }[];\n    } };\n  }>;\n"
+  },
+  {
+    "source": "pstack",
+    "path": "skills/statechart/scripts/test/labels.ts",
+    "old": "    data = (await mermaid.mermaidAPI.getDiagramFromText(text)).db.getData();",
+    "new": "    const { model } = (await mermaid.prepare(text)).parse;\n    const parents = new Map(model.regions.map((r) => [r.id, r.parent]));\n    data = {\n      direction: model.direction,\n      nodes: model.states.map((s) => ({\n        id: s.id,\n        shape: s.kind === \"start\" ? \"stateStart\" : s.kind === \"end\" ? \"stateEnd\" : s.kind,\n        isGroup: s.kind === \"composite\",\n        parentId: s.parent && (parents.get(s.parent) ?? s.parent),\n        dir: s.direction,\n        label: s.descriptions.join(\" \"),\n      })),\n      edges: model.transitions.map((e) => ({ start: e.from, end: e.to, label: e.label })),\n    };"
+  },
+  {
+    "source": "impeccable",
+    "path": "scripts/impeccable",
+    "old": "  if [ -f \"$skill_dir/../../.codex-plugin/plugin.json\" ] || [ -f \"$skill_dir/../../plugin.json\" ]; then",
+    "new": "  # Modified by Kishu: the enclosing manifest belongs to Kishu, not Impeccable.\n  if [ ! -f \"$skill_dir/../../.kishu-generated.json\" ] && { [ -f \"$skill_dir/../../.codex-plugin/plugin.json\" ] || [ -f \"$skill_dir/../../plugin.json\" ]; }; then"
+  },
+  {
+    "source": "impeccable",
+    "path": "scripts/impeccable.cmd",
+    "old": "if defined IMPECCABLE_LAUNCHER_PROBE goto openai_plugin_done",
+    "new": "rem Modified by Kishu. Never infer Impeccable hook versions from the Kishu manifest.\nif exist \"%~dp0..\\..\\..\\.kishu-generated.json\" goto openai_plugin_done\nif defined IMPECCABLE_LAUNCHER_PROBE goto openai_plugin_done"
   }
 ]

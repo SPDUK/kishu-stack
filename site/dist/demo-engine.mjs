@@ -1,53 +1,85 @@
-export const MODEL_PROFILES = {
-  reasoning: { label: "Deep reasoning", detail: "More thinking for difficult decisions", className: "reasoning" },
-  coding: { label: "Fast coding", detail: "Efficient implementation of a clear brief", className: "coding" },
-  current: { label: "Current chat model", detail: "Keep this role on your existing model", className: "current" },
-};
-export const DEFAULT_ROLES = { planner: "reasoning", implementer: "coding", reviewer: "reasoning" };
-export function getRoleProfile(roles, role) {
-  const profile = roles?.[role];
-  return MODEL_PROFILES[Object.hasOwn(MODEL_PROFILES, profile) ? profile : DEFAULT_ROLES[role]];
-}
-export function getSetupPrompt(roles) {
-  return "Help me configure Kishu for my available models. Use " + getRoleProfile(roles, "planner").label.toLowerCase() + " for planning, " + getRoleProfile(roles, "implementer").label.toLowerCase() + " for implementation, and " + getRoleProfile(roles, "reviewer").label.toLowerCase() + " for review. Help me choose supported model IDs and reasoning effort for these roles, keep small tasks simple, and save my preferences.";
-}
+// Each example follows the actual work. Interface design can happen before
+// implementation or as a check on an existing view.
 export const SCENARIOS = [
   {
-    id: "build", label: "Build a feature", route: "Feature + interface design",
+    id: "build", label: "Build a feature", route: "Team invitations",
     prompt: "Add team workspaces with roles and email invites.",
     phases: [
-      { name: "route", role: "router", title: "Choose the work, then the models.", detail: "Kishu spots a permissions decision, a bounded build, and an interface that needs care.", artifact: "The route", lines: ["Feature workflow → plan and implement", "Design guidance → invitation screens", "Verification → permissions and expired links"], benefit: "You describe the outcome once. Kishu loads the relevant guidance." },
-      { name: "plan", role: "planner", title: "Spend the thinking on permissions.", detail: "The planning model works through ownership and invite expiry before the builder starts.", artifact: "The planner’s handoff", lines: ["Owner: manage members. Member: view workspace.", "Invites: single use, with an expiry time.", "Check permissions on the server; test expired links."], benefit: "Isolate decisions that would be costly to redo. Give them deeper reasoning when they need it." },
-      { name: "build", role: "implementer", title: "Give the builder a bounded brief.", detail: "The coding model takes the decisions, relevant files, and acceptance checks into implementation.", artifact: "The implementer’s assignment", lines: ["workspace.ts → server permission boundary", "invites.ts → single-use invitation lifecycle", "InvitePanel.tsx → pending, accepted, and expired states"], benefit: "A focused handoff can reduce repeated exploration. An efficient implementer can keep premium-model tokens out of routine coding." },
-      { name: "design", role: "implementer", title: "Make every invitation state feel clear.", detail: "Kishu brings in Impeccable guidance for hierarchy, feedback, and keyboard access.", artifact: "The design pass", lines: ["One obvious action: invite a teammate.", "Expired link: explain what happened and how to retry.", "Confirm success inline; preserve keyboard focus."], benefit: "Design judgment is part of the build, so polish doesn’t become a separate prompting project." },
-      { name: "verify", role: "reviewer", title: "Review the behavior that matters.", detail: "The reviewer checks the permission boundary and invitation states against the original brief.", artifact: "The verification brief", lines: ["Member cannot perform an owner action.", "Accepted and expired links cannot be reused.", "Invitation form works with keyboard input."], benefit: "Use a fresh review where it adds confidence, with clear evidence and remaining gaps." },
+      {
+        role: "router", action: "Choose the team", title: "Who can invite a teammate?",
+        detail: "Kishu spots a permissions decision, an invitation form and a link that needs to expire. Each calls for a different kind of work.",
+      },
+      {
+        role: "planner", action: "Set permissions", title: "Decide who can send invites.",
+        detail: "The planner settles the rules once, so the designer and implementer can work from the same decisions.",
+      },
+      {
+        role: "designer", action: "Design the invite", title: "Give expired links a way out.",
+        detail: "The designer needs the invitation rules and the existing form style. Kishu can leave the database discussion out of this brief.",
+      },
+      {
+        role: "implementer", action: "Build the flow", title: "Connect the form to the rules.",
+        detail: "The implementer gets the agreed permissions, screen states and relevant files.",
+      },
+      {
+        role: "reviewer", action: "Try the edge cases", title: "Try to reuse an invite.",
+        detail: "The reviewer gets the changes and the original rules. A fresh pass can catch failures the implementer missed.",
+      },
     ],
-    result: { title: "Team invites, with the edges considered.", summary: "Roles and single-use invitations implemented; pending and expired states made clear.", checks: "Permission and invite-lifecycle checks; keyboard walkthrough.", gap: "Email delivery still needs verification with your provider.", payoff: "The hard permission decisions happened once. The builder worked from a focused brief." },
+    result: { title: "Owners can invite teammates.", summary: "An owner can send a single-use link that expires in seven days.", checks: "Member permissions, reused links, expiry and keyboard access.", gap: "Email delivery still needs verification with your provider." },
   },
   {
-    id: "debug", label: "Fix a tricky bug", route: "Bug investigation + regression check",
+    id: "debug", label: "Fix a bug", route: "Duplicate webhooks",
     prompt: "Our webhook sometimes applies the same event twice. Fix the race.",
     phases: [
-      { name: "route", role: "router", title: "Route straight to the failure.", detail: "Kishu chooses investigation, a scoped patch, and a regression check. No interface work is needed.", artifact: "The route", lines: ["Reproduce two deliveries of the same event.", "Investigate transaction and uniqueness boundaries.", "Skip the design pass: this is backend behavior."], benefit: "Small or nonvisual work avoids an unnecessary design workflow." },
-      { name: "plan", role: "planner", title: "Find the race before writing the patch.", detail: "The planning model traces concurrent deliveries and identifies the check-then-write gap.", artifact: "The diagnosis and handoff", lines: ["Both requests can pass the existing duplicate check.", "Claim the unique event key inside the transaction.", "Roll back the claim if applying the event fails."], benefit: "Use deeper investigation at the uncertain part, then hand off a precise fix." },
-      { name: "build", role: "implementer", title: "Implement the transaction boundary.", detail: "The coding model applies the agreed fix and adds a regression test for concurrent delivery.", artifact: "The implementer’s assignment", lines: ["webhook.ts → atomic claim and event application", "events.sql → unique provider event key", "webhook.test.ts → concurrent delivery and retry"], benefit: "The implementer starts with the cause and acceptance checks, reducing guesswork and repeated diagnosis." },
-      { name: "verify", role: "reviewer", title: "Challenge the fix with two deliveries.", detail: "The reviewer checks concurrency and failure recovery, not just whether the happy path passes.", artifact: "The verification brief", lines: ["Concurrent deliveries produce one update.", "A failed transaction remains safe to retry.", "The original failure is covered by a regression test."], benefit: "The review concentrates on the risky boundary instead of repeating the whole investigation." },
+      {
+        role: "router", action: "Trace the failure", title: "Start with the duplicate event.",
+        detail: "The bug is in a background job. Kishu skips the design pass and sends the failing case straight to the planner.",
+      },
+      {
+        role: "planner", action: "Find the race", title: "Two deliveries pass the same check.",
+        detail: "Both requests can read an empty event history before either one writes its result.",
+      },
+      {
+        role: "implementer", action: "Patch the transaction", title: "Apply the event once.",
+        detail: "With the race isolated, the implementer can go straight to the handler and its tests.",
+      },
+      {
+        role: "reviewer", action: "Test retries", title: "What happens when a write fails?",
+        detail: "The reviewer checks both duplicate deliveries and legitimate retries after failure.",
+      },
     ],
-    result: { title: "One event. One applied update.", summary: "The event claim and business update now share a transaction boundary.", checks: "Concurrent-delivery and failure-retry regression cases.", gap: "Provider-specific delivery behavior still needs an integration check.", payoff: "The regression check now covers the race that caused duplicate updates." },
+    result: { title: "Two deliveries, one update.", summary: "The event claim and update now share a transaction.", checks: "Concurrent deliveries and retries after a failed write.", gap: "The webhook still needs testing against the live provider." },
   },
   {
-    id: "refactor", label: "Refactor a dashboard", route: "Refactoring + interface verification",
+    id: "refactor", label: "Refactor a dashboard", route: "Dashboard data",
     prompt: "Untangle our dashboard data flow and keep the screen familiar.",
     phases: [
-      { name: "route", role: "router", title: "Protect the behavior before moving code.", detail: "Kishu chooses a refactor with a visual check, keeping the existing interface as the reference.", artifact: "The route", lines: ["Map request ownership and loading dependencies.", "Refactor the data boundary before the view.", "Compare ready, empty, and error states."], benefit: "A clear scope stops a refactor from turning into an unrequested redesign." },
-      { name: "plan", role: "planner", title: "Make one decision about data ownership.", detail: "The planning model separates the shared data contract from independent view changes.", artifact: "The planner’s handoff", lines: ["One loader owns projects and activity requests.", "Expose a stable view model to the components.", "Keep ready, empty, and error behavior unchanged."], benefit: "Settle the shared contract first so implementation can move without competing assumptions." },
-      { name: "build", role: "implementer", title: "Split the work where it is independent.", detail: "Coding models can handle separate view and test files in parallel once the contract is agreed.", artifact: "Two bounded assignments", lines: ["Builder A → Dashboard.tsx consumes the view model.", "Builder B → dashboard.test.ts captures visible states.", "Coordinator → integrate against the shared data contract."], benefit: "Independent assignments can shorten the build; coordinated boundaries prevent overlapping edits." },
-      { name: "design", role: "implementer", title: "Keep the interface feeling familiar.", detail: "Impeccable guidance checks the existing spacing, loading feedback, and responsive layout.", artifact: "The design check", lines: ["Keep the established typography and spacing.", "Preserve the empty-state action and error recovery.", "Compare the actual screen on desktop and mobile."], benefit: "Design guidance protects the experience you already have." },
-      { name: "verify", role: "reviewer", title: "Verify the screen and the requests.", detail: "The reviewer compares rendered states and request ownership before any performance claim.", artifact: "The verification brief", lines: ["Ready, empty, and error states still match.", "One request per resource per load.", "Measure latency before claiming a speedup."], benefit: "A smaller code path comes back with evidence of what stayed the same." },
+      {
+        role: "router", action: "Identify constraints", title: "Keep the dashboard familiar.",
+        detail: "The code can change. The screen should still look and behave the way people expect.",
+      },
+      {
+        role: "planner", action: "Map requests", title: "Give the data one owner.",
+        detail: "The planner traces requests shared by dashboard widgets and defines the fields each view needs.",
+      },
+      {
+        role: "implementer", action: "Separate the changes", title: "Split the work by file.",
+        detail: "With the interface agreed, the implementation and test work can happen in parallel.",
+      },
+      {
+        role: "designer", action: "Compare the screens", title: "Check the screen after the change.",
+        detail: "Here the designer comes in after implementation to check that the refactor preserved the existing layout.",
+      },
+      {
+        role: "reviewer", action: "Verify requests", title: "Count the requests.",
+        detail: "The reviewer watches the network while loading the dashboard and compares the results with the plan.",
+      },
     ],
-    result: { title: "A simpler system. The same familiar screen.", summary: "A shared data boundary replaces scattered loading; components consume one view model.", checks: "Visible-state comparison and request-ownership checks.", gap: "No latency improvement claimed until it is measured.", payoff: "One shared plan unlocked independent implementation work, with the existing design preserved." },
+    result: { title: "One loader feeds the dashboard.", summary: "Components share a loader and keep their existing layouts.", checks: "Screen states and the number of requests per load.", gap: "Latency still needs to be measured." },
   },
 ];
+
 export function getScenario(id) {
   return SCENARIOS.find((scenario) => scenario.id === id) ?? SCENARIOS[0];
 }
@@ -102,6 +134,18 @@ export function createDemoController({ onChange = () => {}, schedule = setTimeou
       state = { ...state, status: delay === 0 ? "complete" : "running", phaseIndex: delay === 0 ? lastPhase() : resumeIndex };
       emit();
       if (delay > 0 && !disposed && version === generation) advance(version);
+      return getState();
+    },
+    showRole(role) {
+      if (disposed) return getState();
+      const hasRole = phase => phase.role === role;
+      let task = getScenario(state.scenarioId);
+      // The map shows all four roles. A backend fix has no design step.
+      if (!task.phases.some(hasRole)) task = SCENARIOS.find(item => item.phases.some(hasRole));
+      if (!task) return getState();
+      invalidate();
+      state = { scenarioId: task.id, status: "paused", phaseIndex: task.phases.findIndex(hasRole) };
+      emit();
       return getState();
     },
     seek(index) {

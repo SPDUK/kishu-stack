@@ -20,7 +20,7 @@ Source: `plugin/lib/pstack/skills/architect/SKILL.md`. Edit owner: `src/patches.
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Sketch interfaces and ownership, compare alternatives, then implement. Kishu limits entry to consequential unresolved choices; the selected workflow still contains a two-design minimum.
 
-[Read and review](index.html#R-9f080830c016) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/architect/SKILL.md)
+[Read and review](index.html#R-9f080830c016) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/architect/SKILL.md)
 
 Source: `upstream/pstack/pstack/skills/architect/SKILL.md`. Edit owner: `src/patches.json`.
 
@@ -62,7 +62,7 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/bug-fix.md`. Edit owner: 
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu grounds the change, chooses a useful design approach, implements directly or with useful delegation, tests relevant logic, and supplies proof.
 
-[Read and review](index.html#R-557b4eccbc30) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/feature.md)
+[Read and review](index.html#R-557b4eccbc30) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/feature.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/feature.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/feature.md`.
 
@@ -72,7 +72,7 @@ Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/feature.md`. Edit o
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu reuses sufficient investigation and tests, limits scope, and verifies behavior. It does not mandate a second architecture competition or a PR for every refactor.
 
-[Read and review](index.html#R-801e61a3057e) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/refactoring.md)
+[Read and review](index.html#R-801e61a3057e) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/refactoring.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/refactoring.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/refactoring.md`.
 
@@ -82,7 +82,7 @@ Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/refactoring.md`. Ed
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu reproduces on the relevant surface, traces the cause, adds useful regression coverage, and verifies the fix. Expensive tests require a decision, not silent skipping.
 
-[Read and review](index.html#R-30a03a90da5e) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/bug-fix.md)
+[Read and review](index.html#R-30a03a90da5e) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/bug-fix.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/bug-fix.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/bug-fix.md`.
 
@@ -274,7 +274,7 @@ Source: `plugin/lib/pstack/skills/principle-boundary-discipline/SKILL.md`. Edit 
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Requires competing prototypes for novel architecture or interaction choices. Kishu's proportionality rule limits when the exercise is useful.
 
-[Read and review](index.html#R-761ff5042b22) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/principle-exhaust-the-design-space/SKILL.md)
+[Read and review](index.html#R-761ff5042b22) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/principle-exhaust-the-design-space/SKILL.md)
 
 Source: `upstream/pstack/pstack/skills/principle-exhaust-the-design-space/SKILL.md`. Edit owner: `src/patches.json`.
 
@@ -284,7 +284,7 @@ Source: `upstream/pstack/pstack/skills/principle-exhaust-the-design-space/SKILL.
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Build the cheapest useful experiment for an observable uncertainty. Product preferences still belong to the user; Kishu's scope rule applies.
 
-[Read and review](index.html#R-d138cd36e556) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/prototype.md)
+[Read and review](index.html#R-d138cd36e556) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/prototype.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/prototype.md`. Edit owner: `src/patches.json`.
 
@@ -356,7 +356,7 @@ Source: `plugin/lib/pstack/agents/kishu-agent.md`. Edit owner: `upstream/pstack/
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Read with the task brief to understand delegated scope, evidence, user decisions, and PR delivery.
 
-[Read and review](index.html#R-23f0c15da57a) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/worker.md)
+[Read and review](index.html#R-23f0c15da57a) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/worker.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/worker.md`. Edit owner: `overrides/pstack/skills/poteto-mode/worker.md`.
 
@@ -408,7 +408,7 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/babysit.md`. Edit owner: 
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu performs scoped review and relevant checks, writes a useful description, and opens a PR only when delivery calls for it.
 
-[Read and review](index.html#R-d51b73f2381c) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/opening-a-pr.md)
+[Read and review](index.html#R-d51b73f2381c) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/opening-a-pr.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/opening-a-pr.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/opening-a-pr.md`.
 
@@ -434,6 +434,16 @@ Kishu's installation, activation, export, or update implementation. Included to 
 
 Source: `src/scripts/update_kishu.py`. Edit owner: `src/scripts/update_kishu.py`.
 
+### Tool implementation · Extract.lean
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting Extract.lean. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-7c2873c59b91) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/Extract.lean)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/Extract.lean`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/Extract.lean`.
+
 ### Tool implementation · annotate.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -444,6 +454,26 @@ Executable supporting annotate.ts. These checks or limits apply only when this t
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/passes/annotate.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/passes/annotate.ts`.
 
+### Tool implementation · attribute.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting attribute.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-e8e41c2d05c3) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/attribute.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/attribute.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/attribute.ts`.
+
+### Tool implementation · blocks.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting blocks.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-0e8998505eba) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/blocks.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/blocks.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/blocks.ts`.
+
 ### Tool implementation · bootstrap.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -453,6 +483,16 @@ Executable supporting bootstrap.ts. These checks or limits apply only when this 
 [Read and review](index.html#R-825707135d1d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/bootstrap.ts)
 
 Source: `plugin/lib/pstack/skills/kishu-mode/scripts/bootstrap.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/bootstrap.ts`.
+
+### Tool implementation · budget.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting budget.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-a11eda8080ec) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/budget.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/budget.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/budget.ts`.
 
 ### Tool implementation · cfg.ts
 
@@ -474,6 +514,16 @@ Executable supporting check-plan.mjs. These checks or limits apply only when thi
 
 Source: `plugin/lib/pstack/skills/kishu-mode/scripts/check-plan.mjs`. Edit owner: `overrides/pstack/skills/poteto-mode/scripts/check-plan.mjs`.
 
+### Tool implementation · check.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting check.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-f0c2b72d4671) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/check.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/check.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/check.ts`.
+
 ### Tool implementation · cli.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -494,6 +544,16 @@ Executable supporting config.ts. These checks or limits apply only when this too
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/frontends/config.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/frontends/config.ts`.
 
+### Tool implementation · contract.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting contract.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-e5c4b0c4c239) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/contract.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/contract.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/contract.ts`.
+
 ### Tool implementation · dot.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -503,6 +563,26 @@ Executable supporting dot.ts. These checks or limits apply only when this tool i
 [Read and review](index.html#R-bcc157d68ceb) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/frontends/dot.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/frontends/dot.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/frontends/dot.ts`.
+
+### Tool implementation · facts.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting facts.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-403e272f75ae) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/frontends/facts.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/frontends/facts.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/frontends/facts.ts`.
+
+### Tool implementation · fold.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting fold.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-05e6cfa36ef2) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/fold.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/fold.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/fold.ts`.
 
 ### Tool implementation · github.ts
 
@@ -514,6 +594,16 @@ Executable supporting github.ts. These checks or limits apply only when this too
 
 Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/github.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/github.ts`.
 
+### Tool implementation · inline.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting inline.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-3c5bdda737f4) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/inline.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/inline.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/inline.ts`.
+
 ### Tool implementation · ir.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -524,6 +614,36 @@ Executable supporting ir.ts. These checks or limits apply only when this tool is
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/ir.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/ir.ts`.
 
+### Tool implementation · ir.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting ir.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-615a1a4f82bb) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/ir.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/ir.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/ir.ts`.
+
+### Tool implementation · janitor.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting janitor.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-a8c6df5d25a7) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/janitor.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/janitor.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/janitor.ts`.
+
+### Tool implementation · kill.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting kill.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-53825b653ad3) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/kill.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/kill.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/kill.ts`.
+
 ### Tool implementation · label.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -533,6 +653,16 @@ Executable supporting label.ts. These checks or limits apply only when this tool
 [Read and review](index.html#R-04ba561f5840) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/passes/label.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/passes/label.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/passes/label.ts`.
+
+### Tool implementation · lemma-chart.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting lemma-chart.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-b5526a1b797b) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/backends/lemma-chart.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/backends/lemma-chart.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/backends/lemma-chart.ts`.
 
 ### Tool implementation · lift.ts
 
@@ -564,6 +694,16 @@ Executable supporting loop-check.ts. These checks or limits apply only when this
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/passes/loop-check.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/passes/loop-check.ts`.
 
+### Tool implementation · mark.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting mark.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-3832d9f36451) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/mark.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/mark.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/mark.ts`.
+
 ### Tool implementation · marks.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -584,6 +724,16 @@ Executable supporting mermaid.ts. These checks or limits apply only when this to
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/backends/mermaid.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/backends/mermaid.ts`.
 
+### Tool implementation · mermaid.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting mermaid.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-ebb91a70eaa9) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/backends/mermaid.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/backends/mermaid.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/backends/mermaid.ts`.
+
 ### Tool implementation · messages.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -603,6 +753,16 @@ Executable supporting paths.ts. These checks or limits apply only when this tool
 [Read and review](index.html#R-3d12817a0850) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/passes/paths.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/passes/paths.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/passes/paths.ts`.
+
+### Tool implementation · pipeline.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting pipeline.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-749b79a69440) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/pipeline.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/pipeline.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/pipeline.ts`.
 
 ### Tool implementation · pipeline.ts
 
@@ -634,6 +794,16 @@ Executable supporting policy.ts. These checks or limits apply only when this too
 
 Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/policy.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/policy.ts`.
 
+### Tool implementation · proof-chart.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting proof-chart.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-c023f3cbcf1f) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/backends/proof-chart.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/backends/proof-chart.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/backends/proof-chart.ts`.
+
 ### Tool implementation · reach.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -643,6 +813,16 @@ Executable supporting reach.ts. These checks or limits apply only when this tool
 [Read and review](index.html#R-f86c5a5c4a76) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/passes/reach.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/passes/reach.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/passes/reach.ts`.
+
+### Tool implementation · reduce.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting reduce.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-3ace058d7c08) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/reduce.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/reduce.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/reduce.ts`.
 
 ### Tool implementation · region-check.ts
 
@@ -684,13 +864,33 @@ Executable supporting report.ts. These checks or limits apply only when this too
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/backends/report.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/backends/report.ts`.
 
+### Tool implementation · report.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting report.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-aaffab865781) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/backends/report.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/backends/report.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/backends/report.ts`.
+
 ### Tool implementation · run.ts
 
 **current · Inherited pstack · Only when this executable runs**
 
 Executable supporting run.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-0f44250b0a28) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/run.ts)
+[Read and review](index.html#R-4c12f8666d50) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/run.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/run.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/run.ts`.
+
+### Tool implementation · run.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting run.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-961f25a023a6) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/run.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/run.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/run.ts`.
 
@@ -720,9 +920,19 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/statechart`. Edit owner: `u
 
 Executable supporting statechart.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-992b423ab4ed) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/statechart.ts)
+[Read and review](index.html#R-7bcf1b75005a) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/statechart.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/statechart.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/statechart.ts`.
+
+### Tool implementation · toolchain.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting toolchain.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-b63080378e6a) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/toolchain.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/toolchain.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/toolchain.ts`.
 
 ### Tool implementation · trace.ts
 
@@ -733,6 +943,16 @@ Executable supporting trace.ts. These checks or limits apply only when this tool
 [Read and review](index.html#R-d7f0459348fa) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/frontends/trace.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/frontends/trace.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/frontends/trace.ts`.
+
+### Tool implementation · trust.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting trust.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-c5727466a03b) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/trust.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/trust.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/trust.ts`.
 
 ### Tool implementation · types.ts
 
@@ -764,6 +984,16 @@ Executable supporting verdict.ts. These checks or limits apply only when this to
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/frontends/verdict.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/frontends/verdict.ts`.
 
+### Tool implementation · view-lemmas.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting view-lemmas.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-b8125fd00b35) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/passes/view-lemmas.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/view-lemmas.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/passes/view-lemmas.ts`.
+
 ### Tool implementation · view.ts
 
 **current · Inherited pstack · Only when this executable runs**
@@ -773,6 +1003,16 @@ Executable supporting view.ts. These checks or limits apply only when this tool 
 [Read and review](index.html#R-0f9bc9c31e08) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/frontends/view.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/frontends/view.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/frontends/view.ts`.
+
+### Tool implementation · view.ts
+
+**current · Inherited pstack · Only when this executable runs**
+
+Executable supporting view.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
+
+[Read and review](index.html#R-89713afa36e6) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/lean/frontends/view.ts)
+
+Source: `plugin/lib/pstack/skills/statechart/scripts/lean/frontends/view.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/lean/frontends/view.ts`.
 
 ### Tool implementation · watch-pr
 
@@ -790,7 +1030,7 @@ Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/watch-pr`. Edit ow
 
 Executable supporting worker.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-b9b8cb4fcc96) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/worker.ts)
+[Read and review](index.html#R-4ef02832d6f8) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/scripts/worker.ts)
 
 Source: `plugin/lib/pstack/skills/statechart/scripts/worker.ts`. Edit owner: `upstream/pstack/pstack/skills/statechart/scripts/worker.ts`.
 
@@ -825,6 +1065,16 @@ Trace dependencies beyond the edited lines and execute a check for the assumptio
 [Read and review](index.html#R-5c706de9bc3d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/blast-radius/SKILL.md)
 
 Source: `plugin/lib/pstack/skills/blast-radius/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/blast-radius/SKILL.md`.
+
+### Clarify domain language
+
+**current · Inherited pstack · When selected or relevant**
+
+Use project evidence to identify useful terms and restate a request.
+
+[Read and review](index.html#R-181dd7e6818d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/reframe/SKILL.md)
+
+Source: `plugin/lib/pstack/skills/reframe/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/reframe/SKILL.md`.
 
 ### Diagnose a live runtime symptom
 
@@ -912,7 +1162,7 @@ Source: `plugin/lib/pstack/skills/how/SKILL.md`. Edit owner: `overrides/pstack/s
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Read-only investigation stays read-only; use evidence and only the deeper workflows that help answer the question.
 
-[Read and review](index.html#R-7e68ce50c021) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/investigation.md)
+[Read and review](index.html#R-7e68ce50c021) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/investigation.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/investigation.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/investigation.md`.
 
@@ -922,7 +1172,7 @@ Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/investigation.md`. 
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Trace the relevant behavior. Kishu permits direct investigation and reuses findings instead of always starting another agent.
 
-[Read and review](index.html#R-30fb19518382) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/how/SKILL.md)
+[Read and review](index.html#R-30fb19518382) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/how/SKILL.md)
 
 Source: `upstream/pstack/pstack/skills/how/SKILL.md`. Edit owner: `overrides/pstack/skills/how/SKILL.md`.
 
@@ -984,7 +1234,7 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/multi-phase-plan.md`. Edi
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu limits side fixes to the authorized goal and preserves decision gates. Continued execution requires actual host support; no fictional wakeups.
 
-[Read and review](index.html#R-949bb1587932) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/autonomous-run.md)
+[Read and review](index.html#R-949bb1587932) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/autonomous-run.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autonomous-run.md`. Edit owner: `src/patches.json`.
 
@@ -994,7 +1244,7 @@ Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autonomous-run.md`.
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Uses PR owners and independent verifiers under an explicit grant. The universal comment/deslop passes were removed, but substantial program machinery remains.
 
-[Read and review](index.html#R-4013a8340fae) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/autopilot-full.md)
+[Read and review](index.html#R-4013a8340fae) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/autopilot-full.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autopilot-full.md`. Edit owner: `src/patches.json`.
 
@@ -1004,7 +1254,7 @@ Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autopilot-full.md`.
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Produces a plan before execution. The selected workflow requires ten live lanes and interaction review. Kishu permits an explained Not applicable performance block; relevant performance checks use grounded acceptance criteria without inventing numeric caps.
 
-[Read and review](index.html#R-1856948a395e) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md)
+[Read and review](index.html#R-1856948a395e) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`.
 
@@ -1136,7 +1386,7 @@ Source: `plugin/lib/pstack/skills/kishu-help/references/recipes.md`. Edit owner:
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu's setup resolves actual host capabilities and saves per-role choices. These choices affect delegates, not the current parent chat's model.
 
-[Read and review](index.html#R-928b6b220c83) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/setup-pstack/SKILL.md)
+[Read and review](index.html#R-928b6b220c83) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/setup-pstack/SKILL.md)
 
 Source: `upstream/pstack/pstack/skills/setup-pstack/SKILL.md`. Edit owner: `overrides/pstack/skills/setup-pstack/SKILL.md`.
 
@@ -1310,7 +1560,7 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/hillclimb.md`. Edit owner
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Measure before and after, try simpler interventions first, and stop when the agreed target is met. Kishu relaxes automatic architecture/delegation, not the need for credible measurement.
 
-[Read and review](index.html#R-0bbd3bf27b09) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/playbooks/perf-issue.md)
+[Read and review](index.html#R-0bbd3bf27b09) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/perf-issue.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/perf-issue.md`. Edit owner: `src/patches.json`.
 
@@ -1342,7 +1592,7 @@ Source: `plugin/lib/pstack/skills/kishu-mode/references/bugbot-triage.md`. Edit 
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Select only the workflow needed, preserve scope, use meaningful tests and real proof, and apply host/model preferences. Kishu's router overrides conflicting inherited defaults; it does not rewrite executable validators.
 
-[Read and review](index.html#R-6d97c7279f4f) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/poteto-mode/SKILL.md)
+[Read and review](index.html#R-6d97c7279f4f) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/SKILL.md)
 
 Source: `upstream/pstack/pstack/skills/poteto-mode/SKILL.md`. Edit owner: `overrides/pstack/skills/poteto-mode/SKILL.md`.
 
@@ -1419,6 +1669,16 @@ Prefers a reusable script or generator even for one-off nontrivial work. This ca
 Source: `plugin/lib/pstack/skills/principle-build-the-lever/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/principle-build-the-lever/SKILL.md`.
 
 ## Stack maintenance
+
+### Audit agent instructions
+
+**current · Inherited pstack · When selected or relevant**
+
+An optional workflow for testing which instructions to keep and which rules to enforce in code.
+
+[Read and review](index.html#R-cc6028a28071) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/no-prose/SKILL.md)
+
+Source: `plugin/lib/pstack/skills/no-prose/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/no-prose/SKILL.md`.
 
 ### Create or change agent instructions
 
@@ -1538,19 +1798,19 @@ Source: `plugin/lib/pstack/skills/create-formal-verification-skill/SKILL.md`. Ed
 
 Model states and rules with TLA+, check them, and draw results. The bundled executable has explicit exploration and drawing limits; a model is not proof that real code behaves identically.
 
-[Read and review](index.html#R-4362a3d703f8) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/SKILL.md)
+[Read and review](index.html#R-67dc5e2fe156) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/SKILL.md)
 
 Source: `plugin/lib/pstack/skills/statechart/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/statechart/SKILL.md`.
 
 ### Explore behavior through a state model · render
 
-**current · Inherited pstack · When selected or relevant**
+**current · Kishu override · When selected or relevant**
 
 Model states and rules with TLA+, check them, and draw results. The bundled executable has explicit exploration and drawing limits; a model is not proof that real code behaves identically.
 
-[Read and review](index.html#R-cfb69b390d46) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/references/render.md)
+[Read and review](index.html#R-cabd7451948f) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/statechart/references/render.md)
 
-Source: `plugin/lib/pstack/skills/statechart/references/render.md`. Edit owner: `upstream/pstack/pstack/skills/statechart/references/render.md`.
+Source: `plugin/lib/pstack/skills/statechart/references/render.md`. Edit owner: `src/patches.json`.
 
 ### Keep the verification guide accurate
 
@@ -1588,7 +1848,7 @@ Source: `plugin/lib/pstack/skills/tdd/SKILL.md`. Edit owner: `overrides/pstack/s
 
 Define the task, test setup, comparison, and evidence. Avoid claiming improvement from an insensitive or biased evaluation.
 
-[Read and review](index.html#R-060a50df5621) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/eval.md)
+[Read and review](index.html#R-44fa8558d759) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/eval.md)
 
 Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/eval.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/eval.md`.
 
@@ -1622,13 +1882,23 @@ Check each meaningful unit before building further. Upstream also prescribes tru
 
 Source: `plugin/lib/pstack/skills/principle-sequence-verifiable-units/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/principle-sequence-verifiable-units/SKILL.md`.
 
+### Explore behavior through a state model · render · original upstream
+
+**replaced · Original pstack · Historical comparison**
+
+Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Model states and rules with TLA+, check them, and draw results. The bundled executable has explicit exploration and drawing limits; a model is not proof that real code behaves identically.
+
+[Read and review](index.html#R-e4864bffbaf4) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/statechart/references/render.md)
+
+Source: `upstream/pstack/pstack/skills/statechart/references/render.md`. Edit owner: `src/patches.json`.
+
 ### Protect behavior with tests · original upstream
 
 **replaced · Original pstack · Historical comparison**
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu tests new or changed logic where regression is meaningful, reuses sufficient coverage, and asks before substantial testing costs. Cost alone is not permission to skip.
 
-[Read and review](index.html#R-117fe2c9fe11) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/tdd/SKILL.md)
+[Read and review](index.html#R-117fe2c9fe11) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/tdd/SKILL.md)
 
 Source: `upstream/pstack/pstack/skills/tdd/SKILL.md`. Edit owner: `overrides/pstack/skills/tdd/SKILL.md`.
 
@@ -1638,7 +1908,7 @@ Source: `upstream/pstack/pstack/skills/tdd/SKILL.md`. Edit owner: `overrides/pst
 
 Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu asks for the evidence relevant to the change and reuses still-valid evidence. A screenshot proves appearance, not all logic; a passing unit test does not prove appearance.
 
-[Read and review](index.html#R-c4d17ca93020) · [Source on GitHub](https://github.com/cursor/plugins/blob/50b3a3234bf2e0293849a48784d72030948e44ee/pstack/skills/principle-prove-it-works/SKILL.md)
+[Read and review](index.html#R-c4d17ca93020) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/principle-prove-it-works/SKILL.md)
 
 Source: `upstream/pstack/pstack/skills/principle-prove-it-works/SKILL.md`. Edit owner: `overrides/pstack/skills/principle-prove-it-works/SKILL.md`.
 
@@ -1730,7 +2000,7 @@ Source: `plugin/lib/pstack/docs/guide/08-principles.md`. Edit owner: `upstream/p
 
 Supporting upstream documentation. It can repeat older defaults and is not a new layer of active Kishu rules. Prefer the current router, adapters, and selected workflow when they conflict.
 
-[Read and review](index.html#R-999a62ed4985) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/09-make-it-yours.md)
+[Read and review](index.html#R-daf78b97feef) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/09-make-it-yours.md)
 
 Source: `plugin/lib/pstack/docs/guide/09-make-it-yours.md`. Edit owner: `upstream/pstack/pstack/docs/guide/09-make-it-yours.md`.
 

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdf4e7" />
+    <title>How Kishu built this site — Kishu build log</title>
+    <meta name="description" content="Follow a real Kishu build from brief to browser checks. See the planner’s handoff, two bugs the team caught, and run five checks on the website yourself."/>
+    <link rel="canonical" href="https://spduk.github.io/kishu-stack/built-with-kishu.html"/>
+    <meta property="og:title" content="How Kishu built this site"/>
+    <meta property="og:type" content="article"/>
+    <meta property="og:url" content="https://spduk.github.io/kishu-stack/built-with-kishu.html"/>
+    <meta property="og:image" content="https://spduk.github.io/kishu-stack/assets/kishu-studio.webp"/>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32.png"
+    />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="./fonts/bricolage-700.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/fraunces-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./proof.mjs" type="module"></script>
+    <script src="./motion.mjs" type="module"></script>
+    <link rel="stylesheet" href="./proof.css"/>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg
+      class="icon-library"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="12" rx="2" />
+        <path d="M15 8V4H4v11h4" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="m8 5 11 7-11 7Z" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 22" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path
+          d="M12 2c0 7-3 10-10 10 7 0 10 3 10 10 0-7 3-10 10-10-7 0-10-3-10-10Z"
+        />
+      </symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24">
+        <path d="M4 9a8 8 0 1 1 0 7M4 3v6h6" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m10-1h6"/></symbol>
+      <symbol id="i-plan" viewBox="0 0 24 24"><path d="M15 4h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><rect x="9" y="2" width="6" height="5" rx="1.5"/><path d="M8 12h8m-8 4h5"/></symbol>
+      <symbol id="i-verify" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 3.5 9 8.5 11 5-2 8.5-6 8.5-11V5L12 2Z"/><path d="m8 12 2.5 2.5 5.5-6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 44 44"><path d="M21 38 22 26l-13 4 4-5-12-9 9 1-1-6 9 9-1-9 3 1 4-11 3 12 3-1-3 9 11-9-2 6 7-1-12 9 4 5-12-5-1 14z" stroke="none" fill="currentColor"/></symbol>
+    </svg>
+
+    <header class="site-header wrap">
+      <a class="wordmark" href="./index.html" aria-label="Kishu home"><img src="./assets/kishu-stamp-128.png" width="48" height="48" alt=""/><span>kishu<span class="dot">.</span></span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="./index.html#flow">How it works</a>
+        <a href="./index.html#tokens">Token savings</a>
+        <a href="./index.html#examples">Showcase</a>
+        <a href="./built-with-kishu.html" aria-current="page">Build log<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </nav>
+      <div class="header-actions">
+        <a class="source-link" href="https://github.com/SPDUK/kishu-stack" aria-label="Kishu on GitHub"><img src="./assets/github.svg" width="21" height="21" alt=""/><span>GitHub</span></a>
+        <a class="button small" href="./index.html#get-kishu">Get Kishu <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button class="menu" hidden aria-controls="navigation" aria-label="Menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="log-hero wrap">
+        <div>
+          <h1>How Kishu<br/><em>built this site.</em></h1>
+          <p>We gave Kishu its own homepage to redesign. Four agents took the first pass. A fifth later turned the walkthrough into examples you can try.</p>
+          <div class="actions"><a href="#handoffs" class="button vermilion">Trace the build <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a><a class="text-link" href="#checks">Try the checks <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="drafts">
+          <img src="./assets/draft-after.jpg" width="1360" height="882" alt="The new homepage places four illustrated agents around a moonlit bridge." fetchpriority="high"/>
+          <img src="./assets/draft-before.jpg" width="1360" height="882" alt="An earlier homepage showed a single Kishu leaping across a paper landscape."/>
+          <button id="turn-print" class="text-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>
+            <span>See the previous design</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="log-note ink"><div class="wrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><p><strong>Each agent had a different brief.</strong> On the first pass, the planner traced existing behavior, two implementers owned separate files and the reviewer tried to break the result. All four used the same model at Max effort.</p>
+      </div></div>
+      <section id="handoffs" class="journal wrap panel-space" aria-labelledby="log-title">
+        <div class="journal-title">
+          <h2 id="log-title">The actual<br/><em>handoffs.</em></h2>
+          <p><time datetime="2026-12-17">17 December 2026</time><br/>Local build record</p>
+          <nav class="chapters" aria-label="Build roles">
+            <a href="#planner">Planner</a>
+            <a href="#walkthrough">Demo implementer</a>
+            <a href="#package">Package implementer</a>
+            <a href="#lead">Site lead</a>
+            <a href="#reviewer">Independent reviewer</a>
+            <a href="#work-samples">Second design pass</a>
+            <a href="#collection">Case studies</a>
+          </nav>
+        </div>
+        <ol class="timeline">
+          <li id="planner">
+            <span class="stop" aria-hidden="true"><span class="portrait planner"></span></span>
+            <h3>Plan around the working parts.</h3>
+            <p>The planner ran the existing 38 site tests and followed links from the three demos. All three depended on anchors on the homepage. The redesign kept those destinations, the keyboard controls and the stable install command.</p>
+            <p>That left the lead free to replace the visual design. The original Kishu stamp became the reference for two new woodblock-style illustrations.</p>
+          </li>
+          <li id="walkthrough">
+            <span class="stop" aria-hidden="true"><span class="portrait implementer"></span></span>
+            <h3>Test an idea, then listen to the reader.</h3>
+            <p>The first implementer built a comparison using sample token budgets. It mixed the length of a brief with the price of a model. In feedback, the price distracted from the point of the example.</p>
+            <div class="finding"><strong>What readers wanted to know</strong><p>Who gets the work, and how much context do they need? We replaced the calculator and a one-off example with a guide to the subagents, the briefs they get and the work they can do in parallel.</p></div>
+            <a class="text-link" href="./index.html#subagents">Meet the subagents <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li id="package">
+            <span class="stop" aria-hidden="true"><span class="portrait implementer"></span></span>
+            <h3>Keep the package work separate.</h3>
+            <p>While the website took shape, a second implementer kept the plugin refresh to dependencies and compatibility fixes. Then the design launcher reported a missing Windows batch label. Its exit code still said success.</p>
+            <div class="finding"><strong>What changed</strong><p>The label existed. Packaging had changed its line endings. Restoring Windows line endings fixed command forwarding in the local package and the extracted ZIP. An isolated stand-in received the commands, so this checks the launcher alone.</p></div>
+          </li>
+          <li id="lead">
+            <span class="stop" aria-hidden="true"><img src="./assets/kishu-stamp-128.png" width="48" height="48" alt=""/></span>
+            <h3>Reproduce the bug in a browser.</h3>
+            <p>The planner spotted an edge case in the animation settings. The lead opened the old site in Edge with reduced motion enabled, switched it off, and pressed Play. The walkthrough jumped straight to the last step.</p>
+            <div class="repro" aria-label="Response to Play after turning reduced motion off"><div>Before<strong>Complete</strong></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><div>After<strong>Playing</strong></div></div>
+            <p>Playback now reads the motion setting when you press Play. The same browser sequence reached the first step as intended.</p>
+          </li>
+          <li id="reviewer">
+            <span class="stop" aria-hidden="true"><span class="portrait reviewer"></span></span>
+            <h3>Give a reviewer the finished pages.</h3>
+            <p>The reviewer had a read-only brief. On a narrow screen, pressing Tab after opening the menu skipped every link. The lead moved focus to the first link. The reviewer repeated the keyboard sequence on both pages at four widths.</p>
+            <p>The reviewer also caught a browser history bug. Pressing Back restored the controls but left the result out of sync. The lead fixed the mismatch and the reviewer confirmed the fix on both layouts.</p>
+          </li>
+          <li id="work-samples">
+            <span class="stop" aria-hidden="true"><span class="portrait implementer"></span></span>
+            <h3>Give each agent something to show.</h3>
+            <p>The first cover promised a team and showed one dog. The lead turned the four roles into characters. Choose the one holding a paintbrush and you’ll land on the designer’s work.</p>
+            <p>A new implementer took a separate brief to build the examples. The lead connected all 14 to the existing walkthrough. Now you can request a fresh invite in a mockup or compare two ways to handle a duplicate webhook.</p>
+            <p>Tap an example or focus it with the keyboard and playback pauses. We checked both so the example stays in place while you explore it.</p>
+            <div class="finding"><strong>What the layout checks missed</strong><p>Every page fit the screen, but in one browser the headline letters ran together. A screenshot caught it. We switched to a single weight of the same typeface and checked the new renders in Edge, Firefox and WebKit.</p></div>
+            <a class="text-link" href="#history">Compare the routing diagrams <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </li>
+          <li id="collection">
+            <span class="stop" aria-hidden="true"><span class="portrait reviewer"></span></span>
+            <h3>Put three demos through their paces.</h3>
+            <p>For the case studies, the lead gave each demo to a separate agent. One refined Veldrift’s landscape and keyboard controls. The others caught a chart that could rise during a daily loss and a booking form that could drop a click.</p>
+            <p>The lead captured each working page at desktop and phone sizes after the fixes. The new gallery pairs those screenshots with the decisions behind them.</p>
+            <a class="text-link" href="./case-studies/mmo.html">See the three case studies <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ol>
+      </section>
+      <section class="history panel-space" id="history" aria-labelledby="history-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <h2 id="history-title">Seven seconds<br/><em>into the route.</em></h2>
+            <p>The first animation ended after one trip. We added a clickable Designer role and kept the paper planes flying while the diagram is on screen. By the seventh second, all four roles are receiving their next brief.</p>
+          </div>
+          <figure>
+            <div class="compare-print">
+              <img src="./assets/route-after.png" width="1170" height="240" alt="Four agents including a Designer, with paper planes on their second trip." loading="lazy"/>
+              <img src="./assets/route-before.png" width="1170" height="240" alt="Three agents with the animation already at rest." loading="lazy"/>
+              <span class="handle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+              <input aria-label="Reveal the before screenshot" id="reveal" type="range" min="0" max="100" value="23" aria-describedby="compare-caption"/>
+            </div>
+            <div class="compare-keys">
+              <button type="button" data-reveal-at="100">Before <strong>Three roles</strong></button>
+              <button type="button" data-reveal-at="23">Split view</button>
+              <button type="button" data-reveal-at="0">After <strong>Four roles</strong></button>
+            </div>
+            <figcaption id="compare-caption">Drag the divider to compare two early versions of the animation. Both captures predate the illustrated portraits. <a href="./index.html#flow">Watch the current route</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="proof-runner ink panel-space" id="checks" aria-labelledby="checks-heading">
+        <div class="wrap">
+          <div>
+            <h2 id="checks-heading">Run the checks<br/><em>right here.</em></h2>
+            <p>The checks run the homepage’s routing examples in your browser. You can try them without an account, a plugin or an AI request.</p>
+            <button class="button vermilion" id="run-checks" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Run five checks</span></button>
+            <p class="run-status" id="test-status" role="status">Waiting to run</p>
+            <noscript><p>Enable JavaScript to run the checks.</p></noscript>
+          </div>
+          <div>
+            <ol id="test-list">
+              <li data-case="walkthrough"><h3>Pause and change tasks</h3><p>The new task should start at the beginning.</p></li>
+              <li data-case="hosts"><h3>Choose an editor</h3><p>Codex, Cursor and Claude Code should each receive the right command.</p></li>
+              <li data-case="roles"><h3>Open each agent’s brief</h3><p>Follow the four roles from each of the three example tasks.</p></li>
+              <li data-case="design"><h3>Choose when to bring in a designer</h3><p>Check design before coding, after coding and when it can be skipped.</p></li>
+              <li data-case="resume"><h3>Resume from the right step</h3><p>Send a late timer from the previous run while viewing the design brief.</p></li>
+            </ol>
+            <a class="text-link" href="./proof-checks.mjs">Inspect the check code <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <section class="return wrap">
+        <h2>See the <em>router.</em></h2>
+        <a href="./index.html#demo" class="button">Try a walkthrough <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="#main" aria-label="Kishu. Back to the top"><img src="./assets/kishu-stamp-128.png" width="38" height="38" alt=""/><span>kishu<span class="dot">.</span></span></a>
+      <nav aria-label="Footer">
+        <a href="./index.html">Home</a><a href="./case-studies/mmo.html">Case studies</a><a href="./index.html#faq">FAQ</a><a href="./index.html#credits">Credits</a><a href="./index.md">Text version</a>
+        <a href="https://github.com/SPDUK/kishu-stack">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </nav>
+    </footer>
+
+  </body>
+</html>

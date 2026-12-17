@@ -2,6 +2,24 @@
 
 Verification history from the local Windows workspace. Each revision below records its executed checks and limits; the original installation checks began on November 2, 2026 (America/Los_Angeles).
 
+## Kishu v0.1.8 release audit — December 17, 2026
+
+A clean Codex profile discovered both enabled skills, refreshed content at the same version and migrated the local marketplace. An isolated Cursor install matched the generated files. The standalone export exposed one public skill and validated its internal links. The Claude Code installer tests used a simulated CLI because the native CLI was unavailable.
+
+The pre-release ZIP stored all eight command-line scripts without execute permission. The release build records Unix permissions and sorts paths consistently on both platforms. The local release ZIP passed CRC and SHA-256 verification, matched all 738 files and preserved all eight executable entries. The Windows launcher in the extracted package returned Impeccable 4.13.16, passed the 0.1.51 engine handshake and loaded context with the checksum-verified native engine in an isolated profile.
+
+The root suite passed before the archive fix, and the seven real-package tests passed afterward, including the new executable-permission regression test. The preference review passed its snapshot check, six Python tests and seven Node tests. Local references resolved in all 22 router playbooks, 60 pstack skill guides and 44 Impeccable reference documents. See [website checks](../site/VERIFICATION.md) and the [release workflow](https://github.com/SPDUK/kishu-stack/actions/workflows/verify.yml) for the complete tagged build.
+
+## Kishu v0.1.8 preliminary build — December 17, 2026
+
+The [dependency refresh](releases/v0.1.8.md) pins pstack 0.15.51, Impeccable 4.13.16 with engine 0.1.51 and i-have-adhd 0.5.0. The optional PR watcher uses Commander 15.1.0, Bun types 1.4.5 and TypeScript 7.0.2. The statechart tests use fast-check 5.0.1, Pele 1.13.0, Mermaid 13.0.0 and jsdom 31.3.0.
+
+The build, generated plugin check and preference snapshot check passed. All 48 root tests, 6 preference-review Python tests and 7 preference-review Node tests passed. The extracted ZIP passed 101 selected statechart tests and 12 Lean replay and CLI tests. The full optional tool suites were outside this pass.
+
+The ZIP matched all 738 plugin files byte for byte and passed CRC verification. Its SHA-256 was `222696f80a3660226818eae433fc3cd789947fae386b0ca1202dbe37f12503eb`.
+
+The Windows launcher failed to find `openai_plugin_done` with LF line endings. With CRLF, the generated plugin and extracted ZIP both forwarded `context` and `--version` successfully. The POSIX launcher forwarded `context` under Git sh. These checks used local stand-ins for the engine. No live installation or release was performed.
+
 ## Kishu v0.1.7 release checks — November 19, 2026
 
 The release ZIP matched the generated plugin byte for byte across all 646 archive entries, including the manifest and dependency lock. A fresh Codex profile discovered both public skills and passed same-version refresh and marketplace migration. In Edge at 1280px and 390px, all three installer tabs used the v0.1.7 tag, the release link pointed to v0.1.7, and the FAQ showed the reviewed dependency versions. [Release notes](releases/v0.1.7.md) · [Site checks](../site/VERIFICATION.md)

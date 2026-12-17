@@ -1,0 +1,13 @@
+{
+  "kind": "browser-screenshot",
+  "source": "meridian/index.html",
+  "captured": "2026-12-17",
+  "tool": "Edge 159 via Playwright with reduced motion",
+  "encoding": "JPEG quality 91, viewport capture",
+  "dimensions": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "36282371529a67face5c596bf01063676f787103728304d714cd70b621eb3111",
+  "artwork": "Original SVG icons and data-driven chart; entirely fictional market data"
+}

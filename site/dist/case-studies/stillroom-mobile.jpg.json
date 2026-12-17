@@ -1,0 +1,13 @@
+{
+  "kind": "browser-screenshot",
+  "source": "stillroom/index.html",
+  "captured": "2026-12-17",
+  "tool": "Edge 159 via Playwright with reduced motion",
+  "encoding": "JPEG quality 91, viewport capture",
+  "dimensions": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "7bc4ec200c5530f34e37d8b082ec5d7da6b64ec7c92983f79f747d35f042cc85",
+  "artwork": "Original text-only image generation; see assets/provenance.json"
+}

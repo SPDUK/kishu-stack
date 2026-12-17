@@ -14,6 +14,7 @@ const types = {
   ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".ttf": "font/ttf",
+  ".woff2": "font/woff2",
   ".zip": "application/zip",
   ".txt": "text/plain; charset=utf-8",
   ".md": "text/markdown; charset=utf-8",

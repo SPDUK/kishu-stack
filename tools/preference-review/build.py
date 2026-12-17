@@ -24,6 +24,8 @@ SECTIONS = [
 
 # These explain the purpose of a source. Exact instructions are always retained below them.
 OVERVIEWS = {
+    "no-prose": ("Stack maintenance", "Audit agent instructions", "An optional workflow for testing which instructions to keep and which rules to enforce in code."),
+    "reframe": ("Investigation", "Clarify domain language", "Use project evidence to identify useful terms and restate a request."),
     "architect": ("Architecture", "Compare designs before implementation", "Sketch interfaces and ownership, compare alternatives, then implement. Kishu limits entry to consequential unresolved choices; the selected workflow still contains a two-design minimum."),
     "arena": ("Delegation", "Compare competing attempts", "Run candidates against the same task, judge them, and combine useful parts. Useful for uncertain designs; coordination and repeated work are real costs."),
     "swarm": ("Delegation", "Divide work among agents", "Specify independent slices or a race, isolate writers, and combine evidence. Missing workers or unsupported models must be reported."),
@@ -127,7 +129,7 @@ def excluded_reason(rel):
         return "Communication, prose style, or explanation-only skill; outside this software-behavior review."
     if Path(rel).suffix.lower() in {".png", ".jpg", ".lock"} or Path(rel).name in {"LICENSE", ".gitignore"}:
         return "Asset, dependency lock, license, or repository housekeeping; not a preference."
-    if "plugin.json" in rel or Path(rel).name in {"package.json", "tsconfig.json"}:
+    if "plugin.json" in rel or Path(rel).name in {"package.json", "package-lock.json", "tsconfig.json"}:
         return "Package or compiler metadata; no software-task workflow preference."
     return ""
 
@@ -363,7 +365,7 @@ def build(check=False):
     else:
         OUTPUT.mkdir(parents=True, exist_ok=True)
         for name, content in artifacts.items():
-            (OUTPUT / name).write_text(content, encoding="utf-8")
+            (OUTPUT / name).write_text(content, encoding="utf-8", newline="\n")
     print(f"{len(catalog['sources'])} source views; {len(catalog['rules'])} reviewable blocks; {len(catalog['coverage'])} inventoried files; {len(catalog['findings'])} guided findings")
 
 
