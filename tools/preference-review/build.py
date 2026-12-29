@@ -26,33 +26,33 @@ SECTIONS = [
 OVERVIEWS = {
     "no-prose": ("Stack maintenance", "Audit agent instructions", "An optional workflow for testing which instructions to keep and which rules to enforce in code."),
     "reframe": ("Investigation", "Clarify domain language", "Use project evidence to identify useful terms and restate a request."),
-    "architect": ("Architecture", "Compare designs before implementation", "Sketch interfaces and ownership, compare alternatives, then implement. Kishu limits entry to consequential unresolved choices; the selected workflow still contains a two-design minimum."),
+    "architect": ("Architecture", "Compare designs before implementation", "Trace affected systems, sketch two different designs and choose by ownership and simplicity. Use Arena for large or contested designs."),
     "arena": ("Delegation", "Compare competing attempts", "Run candidates against the same task, judge them, and combine useful parts. Useful for uncertain designs; coordination and repeated work are real costs."),
     "swarm": ("Delegation", "Divide work among agents", "Specify independent slices or a race, isolate writers, and combine evidence. Missing workers or unsupported models must be reported."),
-    "interrogate": ("Delegation", "Challenge a proposal", "Use an adversarial panel to find weaknesses. Kishu makes this conditional on a useful uncertainty or a request, rather than mandatory for every change."),
-    "how": ("Investigation", "Understand the current code", "Trace the relevant behavior. Kishu permits direct investigation and reuses findings instead of always starting another agent."),
+    "interrogate": ("Delegation", "Challenge a proposal", "Use an adversarial panel to evaluate a contested decision."),
+    "how": ("Investigation", "Understand the current code", "Use the upstream investigation and explanation roles to trace the current behavior."),
     "why": ("Investigation", "Find the reason behind a decision", "Search history and available evidence sources, distinguish evidence from inference, and report gaps. This is a selected investigation, not permission to query every service on every task."),
     "blast-radius": ("Investigation", "Check what else a change could break", "Trace dependencies beyond the edited lines and execute a check for the assumptions that matter. The skill prefers demonstrated defects over speculative risk lists."),
     "benchmark-checklist": ("Performance", "Check whether a measurement is believable", "Checks realistic workloads, errors, actual work, noise, tuning, and bottlenecks. It does not set a universal speed target, but its full measurement procedure can be demanding."),
-    "tdd": ("Tests & proof", "Protect behavior with tests", "Kishu tests new or changed logic where regression is meaningful, reuses sufficient coverage, and asks before substantial testing costs. Cost alone is not permission to skip."),
-    "no-comments": ("Code design", "Remove comments and challenge workarounds", "An optional specialist deletes most comments and flags code to reshape. Kishu removed the universal trigger, but the specialist itself remains strongly opinionated."),
+    "tdd": ("Tests & proof", "Protect behavior with tests", "Write a failing test for a clear, cheap bug reproduction. When a new test is impractical, use the closest useful check."),
+    "no-comments": ("Code design", "Remove comments and challenge workarounds", "The mode invokes this specialist before review to remove comments and identify workarounds."),
     "typescript-best-practices": ("Code design", "TypeScript implementation preferences", "Rules about domain types, casts, schemas, arguments, tests, and telemetry. These can affect implementation choices when working in TypeScript; they are preferences, not language requirements."),
     "create-verification-skill": ("Tests & proof", "Build a reusable app verification guide", "Create a project-specific way to launch and exercise real features. Worth considering when verification repeats; it is not required setup for every repository."),
     "maintain-verification-skill": ("Tests & proof", "Keep the verification guide accurate", "Compare the guide with the app and update stale feature coverage and control instructions. Conditional on a project using such a guide."),
-    "create-formal-verification-skill": ("Tests & proof", "Create a formal verification workflow", "Model selected properties and connect the model to implementation. Formal checks have their own assumptions and setup cost; Kishu's cost gate still applies."),
+    "create-formal-verification-skill": ("Tests & proof", "Create a formal verification workflow", "Model selected properties and connect the model to the implementation. Document the assumptions and verification limits."),
     "maintain-formal-verification-skill": ("Tests & proof", "Maintain a formal model", "Reconcile model, implementation, proofs, and documented coverage. This does not turn every software task into formal verification."),
     "statechart": ("Tests & proof", "Explore behavior through a state model", "Model states and rules with TLA+, check them, and draw results. The bundled executable has explicit exploration and drawing limits; a model is not proof that real code behaves identically."),
-    "figure-it-out": ("Scope & autonomy", "Design a workflow for unusual work", "Assemble a task-specific plan with visible evidence for ambitious work. Kishu narrows this route so ordinary generalist tasks do not acquire an engineering program."),
-    "show-me-your-work": ("Scope & autonomy", "Keep a decision trail", "Keep a reviewable record for long or unattended work. Kishu makes a larger audit trail conditional on benefit rather than requiring it for a small edit."),
+    "figure-it-out": ("Scope & autonomy", "Design a workflow for unusual work", "Assemble a plan for large, cross-cutting, unattended or unmatched work."),
+    "show-me-your-work": ("Scope & autonomy", "Keep a decision trail", "Keep a reviewable record for long or unattended work."),
     "recall": ("Investigation", "Recover relevant working context", "Reconstruct prior work from available history. Host adapters restrict source access and prevent unrelated-project transcript searches."),
     "correct": ("Stack maintenance", "Fix recurring agent mistakes", "Diagnose repeated errors and encode useful corrections in repository instructions or tooling. Running this can change future agent behavior."),
     "reflect": ("Stack maintenance", "Review and improve a workflow", "Use reviewers to extract lessons and proposed updates. This is an explicit maintenance activity, not an automatic extra review of every task."),
     "automate-me": ("Stack maintenance", "Generate a personal working mode", "Build or update a mode from observed preferences. Optional and potentially overlapping with Kishu; invoking it can create another instruction owner."),
     "setup-pstack": ("Models & setup", "Choose delegated models and effort", "Kishu's setup resolves actual host capabilities and saves per-role choices. These choices affect delegates, not the current parent chat's model."),
-    "poteto-help": ("Models & setup", "Upstream setup and workflow advice", "Inherited help may describe upstream defaults. Current Kishu setup, model adapters, and router take precedence; treat this as supporting documentation."),
+    "poteto-help": ("Models & setup", "Upstream setup and workflow advice", "Route questions about installation, workflows and principles. Use the active host adapter for command spelling."),
     "make-bot-ui": ("Scope & autonomy", "Build a control interface for an agent", "Optional guidance for a small interface around agent work. It can create software and dependencies, so it belongs in this review even though it is not a default coding step."),
-    "poteto-mode": ("Routing", "Kishu's routing and precedence", "Select only the workflow needed, preserve scope, use meaningful tests and real proof, and apply host/model preferences. Kishu's router overrides conflicting inherited defaults; it does not rewrite executable validators."),
-    "comment-sicko": ("Code design", "The comment-removal agent's instructions", "This agent has a narrow keep-list for comments and flags refactoring targets. It is optional under Kishu, but its aggressive deletion bias remains when selected."),
+    "poteto-mode": ("Routing", "Kishu's routing and precedence", "The original mode selects principles, workflows and delegate roles. The Kishu entrypoint adds host mappings, communication and design guidance."),
+    "comment-sicko": ("Code design", "The comment-removal agent's instructions", "The comment reviewer applies a narrow list of exceptions and flags refactoring targets."),
     "poteto-agent": ("Delegation", "The implementation delegate's instructions", "Delegates must read the correct mode and relevant principles. Kishu supplies the current router path and translates this role to the available host tool."),
 }
 
@@ -61,7 +61,7 @@ PRINCIPLES = {
     "boundary-discipline": ("Code design", "Validate at boundaries and trust typed internals", "Centralize validation and separate pure logic from framework wiring. Identify where dynamic or persisted data enters typed code."),
     "build-the-lever": ("Scope & autonomy", "Write a tool for nontrivial work", "Prefers a reusable script or generator even for one-off nontrivial work. This can improve repeatability, but may add tooling where direct work would suffice."),
     "encode-lessons-in-structure": ("Stack maintenance", "Turn repeated lessons into checks", "Prefer an enforceable mechanism to repeating an instruction. Choose carefully: an overly broad check can become a hard limit, as the plan checker demonstrates."),
-    "exhaust-the-design-space": ("Code design", "Try two or three designs for novel choices", "Requires competing prototypes for novel architecture or interaction choices. Kishu's proportionality rule limits when the exercise is useful."),
+    "exhaust-the-design-space": ("Code design", "Try two or three designs for novel choices", "Compare two or three prototypes for novel interactions or architecture with no precedent."),
     "experience-first": ("Scope & autonomy", "Favor user experience over implementation convenience", "Prioritize polish and a coherent workflow. The 'ship fewer features' preference must not silently remove requested capability."),
     "explain-the-number": ("Performance", "Explain a metric before trusting it", "Name the decision, noise, and measured bottleneck. It is a confidence standard for claims, not permission to invent a performance ceiling."),
     "fix-root-causes": ("Investigation", "Fix the original fault", "Reproduce, trace the causal chain, and address repeated instances. Kishu's scope rule still bounds how far a cleanup or instrumentation change should go."),
@@ -72,9 +72,9 @@ PRINCIPLES = {
     "migrate-callers-then-delete-legacy-apis": ("Code design", "Remove an internal API after migrating its callers", "Prefer a single migration wave over permanent compatibility layers. Public compatibility promises and staged deployments may require a different approach."),
     "minimize-reader-load": ("Code design", "Reduce indirection and hidden state", "Prefer code a maintainer can trace quickly. The 30-second comprehension test is a heuristic, not a measured project acceptance criterion."),
     "model-the-domain": ("Code design", "Use structures that express the domain", "Prefer types, tables, state machines, or other fitting structures over scattered conditions. The source explicitly says not to force an abstraction."),
-    "never-block-on-the-human": ("Scope & autonomy", "Proceed on authorized reversible work", "Avoid unnecessary questions while preserving product decisions and irreversible-action gates. Kishu's explicit expensive-test decision gate overrides a blanket 'never ask' reading."),
+    "never-block-on-the-human": ("Scope & autonomy", "Proceed on authorized reversible work", "Proceed with reversible work inside the authorized scope and honor the host and operator limits."),
     "outcome-oriented-execution": ("Code design", "Allow scoped intermediate breakage in migrations", "Optimize for the verified final design rather than temporary compatibility code. Applies to planned reversible phases, not arbitrary breakage of working software."),
-    "prove-it-works": ("Tests & proof", "Show evidence of the actual result", "Kishu asks for the evidence relevant to the change and reuses still-valid evidence. A screenshot proves appearance, not all logic; a passing unit test does not prove appearance."),
+    "prove-it-works": ("Tests & proof", "Show evidence of the actual result", "Verify the actual artifact and use a reproducible check when possible."),
     "redesign-from-first-principles": ("Code design", "Reconsider the design around a new requirement", "Think as if the requirement existed from day one. This can conflict with minimal diffs and scope preservation if treated as a mandatory rewrite."),
     "separate-before-serializing-shared-state": ("Code design", "Avoid shared writes when ownership can be separate", "Prefer independent write targets; serialize structurally when shared state is a real requirement. This is a concurrency design preference, not a ban on locks."),
     "sequence-verifiable-units": ("Tests & proof", "Verify small units of work in sequence", "Check each meaningful unit before building further. Upstream also prescribes trunk rebases and proof-oriented commit order; Kishu leaves delivery to the task and project."),
@@ -84,11 +84,11 @@ PRINCIPLES = {
 }
 
 PLAYBOOKS = {
-    "feature": ("Build workflows", "Add or change behavior", "Kishu grounds the change, chooses a useful design approach, implements directly or with useful delegation, tests relevant logic, and supplies proof."),
-    "bug-fix": ("Build workflows", "Reproduce and fix a defect", "Kishu reproduces on the relevant surface, traces the cause, adds useful regression coverage, and verifies the fix. Expensive tests require a decision, not silent skipping."),
-    "refactoring": ("Build workflows", "Change structure while preserving behavior", "Kishu reuses sufficient investigation and tests, limits scope, and verifies behavior. It does not mandate a second architecture competition or a PR for every refactor."),
+    "feature": ("Build workflows", "Add or change behavior", "The lead traces the subsystem, designs the change, plans parallel work, delegates implementation, reviews and verifies."),
+    "bug-fix": ("Build workflows", "Reproduce and fix a defect", "The lead delegates investigation and the fix, then reviews the evidence and verifies the result."),
+    "refactoring": ("Build workflows", "Change structure while preserving behavior", "Pin the behavior before changing structure. Split newly discovered bugs or features into separate changes."),
     "investigation": ("Investigation", "Answer without changing the project", "Read-only investigation stays read-only; use evidence and only the deeper workflows that help answer the question."),
-    "perf-issue": ("Performance", "Fix a measured performance problem", "Measure before and after, try simpler interventions first, and stop when the agreed target is met. Kishu relaxes automatic architecture/delegation, not the need for credible measurement."),
+    "perf-issue": ("Performance", "Fix a measured performance problem", "Measure the baseline and later results with the benchmark checklist and ground hypotheses in the code."),
     "hillclimb": ("Performance", "Iterate toward an agreed metric target", "Freeze a meaningful measurement, test one hypothesis at a time, and keep only real wins. An attempt floor is part of the chosen contract; the numeric example is not a global default."),
     "runtime-forensics": ("Investigation", "Diagnose a live runtime symptom", "Instrument the running system and deliver a diagnosis. A request for diagnosis does not automatically authorize a fix."),
     "trace-forensics": ("Investigation", "Diagnose a saved profiling trace", "Analyze the supplied artifact, separate evidence from causal guesses, and report the diagnosis."),
@@ -97,8 +97,8 @@ PLAYBOOKS = {
     "opening-a-pr": ("Delivery", "Prepare an authorized pull request", "Kishu performs scoped review and relevant checks, writes a useful description, and opens a PR only when delivery calls for it."),
     "babysit": ("Delivery", "Watch or drive a PR toward readiness", "Choose a mode that matches the request, inspect concrete failures, and avoid merging beyond authorization. The watcher has configurable polling and error thresholds."),
     "shipping": ("Delivery", "Verify and land a stack", "Check each PR and the exact patch before merging an authorized contiguous stack. This is a selected shipping workflow, not the default end of every task."),
-    "multi-phase-plan": ("Long-running work", "Write an executable multi-PR plan", "Produces a plan before execution. The selected workflow requires ten live lanes and interaction review. Kishu permits an explained Not applicable performance block; relevant performance checks use grounded acceptance criteria without inventing numeric caps."),
-    "autopilot-full": ("Long-running work", "Run an authorized queue through merge", "Uses PR owners and independent verifiers under an explicit grant. The universal comment/deslop passes were removed, but substantial program machinery remains."),
+    "multi-phase-plan": ("Long-running work", "Write an executable multi-PR plan", "Plan dependencies, PR boundaries, unit, live and performance checks and interaction review. Stop for the operator before implementing."),
+    "autopilot-full": ("Long-running work", "Run an authorized queue through merge", "Run an authorized queue with PR owners, review passes and independent verification."),
     "autopilot-stack": ("Long-running work", "Prepare a queue for the user to land", "Runs an authorized multi-PR queue while reserving merge ownership for the user."),
     "autonomous-run": ("Long-running work", "Continue a task until its condition is met", "Kishu limits side fixes to the authorized goal and preserves decision gates. Continued execution requires actual host support; no fictional wakeups."),
     "pause-safely": ("Long-running work", "Stop work without losing its state", "Capture enough state to resume safely and honor the user's stop across active workers."),
@@ -115,10 +115,6 @@ def digest(text):
 
 def read(path):
     return path.read_text(encoding="utf-8").replace("\r\n", "\n")
-
-
-def rebrand(text):
-    return text.replace("poteto", "kishu").replace("Poteto", "Kishu")
 
 
 def excluded_reason(rel):
@@ -271,7 +267,7 @@ def make_catalog(root=ROOT):
         coverage.append(item)
         if reason:
             continue
-        runtime_rel = "plugin/lib/pstack/" + rebrand(rel)
+        runtime_rel = "plugin/lib/pstack/" + rel
         runtime = root / runtime_rel
         if not runtime.exists():
             raise ValueError(f"Missing packaged source: {runtime_rel}")
@@ -290,7 +286,7 @@ def make_catalog(root=ROOT):
         edit_path = "overrides/pstack/" + rel if override.exists() else "src/patches.json" if rel in patches else "upstream/pstack/pstack/" + rel
         original_url = f"https://github.com/cursor/plugins/blob/{upstream_commit}/pstack/{rel}" if inherited else ""
         url = f"https://github.com/SPDUK/kishu-stack/blob/{kishu_ref}/{runtime_rel}"
-        exclusions = ("Communication", "Design") if rel == "skills/poteto-mode/SKILL.md" else ()
+        exclusions = ("Writing the reply",) if rel == "skills/poteto-mode/SKILL.md" else ()
         origin = "Kishu override" if changed else "Inherited pstack"
         if not inherited:
             origin = "Kishu maintained"

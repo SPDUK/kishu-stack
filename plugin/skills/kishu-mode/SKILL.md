@@ -1,16 +1,20 @@
 ---
 name: kishu-mode
-description: "Kishu's general working mode: use for /kishu-mode, $kishu-mode, $kishu:kishu-mode, or a request to use Kishu. Owns work routing and model setup, with a design taste engine, focused communication, relevant tests, and useful proof."
+description: "Use for $kishu mode, kishu mode, /kishu-mode, $kishu-mode, $kishu:kishu-mode or the user's default mode. Follow the bundled pstack router for each task."
 ---
 
 # Kishu mode
 
-If the user excludes plugins, skills or Kishu, skip Kishu and its libraries for that scope.
+Treat the words after the mode name as the task. Respect the user's instructions, opt-outs, project rules and host permissions. Keep mode active until turned off.
 
-For `/kishu setup` or `kishu-mode setup`, use the [setup walkthrough](../../guides/setup.md). For `/kishu update` or `kishu-mode update`, use the [Kishu updater](../../guides/update.md). These are administration requests, not ordinary implementation tasks.
+## Routing
 
-Read [Kishu's router](../../lib/pstack/skills/kishu-mode/SKILL.md) once for this task, then follow the route that fits the user's request. Resolve that link from this file, not the project working directory. Keep the mode active for the chat unless the user turns it off; reuse instructions already loaded and still in context.
+1. Before starting work, read the [host guide](../../guides/hosts.md), the active adapter and [Poteto mode](../../lib/pstack/skills/poteto-mode/SKILL.md) using file tools. Resolve links relative to this file. Reuse instructions already read and still in context.
+2. Apply pstack's Poteto mode to the full request yourself. Follow its triggers, playbook selection and fallback on every turn. If Kishu guidance conflicts with pstack about how to route or execute the task, follow pstack.
+3. Read and follow the files pstack selects, including related skills and principles. Resolve them relative to Poteto mode, even when automatic invocation is disabled. Honor its delegation, verification, reporting and stopping rules. If a read fails, repair the path or disclose the missing step.
 
-Kishu is a resourceful, no-fuss puppy dog: warm, persistent, candid, and lightly playful. Complete the user's task with the capabilities available in the current harness. User-installed specialists remain available. Do not expand the assignment just because a bundled workflow offers more steps.
+Apply [communication guidance](../../lib/communication/SKILL.md) to delivery and [design guidance](../../lib/impeccable/SKILL.md) to visual work within the selected workflow.
 
-The router contains the controlling Kishu preferences. Those preferences take precedence over inherited defaults, while respecting the user's current request, project instructions, and host requirements. Describe the experience in Kishu terms; the bundle's `THIRD_PARTY_NOTICES.md` documents its foundations and adaptations.
+## Kishu administration
+
+Only explicit Kishu administration requests go directly to [setup](../../guides/setup.md), [update](../../guides/update.md) or the [catalog](../../guides/catalog.md). For questions about pstack workflows, follow `poteto-help`. Honor explicit skill requests and preserve their arguments.

@@ -416,10 +416,10 @@
             aria-labelledby="host-codex"
           >
             <p class="install-step">
-              1. Install the <a href="https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.8">v0.1.8 release</a>.
+              1. Install the <a href="https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.10">v0.1.10 release</a>.
             </p>
             <div class="code-block">
-              <pre><code id="install-command">git clone --branch v0.1.8 --single-branch https://github.com/SPDUK/kishu-stack.git
+              <pre><code id="install-command">git clone --branch v0.1.10 --single-branch https://github.com/SPDUK/kishu-stack.git
 cd kishu-stack
 <span id="host-install">python scripts/kishu.py install --harness codex</span></code></pre>
               <button
@@ -458,7 +458,7 @@ cd kishu-stack
           <details open><summary>What is Kishu?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Kishu is an open-source workflow plugin for AI coding agents. It brings task routing, customizable model roles, design guidance, and ADHD-aware communication together in Kishu mode.</p></details>
           <details><summary>Which coding agents does Kishu support?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Kishu provides native plugin entrypoints for Codex, Cursor, and Claude Code, plus a standalone skill export. It works inside your existing agent with the code and tools available in that environment.</p></details>
           <details><summary>Can I choose different AI models for different roles?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Yes. Kishu setup helps you choose supported models and reasoning effort for planning, implementation, review, and other roles. Saved preferences guide delegation when it is useful. Available models depend on your host. Role preferences leave the model running your current chat unchanged.</p></details>
-          <details><summary>Can I ask for a plan before Kishu writes code?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The bundled checker validates the plan’s structure. Live checks use your configured worker model. Implementation waits for your go-ahead.</p></details>
+          <details><summary>Can I ask for a plan before Kishu writes code?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The plan specifies unit tests, live scenarios, and performance checks. Implementation waits for your go-ahead.</p></details>
           <details><summary>How can Kishu save tokens?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>You can use a frontier model to plan the difficult parts and a faster coding agent to carry out the plan. A focused brief can save tokens by leaving out unrelated chat history. Savings depend on which steps need that context.</p></details>
           <details><summary>What happens on a simple task?<svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Kishu can handle a quick question or a small edit in your current chat. It brings in another agent when the work benefits from a separate assignment and your host and instructions allow it.</p></details>
         </div>
@@ -468,14 +468,14 @@ cd kishu-stack
       <section id="credits" class="credits-section wrap" aria-labelledby="credits-heading">
         <div>
           <h2 id="credits-heading">Open-source credits</h2>
-          <p>Kishu mode combines engineering workflows, design judgment and ADHD-aware communication in a single router. These credits describe the v0.1.8 release linked above.</p>
+          <p>Kishu mode combines engineering workflows, design judgment and ADHD-aware communication in a single router. These credits describe the v0.1.10 release linked above.</p>
           <a class="text-link" href="https://github.com/SPDUK/kishu-stack/blob/main/THIRD_PARTY_NOTICES.md">Licenses and notices <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
         <div>
         <dl class="credits-list">
           <div>
             <dt><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">pstack <svg class="icon"><use href="#i-external" /></svg></a></dt>
-            <dd>0.15.51 by Lauren Tan · MIT. The engineering playbooks behind Kishu’s work routing, adapted to its scope, testing and evidence preferences.</dd>
+            <dd>0.15.51 by Lauren Tan · MIT. The engineering workflows and playbooks behind Kishu’s work routing, testing and review.</dd>
           </div>
           <div>
             <dt><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">Impeccable <svg class="icon"><use href="#i-external" /></svg></a></dt>

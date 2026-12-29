@@ -123,7 +123,8 @@ def main():
         if len(entries) != 1 or not entries[0]["enabled"]:
             raise RuntimeError("Kishu was not enabled exactly once.")
         skills = discovered_skills(binary, env, root)
-        if len(skills) != 2 or {s["name"] for s in skills} != {"kishu:kishu", "kishu:kishu-mode"} or not all(s["enabled"] for s in skills):
+        expected = {"kishu:" + p.parent.name for p in (source / "skills").glob("*/SKILL.md")}
+        if len(skills) != len(expected) or {s["name"] for s in skills} != expected or not all(s["enabled"] for s in skills):
             raise RuntimeError(f"Unexpected Kishu skill catalog: {skills}")
         print(json.dumps({"plugin": entries[0]["pluginId"], "installed": True, "enabled": True,
                           "discovered_skills": [s["name"] for s in skills],

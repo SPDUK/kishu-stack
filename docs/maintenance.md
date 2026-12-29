@@ -11,7 +11,9 @@ python -m unittest discover -s tests -v
 python scripts/kishu.py check
 ```
 
-Make changes in `src/`, `overrides/` or `scripts/kishu.py`. The builder preserves upstream licenses and notices, rewrites operational Poteto identifiers, and refuses to overwrite edited generated files. Commit source, locks and generated output together when preparing a release.
+Make changes in `src/`, `overrides/` or `scripts/kishu.py`. The builder preserves upstream licenses and notices, preserves original skill names and checks upstream workflow text, and refuses to overwrite edited generated files. Commit source, locks and generated output together when preparing a release.
+
+After staging `plugin/`, check the Git index with `git ls-files --stage -- plugin/`. Every file that starts with `#!` needs mode `100755` for Unix Git installs. On Windows, Git can lose the executable bit when you add or move a launcher. For each affected file, run `git update-index --chmod=+x -- <path>` and check the mode again. The ZIP builder sets permissions independently. Ubuntu CI checks the Git checkout before rebuilding.
 
 For a published version, bump `VERSION` in `scripts/kishu.py`, rebuild and validate, then run:
 
@@ -46,8 +48,9 @@ The source checkouts are pristine. Kishu's preferences are separate from upstrea
 | Layer | Change here |
 | --- | --- |
 | Public activation and host mapping | `src/entrypoint.md`, `src/adapters/` |
-| Router, communication, testing, proof, common workflows | `overrides/` |
-| Small edits to otherwise retained upstream workflows | `src/patches.json` |
+| Entry generation and workflow parity | `scripts/kishu.py`, `src/guides/hosts.md` |
+| Communication and tool dependencies | `overrides/` |
+| Tool and dependency compatibility patches | `src/patches.json` |
 | Source revisions | `upstreams.lock.json` |
 | Reviewed upstream content underneath full-file overrides | `overrides.lock.json` |
 
@@ -80,7 +83,7 @@ The failed update names overlapping files and leaves the lock, generated plugin,
 
 `accept-overrides` records the upstream files you reviewed. A `null` baseline means the path was absent at the reviewed revision. Kishu uses this for the plan checker retired in pstack 0.15.44. Kishu still bundles its adapted checker at the same path, and an upstream reintroduction requires review. Run the applicable cases in `tests/evals/cases.md` when routing or policy changes. A new upstream router entry is imported by the builder, but still deserves review because it can change task routing.
 
-The November 19 refresh imports pstack's 22-playbook catalog. Its former `orchestrate.md` route has been retired. The multi-PR planner names `autopilot-full.md` when the user authorizes merging and `autopilot-stack.md` when the user will land the PRs. Review the planner and its checker together when changing verification rules. [Planner](../overrides/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) · [Checker](../overrides/pstack/skills/poteto-mode/scripts/check-plan.mjs) · [Regression tests](../tests/test_plan_checker.py)
+The [upstream planner](../plugin/lib/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) defines verification for new plans. The [legacy checker](../overrides/pstack/skills/poteto-mode/scripts/check-plan.mjs) is optional. Its stricter lane format and performance exemption only apply when explicitly used.
 
 If an update is unwanted, restore the previous source/override/lock revision in version control and run `sync`, `build`, and `check`. Generated-file protection may require preserving and moving an edited generated tree before rebuilding; it will never overwrite those edits automatically.
 
@@ -90,4 +93,8 @@ The regression suite needs Python, Git, and Node.js. It uses real local Git repo
 
 On this Windows Codex sandbox, Git's local transport requires Windows IPC access not available in the restricted shell. The suite passes when run in an ordinary terminal or with the harness's approved escalation. This is a test-environment constraint, not a reason to disable a failing assertion.
 
-`python scripts/smoke_codex.py` tests the installed Codex CLI in a fresh profile under `.work/`; it does not change the user's normal Codex configuration. The full plugin cache is compared with an isolated copy of the generated package. A changed file is then reinstalled at the same version to check content refresh, followed by migration to a different source checkout. The app-server's actual skill catalog must expose exactly the two enabled entries `kishu:kishu-mode` and `kishu:kishu`.
+`python scripts/smoke_codex.py` tests the installed Codex CLI in a fresh profile under `.work/`; it does not change the user's normal Codex configuration. The full plugin cache is compared with an isolated copy of the generated package. A changed file is then reinstalled at the same version to check content refresh, followed by migration to a different source checkout. The app-server's actual skill catalog must match all generated public skill names with no duplicates or disabled entries.
+
+Run `python scripts/smoke_hosts.py` for a disposable Cursor local installation and Claude Code marketplace installation. Use `--harness cursor` or `--harness claude` for a single host. The Claude check runs its strict native validator and compares the provided skills and agents. The Cursor check verifies a repeat installation and package contents on disk. Verify the actual picker separately in a running editor.
+
+The builder derives native entrypoints from the pinned public skills and agents. It preserves explicit-only invocation on Codex with per-skill policy files. The catalog checks the mode's playbook index against the files and rejects incomplete or duplicate routes. Keep host differences in the adapters. The retained statechart dependency reference is the single allowed Markdown version patch.

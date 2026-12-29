@@ -1,9 +1,9 @@
-# Claude Code adapter
+# Claude Code
 
-Use available native tools. Map pstack Task calls to the host's supported delegation API and question/todo calls to its native equivalents. A pstack agent name is a role: when no registered agent matches it, read `lib/pstack/agents/<name>.md` and use its relevant brief with a supported general agent.
+Read the bundled [Claude Code mappings](../lib/pstack/docs/harness/claude-code.md) once. Use the installed Kishu namespace wherever that guide says `pstack:`. In particular use `/kishu:kishu-mode`, `/kishu:poteto-mode`, `/kishu:<name>` and the registered `kishu:poteto-agent` and `kishu:comment-sicko` roles. Read a routed workflow directly from the bundle when the Skill tool cannot invoke it. Do not look for a second plugin.
 
-Honor explicit user model-role preferences where supported. Use only model IDs the current host accepts; default to inheriting the current model. Do not convert a user's cross-family review into same-family review without disclosing the limitation. If delegation or a requested family is unavailable, use the workflow's supported fallback or work directly with the limitation stated.
+Use Agent for Task, AskUserQuestion when available and the active task list or TodoWrite for the plan. Follow the upstream isolation, read-only, paths and transcript mappings. Pass the complete worker kickoff even for a registered role. If unavailable, use a supported general-purpose agent with the corresponding brief from `lib/pstack/agents/`.
 
-Use the current host's browser, shell, search, connectors, planning, and skill-authoring facilities. Cursor-specific skills, `/loop`, `drive`, and transcript paths are not dependencies. Resolve plugin file paths from the plugin root and commands relative to the user's project as appropriate.
+For native setup use `~/.claude/rules/pstack-models.md` and the upstream model table. Honor any applicable portable override first. Only pass model aliases and separate effort values that the actual Agent schema accepts. Drop Cursor speed suffixes. Inherit when no supported match exists and disclose lost capabilities. One vendor cannot supply a cross-vendor judge.
 
-Plugin skills may be namespaced by the host. Use the exposed Kishu skill, normally `/kishu:kishu-mode`. A standalone installation can expose `/kishu-mode`. The router also recognizes that spelling in natural-language prompts. Optional always-on activation belongs in CLAUDE.md as a small reference to the entrypoint.
+Use a session loop or supported scheduling tools only for requested ongoing work. Keep the upstream fallback for unavailable Cursor services. Never manufacture a cloud run, automation, transcript, or wake. For optional always-on use, point CLAUDE.md at the installed Kishu entry.

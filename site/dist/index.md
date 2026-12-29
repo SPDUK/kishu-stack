@@ -22,10 +22,10 @@ You can use a frontier model to plan a feature and a faster coding model to impl
 
 ## Installation and activation
 
-The commands below install the v0.1.8 release. You need Python 3.11+ and Git. Choose one native plugin or standalone export per harness.
+The commands below install the v0.1.10 release. You need Python 3.11+ and Git. Choose one native plugin or standalone export per harness.
 
 ```sh
-git clone --branch v0.1.8 --single-branch https://github.com/SPDUK/kishu-stack.git
+git clone --branch v0.1.10 --single-branch https://github.com/SPDUK/kishu-stack.git
 cd kishu-stack
 python scripts/kishu.py install --harness codex
 ```
@@ -54,7 +54,7 @@ Yes. Kishu setup helps you choose supported models and reasoning effort for plan
 
 ### Can I ask for a plan before Kishu writes code?
 
-Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The bundled checker validates the plan’s structure. Live checks use your configured worker model. Implementation waits for your go-ahead.
+Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The plan specifies unit tests, live scenarios, and performance checks. Implementation waits for your go-ahead.
 
 ### How can Kishu save tokens?
 
@@ -70,7 +70,7 @@ This website was built using Kishu mode. [Trace the actual handoffs and run five
 
 ## Open-source foundations
 
-- pstack, Lauren Tan, MIT: engineering playbooks, adapted by Kishu.
+- pstack, Lauren Tan, MIT: engineering workflows and playbooks.
 - Impeccable, Paul Bakaus, Apache-2.0: design guidance.
 - i-have-adhd, Ayoub G., MIT: the starting point for ADHD-aware communication.
 

@@ -1,5 +1,11 @@
 # Verification
 
+## December 29, 2026 · Kishu v0.1.10 release candidate
+
+On the local preview, headless Edge at 1366px and 390px verified the v0.1.10 release link and the displayed and copied commands for Codex, Cursor and Claude Code. The check used an isolated clipboard. The handoff demo, specialist list, five build checks and round trips through the three case studies passed at both widths. No JavaScript or resource failures were observed.
+
+All 48 site tests passed. The site checks validated discovery files, local resources and the MMO demo. The installer check now compares the site, generated guide and repository README with the plugin version. Public deployment remains untested for this candidate.
+
 ## December 17, 2026 · Kishu v0.1.8 release audit
 
 The README, installation panel, copy actions and generated text guide point to v0.1.8. Edge verified each host’s copied command against the displayed text with an isolated clipboard. The native HTML fallback also used v0.1.8.

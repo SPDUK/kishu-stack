@@ -2,6 +2,55 @@
 
 Verification history from the local Windows workspace. Each revision below records its executed checks and limits; the original installation checks began on November 2, 2026 (America/Los_Angeles).
 
+## Kishu v0.1.10 release candidate
+
+On December 29, 2026, all 128 local tests passed on Windows with Python 3.11 and Node 24. The total includes 67 project tests, 6 preference-review Python tests, 7 preference-review Node tests and 48 site tests. The generated plugin, preference snapshot, [site checks](../site/VERIFICATION.md) and [release notes](releases/v0.1.10.md) passed local validation.
+
+The published v0.1.8 updater installed v0.1.10 in an isolated Codex profile using a temporary Git repository and simulated GitHub release metadata. All 862 files matched and Codex discovered 62 enabled skills. A separate clean install passed repeat installation, same-version refresh and marketplace migration. Claude Code validated 62 skills and two agents. Two Cursor installs matched on disk. The standalone export exposed one public skill.
+
+The ZIP passed CRC, content, order and permission checks. All eight launchers had executable mode in the ZIP and in a temporary Git index representing the candidate. The extracted Windows launcher ran Impeccable 4.13.16 with engine 0.1.51. Hosted CI and public installation checks require the release commit and published tag.
+
+## Kishu 0.1.10 routing checks
+
+Kishu mode hands workflow selection and fallback to pstack. The package contains 60 upstream skills and two Kishu entries. Poteto mode contains 22 playbooks.
+
+The table records saved trials from before the entrypoint was simplified. Offline replay with the revised grader confirmed all eight Kishu results. The grader rejected the same Codex trace with its completion event removed and a synthetic report that swapped the failed and pending checks. These checks exercise the grader. They do not measure the new entrypoint in live model sessions.
+
+Each automatic prompt began with `$kishu mode` followed by a task. No prompt on that side named a specialist or playbook. The control used Poteto mode with the same task and fixture. A pass required completed reads with distinctive content from the requested entry, the original mode and the appropriate workflow, plus checks on the answer. Correct answers alone earn no routing credit.
+
+| Task | Expected workflow | Codex Kishu / direct | Claude Code Kishu / direct |
+| --- | --- | --- | --- |
+| Trace an invoice total | Investigation | Pass / pass | Pass / read unconfirmed |
+| Plan a compatible billing migration | Multi-phase plan | Pass / pass | Pass / pass |
+| Document a function with a worked example | Technical writing | Pass / pass | Pass / read unconfirmed |
+| Report a saved PR snapshot once | Babysit | Pass / pass | Pass / read unconfirmed |
+
+All three unconfirmed Claude controls answered correctly. Their traces lacked evidence of the specific downstream read. This sample measures routing and selected answer facts. It does not establish universal parity, exact formatting or the behavior of every playbook.
+
+### Cursor package
+
+An isolated Grok Build agent session loaded the installed Cursor directory explicitly. It used the generic host adapter on the Kishu side. The Kishu and direct traces both showed Investigation and Multi-phase plan. Neither pair finished. The Kishu PR snapshot completed and correctly separated the failed check from the pending one. Rate limiting prevented a useful writing comparison. Native Cursor editor discovery and end-to-end routing remain unverified.
+
+### Repeat checks without model calls
+
+Run `python -m unittest discover -s tests -p test_routing.py` for the offline regression suite. With private traces saved locally, run `python scripts/smoke_routing.py --replay PATH` with one or more files named `<host>-<task>-<kishu|poteto>.jsonl`. Replay accepts the saved agent protocol updates and their final stop marker. Cancelled and truncated sessions fail even when their route reads succeeded.
+
+Live comparisons use the selected host's allowance. Each task starts two sessions and can make several model requests per session. The live Cursor option requires the native `cursor-agent` executable. Keep private traces out of version control.
+
+## Kishu 0.1.9 local build
+
+The package pins pstack 0.15.51. The build checks the original skill files, playbooks, worker and agent briefs against the pinned checkout. The statechart rendering guide follows the bundled Pele version. Markdown line endings are normalized and the packaged pstack README drops a single trailing space.
+
+| Check | Observed result |
+| --- | --- |
+| Codex | An isolated app-server discovered 62 enabled entries. Repeat installation, same-version content refresh and marketplace migration passed. After the local update, the normal profile discovered the same 62 enabled Kishu entries with zero discovery errors. |
+| Claude Code | An isolated local marketplace installation and the updated user installation passed strict plugin validation with 62 skills and both namespaced agent roles. |
+| Cursor | Fresh and repeated isolated installations matched the package on disk. The user installation matched as well. The editor picker and live agent execution remain unverified. |
+| Package and export | All three installations matched the 861 payload files. ZIP integrity and content checks passed. The standalone export contained one public skill and resolved the internal catalog through GUIDE.md files. |
+| Regression tests | 53 package and updater tests, six review generator tests and seven review interaction tests passed. The review snapshot check and package rebuild check passed. |
+
+These checks establish catalog parity, source fidelity and installation behavior. They do not establish identical model decisions, live cloud services or a timed Persistent mode wake. The host-specific [evaluation cases](../tests/evals/cases.md) cover those differences. No remote release was made during this check.
+
 ## Kishu v0.1.8 release audit — December 17, 2026
 
 A clean Codex profile discovered both enabled skills, refreshed content at the same version and migrated the local marketplace. An isolated Cursor install matched the generated files. The standalone export exposed one public skill and validated its internal links. The Claude Code installer tests used a simulated CLI because the native CLI was unavailable.

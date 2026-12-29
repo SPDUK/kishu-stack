@@ -1,14 +1,17 @@
 ---
 name: kishu
-description: "Kishu administration: use for /kishu setup to configure models and optional always-on use, or /kishu update to install the latest Kishu version from SPDUK/kishu-stack."
+description: "Kishu entrypoint for $kishu mode <task> and administration. Use for /kishu setup to configure models and optional always-on use, /kishu help to browse workflows, or /kishu update to install the latest Kishu version from SPDUK/kishu-stack."
 ---
 
 # Kishu
 
-Respect explicit opt-outs. Only run these commands when the user asks to configure or update Kishu itself.
+If the first argument is `mode`, as in `$kishu mode <task>`, immediately read [Kishu mode](../kishu-mode/SKILL.md) and route the remaining request through it. Skip administration in that case.
 
-- `setup`: follow [setup](../../guides/setup.md).
+Respect explicit opt-outs. Run setup or update only when requested.
+
+- `setup`: apply [host instructions](../../guides/hosts.md), then follow [setup](../../guides/setup.md).
 - `update`: follow [update](../../guides/update.md).
-- With no argument, briefly offer these two commands. Do not change settings until the user chooses.
+- `help` or `list` shows the [full catalog](../../guides/catalog.md). Explain the available routes and local spelling without executing the examples.
+- With no argument, briefly offer setup, update or help. Do not change settings until the user chooses.
 
 Keep `kishu-mode` for ordinary work. Codex registers this dispatcher as `kishu:kishu`; use `$kishu:kishu setup` or `$kishu:kishu update`, or select it through `/skills`. Cursor uses `/kishu setup` and `/kishu update`; Claude Code plugin skills are normally namespaced as `/kishu:kishu setup` and `/kishu:kishu update`. Recognize the user's short spelling in ordinary prompts, without claiming the host supports custom slash commands it does not expose.

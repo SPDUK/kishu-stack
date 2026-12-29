@@ -1,14 +1,21 @@
 ---
 name: how
-description: "Explain subsystem architecture, ownership, and flow when investigation is needed."
+description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+disable-model-invocation: true
 ---
 
 # How
 
-Explore the relevant code or artifact to answer how it works. Reuse current findings and inspect only what is needed for the question or change.
+Explore the codebase to answer "how does X work?" questions.
 
-For a narrow question or single module, the main agent explores and explains directly. For a complex subsystem, delegate independent questions when the host supports it and the benefit justifies the coordination. A delegate can trace the code and explain its findings in one read-only pass.
+If the scope is ambiguous, state your interpretation and explore. The user can redirect.
 
-Honor Kishu's host adapter and the user's model-role choices. Give each explorer the question, scope, relevant paths, and expected evidence. Verify important findings against the sources rather than repeating an agent's conclusion unchecked.
+## 1. Explain
 
-Use the amount of explanation the user needs. An architectural walkthrough can cover concepts, runtime flow, ownership, and gotchas. A specific question can receive a specific answer. Internal investigation does not require a separate explanatory report before implementation.
+Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
+
+> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+
+## 2. Present
+
+Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.

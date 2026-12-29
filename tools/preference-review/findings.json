@@ -1,14 +1,14 @@
 [
   {
     "id": "plan-gates",
-    "title": "Ten live lanes remain; performance checks depend on the change",
-    "kind": "Enforced when invoked",
+    "title": "The planner and the optional Kishu checker use different criteria",
+    "kind": "Selected workflow",
     "group": "Long-running work",
-    "meaning": "The selected multi-phase planner requires unit verification, exactly ten numbered live lanes, and review of interaction changes. Its performance block accepts Not applicable. with a specific reason and no boxes. Applicable performance verification retains its named boxes and uses a credible concern, existing requirement, or actual platform constraint.",
-    "effect": "The executable checker enforces the explained performance exemption as well as the remaining live and review gates. A plan can still be rejected for missing mandatory lanes or review evidence. This workflow does not apply automatically to every chat, and it does not impose universal numeric performance caps.",
-    "suggestion": "Review whether ten live lanes suit the long-running work you select. Keep performance verification tied to the actual change, explain non-applicability, and derive numeric criteria from a relevant requirement, constraint, or agreed target.",
+    "meaning": "The pstack planner requires unit, live and performance checks for each PR. It specifies a concrete live scenario, a measured trunk baseline and a failure threshold. Interaction changes require operator review.",
+    "effect": "The separate legacy checker still expects ten live lanes and accepts an explained performance exemption. Running it is optional. It cannot certify compliance with the current playbook.",
+    "suggestion": "Use the upstream planner for new work. Reserve the old checker for plans that deliberately follow its format.",
     "locators": [
-      {"source":"current:skills/poteto-mode/playbooks/multi-phase-plan.md","contains":"**Verification.** Tests alone"},
+      {"source":"current:skills/poteto-mode/playbooks/multi-phase-plan.md","contains":"Tests alone are not sufficient"},
       {"source":"current:skills/poteto-mode/scripts/check-plan.mjs","contains":"numbers.join"},
       {"source":"current:skills/poteto-mode/scripts/check-plan.mjs","contains":"const PERF_ITEMS"},
       {"source":"current:skills/poteto-mode/scripts/check-plan.mjs","contains":"if (applicability.startsWith(\"Not applicable.\"))"}
@@ -98,14 +98,14 @@
   {
     "id":"architecture-minimum",
     "title":"Selecting Architect still means at least two designs",
-    "kind":"Optional workflow",
+    "kind":"Inherited preference",
     "group":"Code design",
-    "meaning":"Kishu removed the rule that crossing a function boundary automatically activates Architect. Inside Architect, two structurally distinct candidates are still required.",
+    "meaning":"Poteto mode routes work across a function boundary to Architect. It asks for two different shapes and a decision based on ownership and caller complexity.",
     "effect":"Architect can sketch both designs directly. A large or contested design uses Arena for the comparison.",
     "suggestion":"Decide whether two candidates should be mandatory only when competing approaches are genuinely unresolved or when the user asks for comparison.",
     "locators":[
       {"source":"current:skills/architect/SKILL.md","contains":"sketch two different shapes"},
-      {"source":"current:skills/poteto-mode/SKILL.md","contains":"A function boundary alone"},
+      {"source":"current:skills/poteto-mode/SKILL.md","contains":"Across a function boundary"},
       {"source":"current:skills/principle-exhaust-the-design-space/SKILL.md","contains":"2-3 competing prototypes"}
     ]
   },
@@ -124,16 +124,16 @@
   },
   {
     "id":"comment-removal",
-    "title":"The optional comment reviewer has a strong deletion bias",
-    "kind":"Optional workflow",
+    "title":"The review workflow favors removing comments",
+    "kind":"Inherited preference",
     "group":"Code design",
     "meaning":"Comment Sicko keeps only specific exceptions, deletes uncertain comments, and flags internal surprises for code redesign.",
-    "effect":"Kishu stopped running it before every review. If selected, it can still turn a comment cleanup into pressure for a refactor. Legal headers and public API contracts are explicit exceptions.",
-    "suggestion":"Consider retaining useful non-obvious rationale and requiring concrete value before restructuring code. Or keep this specialist explicitly opt-in with its current personality.",
+    "effect":"Poteto mode calls no-comments before review. Its specialist flags workarounds and treats legal headers and public API contracts as exceptions.",
+    "suggestion":"Check how the workflow handles rationale and project-specific documentation requirements.",
     "locators":[
       {"source":"current:agents/comment-sicko.md","contains":"When I am not sure a keep clause"},
       {"source":"current:skills/no-comments/SKILL.md","contains":"MUST KILL"},
-      {"source":"current:skills/poteto-mode/SKILL.md","contains":"No universal security pass"}
+      {"source":"current:skills/poteto-mode/SKILL.md","contains":"Before review"}
     ]
   },
   {
@@ -188,7 +188,7 @@
     "locators":[
       {"source":"current:skills/principle-experience-first/SKILL.md","contains":"Ship less, ship better"},
       {"source":"current:skills/principle-subtract-before-you-add/SKILL.md","contains":"Sequence removal before construction"},
-      {"source":"current:skills/poteto-mode/SKILL.md","contains":"Preserve the requested scope"}
+      {"source":"kishu:src/guides/hosts.md","contains":"scope, project rules"}
     ]
   },
   {
@@ -205,55 +205,55 @@
   },
   {
     "id":"kishu-tests",
-    "title":"Kishu already replaces automatic expensive-test skipping",
-    "kind":"Kishu override",
+    "title":"Regression tests depend on a practical test path",
+    "kind":"Inherited preference",
     "group":"Tests & proof",
-    "meaning":"Test logic that could regress, reuse sufficient coverage, run affected checks, and ask when useful coverage has substantial setup, runtime, service, or maintenance cost.",
-    "effect":"A declined or unavailable test remains a visible coverage gap. This policy intentionally replaces the upstream cheap-test-only bias.",
-    "suggestion":"Likely keep. Review the meaning of substantial cost and what an estimate should include, without adding a fixed budget that silently makes the decision for you.",
+    "meaning":"TDD calls for a failing regression test when requested or when a bug has a clear, cheap local test path.",
+    "effect":"When writing a test would require substantial unrelated setup, the workflow uses the closest useful verification and describes the gap.",
+    "suggestion":"Check the project test requirements first and confirm that the fallback exercises the original failure.",
     "locators":[
-      {"source":"current:skills/tdd/SKILL.md","contains":"Substantial fixture setup"},
-      {"source":"current:skills/tdd/SKILL.md","contains":"Do not silently skip"},
-      {"source":"upstream:skills/tdd/SKILL.md","contains":"expensive"}
+      {"source":"current:skills/tdd/SKILL.md","contains":"clear, cheap test path"},
+      {"source":"current:skills/tdd/SKILL.md","contains":"closest useful verification"},
+      {"source":"current:skills/tdd/SKILL.md","contains":"expensive"}
     ]
   },
   {
     "id":"kishu-proof",
-    "title":"Evidence should match the claim and can be reused",
-    "kind":"Kishu override",
+    "title":"Verify the real artifact",
+    "kind":"Inherited preference",
     "group":"Tests & proof",
-    "meaning":"Visual changes get inspected rendered evidence where possible; APIs get actual calls and responses; logic gets executed checks. Evidence is rerun when invalidated, not merely on the next message.",
-    "effect":"This adds useful proof without making every task produce screenshots, videos, benchmarks, and a report. It does not substitute a screenshot for meaningful tests.",
-    "suggestion":"Likely keep. Review any workflow that separately reimposes a larger evidence package regardless of the change.",
+    "meaning":"Inspect the actual value, exercise the feature or read the diff. Script the check when possible.",
+    "effect":"A build alone cannot establish that the feature behaves correctly.",
+    "suggestion":"State exactly what was exercised and what remains unverified.",
     "locators":[
-      {"source":"current:skills/principle-prove-it-works/SKILL.md","contains":"Match the evidence to the work"},
-      {"source":"current:skills/principle-prove-it-works/SKILL.md","contains":"Rerun when subsequent edits"}
+      {"source":"current:skills/principle-prove-it-works/SKILL.md","contains":"Verify every output"},
+      {"source":"current:skills/principle-prove-it-works/SKILL.md","contains":"Script the check"}
     ]
   },
   {
     "id":"scope-and-gates",
     "title":"Autonomy must preserve the user's gates and scope",
-    "kind":"Kishu override",
+    "kind":"Host mapping",
     "group":"Scope & autonomy",
-    "meaning":"Kishu restricts side discoveries to necessary authorized work and preserves the expensive-test decision gate. Its router removes automatic security audits, comment deletion, PRs, and unrelated skill repair.",
+    "meaning":"Autonomous runs include related fixes and a checkable exit condition. User scope, project rules and permissions still govern every step.",
     "effect":"The inherited Never Block on the Human principle is subordinate to these exceptions and host permissions. A reversible action alone is not unlimited authority.",
     "suggestion":"Likely keep. Review the exact cases where you want a decision versus an autonomous assumption.",
     "locators":[
-      {"source":"current:skills/poteto-mode/playbooks/autonomous-run.md","contains":"Handle discoveries necessary"},
+      {"source":"current:skills/poteto-mode/playbooks/autonomous-run.md","contains":"Mid-run discoveries"},
       {"source":"current:skills/principle-never-block-on-the-human/SKILL.md","contains":"Proceed, then present"}
     ]
   },
   {
     "id":"models-and-delegation",
     "title":"Configured model roles do not change the main chat model",
-    "kind":"Kishu override",
+    "kind":"Host mapping",
     "group":"Models & setup",
     "meaning":"Kishu resolves user/project configuration, checks available models, passes effort separately in Codex, and inherits the parent where appropriate.",
-    "effect":"Upstream leaf skills still mention their bundled model defaults and cross-family panels. Kishu's router and adapters govern them; an unavailable family must be disclosed, not invented.",
+    "effect":"pstack selects the delegate role and applies its effort rules. Kishu maps the selected role to a supported host model and reports unavailable model families.",
     "suggestion":"Keep capability-aware selection. Review any per-role cost policy separately from the software's performance. Your private local model file is not copied into this shareable catalog.",
     "locators":[
-      {"source":"current:skills/poteto-mode/SKILL.md","contains":"These choices control delegated roles"},
-      {"source":"kishu:src/adapters/codex.md","contains":"Pass reasoning effort separately"},
+      {"source":"kishu:src/guides/hosts.md","contains":"Do not change the parent model"},
+      {"source":"kishu:src/adapters/codex.md","contains":"Pass model and reasoning effort separately"},
       {"source":"current:skills/arena/SKILL.md","contains":"skip the judge"}
     ]
   },

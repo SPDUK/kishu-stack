@@ -6,85 +6,45 @@ Use this as a topic index. Exact wording and feedback controls are in the [revie
 
 ### Compare designs before implementation
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Sketch interfaces and ownership, compare alternatives, then implement. Kishu limits entry to consequential unresolved choices; the selected workflow still contains a two-design minimum.
+Trace affected systems, sketch two different designs and choose by ownership and simplicity. Use Arena for large or contested designs.
 
 [Read and review](index.html#R-21a77e1850e0) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/architect/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/architect/SKILL.md`. Edit owner: `src/patches.json`.
-
-### Compare designs before implementation · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Sketch interfaces and ownership, compare alternatives, then implement. Kishu limits entry to consequential unresolved choices; the selected workflow still contains a two-design minimum.
-
-[Read and review](index.html#R-9f080830c016) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/architect/SKILL.md)
-
-Source: `upstream/pstack/pstack/skills/architect/SKILL.md`. Edit owner: `src/patches.json`.
+Source: `plugin/lib/pstack/skills/architect/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/architect/SKILL.md`.
 
 ## Build workflows
 
 ### Add or change behavior
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Kishu grounds the change, chooses a useful design approach, implements directly or with useful delegation, tests relevant logic, and supplies proof.
+The lead traces the subsystem, designs the change, plans parallel work, delegates implementation, reviews and verifies.
 
-[Read and review](index.html#R-6ad3eb725f16) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/feature.md)
+[Read and review](index.html#R-7f86fb448f09) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/feature.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/feature.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/feature.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/feature.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/feature.md`.
 
 ### Change structure while preserving behavior
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Kishu reuses sufficient investigation and tests, limits scope, and verifies behavior. It does not mandate a second architecture competition or a PR for every refactor.
+Pin the behavior before changing structure. Split newly discovered bugs or features into separate changes.
 
-[Read and review](index.html#R-cd51c4144a16) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/refactoring.md)
+[Read and review](index.html#R-c6a286b29620) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/refactoring.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/refactoring.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/refactoring.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/refactoring.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/refactoring.md`.
 
 ### Reproduce and fix a defect
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Kishu reproduces on the relevant surface, traces the cause, adds useful regression coverage, and verifies the fix. Expensive tests require a decision, not silent skipping.
+The lead delegates investigation and the fix, then reviews the evidence and verifies the result.
 
-[Read and review](index.html#R-2bf98c2cf921) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/bug-fix.md)
+[Read and review](index.html#R-4c206a2f8d7d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/bug-fix.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/bug-fix.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/bug-fix.md`.
-
-### Add or change behavior · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu grounds the change, chooses a useful design approach, implements directly or with useful delegation, tests relevant logic, and supplies proof.
-
-[Read and review](index.html#R-557b4eccbc30) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/feature.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/feature.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/feature.md`.
-
-### Change structure while preserving behavior · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu reuses sufficient investigation and tests, limits scope, and verifies behavior. It does not mandate a second architecture competition or a PR for every refactor.
-
-[Read and review](index.html#R-801e61a3057e) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/refactoring.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/refactoring.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/refactoring.md`.
-
-### Reproduce and fix a defect · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu reproduces on the relevant surface, traces the cause, adds useful regression coverage, and verifies the fix. Expensive tests require a decision, not silent skipping.
-
-[Read and review](index.html#R-30a03a90da5e) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/bug-fix.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/bug-fix.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/bug-fix.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/bug-fix.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/bug-fix.md`.
 
 ## Code design
 
@@ -182,7 +142,7 @@ Source: `plugin/lib/pstack/skills/principle-migrate-callers-then-delete-legacy-a
 
 **current · Inherited pstack · When selected or relevant**
 
-An optional specialist deletes most comments and flags code to reshape. Kishu removed the universal trigger, but the specialist itself remains strongly opinionated.
+The mode invokes this specialist before review to remove comments and identify workarounds.
 
 [Read and review](index.html#R-b71024bd120f) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/no-comments/SKILL.md)
 
@@ -202,7 +162,7 @@ Source: `plugin/lib/pstack/skills/principle-subtract-before-you-add/SKILL.md`. E
 
 **current · Inherited pstack · When selected or relevant**
 
-This agent has a narrow keep-list for comments and flags refactoring targets. It is optional under Kishu, but its aggressive deletion bias remains when selected.
+The comment reviewer applies a narrow list of exceptions and flags refactoring targets.
 
 [Read and review](index.html#R-6129a6ee433b) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/agents/comment-sicko.md)
 
@@ -210,13 +170,13 @@ Source: `plugin/lib/pstack/agents/comment-sicko.md`. Edit owner: `upstream/pstac
 
 ### Try two or three designs for novel choices
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Requires competing prototypes for novel architecture or interaction choices. Kishu's proportionality rule limits when the exercise is useful.
+Compare two or three prototypes for novel interactions or architecture with no precedent.
 
 [Read and review](index.html#R-324ca3cdc3f9) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-exhaust-the-design-space/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/principle-exhaust-the-design-space/SKILL.md`. Edit owner: `src/patches.json`.
+Source: `plugin/lib/pstack/skills/principle-exhaust-the-design-space/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/principle-exhaust-the-design-space/SKILL.md`.
 
 ### TypeScript implementation preferences
 
@@ -240,13 +200,13 @@ Source: `plugin/lib/pstack/skills/typescript-best-practices/references/patterns.
 
 ### Use a small experiment to settle a question
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
 Build the cheapest useful experiment for an observable uncertainty. Product preferences still belong to the user; Kishu's scope rule applies.
 
-[Read and review](index.html#R-2727af77dac2) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/prototype.md)
+[Read and review](index.html#R-2727af77dac2) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/prototype.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/prototype.md`. Edit owner: `src/patches.json`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/prototype.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/prototype.md`.
 
 ### Use structures that express the domain
 
@@ -268,33 +228,13 @@ Centralize validation and separate pure logic from framework wiring. Identify wh
 
 Source: `plugin/lib/pstack/skills/principle-boundary-discipline/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/principle-boundary-discipline/SKILL.md`.
 
-### Try two or three designs for novel choices · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Requires competing prototypes for novel architecture or interaction choices. Kishu's proportionality rule limits when the exercise is useful.
-
-[Read and review](index.html#R-761ff5042b22) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/principle-exhaust-the-design-space/SKILL.md)
-
-Source: `upstream/pstack/pstack/skills/principle-exhaust-the-design-space/SKILL.md`. Edit owner: `src/patches.json`.
-
-### Use a small experiment to settle a question · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Build the cheapest useful experiment for an observable uncertainty. Product preferences still belong to the user; Kishu's scope rule applies.
-
-[Read and review](index.html#R-d138cd36e556) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/prototype.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/prototype.md`. Edit owner: `src/patches.json`.
-
 ## Delegation
 
 ### Challenge a proposal
 
 **current · Inherited pstack · When selected or relevant**
 
-Use an adversarial panel to find weaknesses. Kishu makes this conditional on a useful uncertainty or a request, rather than mandatory for every change.
+Use an adversarial panel to evaluate a contested decision.
 
 [Read and review](index.html#R-7c8a7473697d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/interrogate/SKILL.md)
 
@@ -322,13 +262,13 @@ Source: `plugin/lib/pstack/skills/swarm/SKILL.md`. Edit owner: `upstream/pstack/
 
 ### Instructions for delegated workers
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
 Read with the task brief to understand delegated scope, evidence, user decisions, and PR delivery.
 
-[Read and review](index.html#R-53214b0b7d67) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/worker.md)
+[Read and review](index.html#R-c585c1abae07) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/worker.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/worker.md`. Edit owner: `overrides/pstack/skills/poteto-mode/worker.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/worker.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/worker.md`.
 
 ### Keep context and phases manageable
 
@@ -346,19 +286,9 @@ Source: `plugin/lib/pstack/skills/principle-guard-the-context-window/SKILL.md`. 
 
 Delegates must read the correct mode and relevant principles. Kishu supplies the current router path and translates this role to the available host tool.
 
-[Read and review](index.html#R-f72eb5b838e8) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/agents/kishu-agent.md)
+[Read and review](index.html#R-a8e324225521) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/agents/poteto-agent.md)
 
-Source: `plugin/lib/pstack/agents/kishu-agent.md`. Edit owner: `upstream/pstack/pstack/agents/poteto-agent.md`.
-
-### Instructions for delegated workers · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Read with the task brief to understand delegated scope, evidence, user decisions, and PR delivery.
-
-[Read and review](index.html#R-23f0c15da57a) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/worker.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/worker.md`. Edit owner: `overrides/pstack/skills/poteto-mode/worker.md`.
+Source: `plugin/lib/pstack/agents/poteto-agent.md`. Edit owner: `upstream/pstack/pstack/agents/poteto-agent.md`.
 
 ## Delivery
 
@@ -368,19 +298,19 @@ Source: `upstream/pstack/pstack/skills/poteto-mode/worker.md`. Edit owner: `over
 
 Check branch, uncommitted work, and delivery state before deleting worktrees. Cleanup is conditional on the task.
 
-[Read and review](index.html#R-4dc9f9c2bed8) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/worktree-cleanup.md)
+[Read and review](index.html#R-4dc9f9c2bed8) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/worktree-cleanup.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md`.
 
 ### Prepare an authorized pull request
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
 Kishu performs scoped review and relevant checks, writes a useful description, and opens a PR only when delivery calls for it.
 
-[Read and review](index.html#R-cdb1a9d01dcb) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/opening-a-pr.md)
+[Read and review](index.html#R-df7b9a11802d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/opening-a-pr.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/opening-a-pr.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/opening-a-pr.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/opening-a-pr.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/opening-a-pr.md`.
 
 ### Verify and land a stack
 
@@ -388,9 +318,9 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/opening-a-pr.md`. Edit ow
 
 Check each PR and the exact patch before merging an authorized contiguous stack. This is a selected shipping workflow, not the default end of every task.
 
-[Read and review](index.html#R-ad0a2a39b16d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/shipping.md)
+[Read and review](index.html#R-ad0a2a39b16d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/shipping.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/shipping.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/shipping.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/shipping.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/shipping.md`.
 
 ### Watch or drive a PR toward readiness
 
@@ -398,19 +328,9 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/shipping.md`. Edit owner:
 
 Choose a mode that matches the request, inspect concrete failures, and avoid merging beyond authorization. The watcher has configurable polling and error thresholds.
 
-[Read and review](index.html#R-da38d5eda39b) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/babysit.md)
+[Read and review](index.html#R-da38d5eda39b) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/babysit.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/babysit.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/babysit.md`.
-
-### Prepare an authorized pull request · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu performs scoped review and relevant checks, writes a useful description, and opens a PR only when delivery calls for it.
-
-[Read and review](index.html#R-d51b73f2381c) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/opening-a-pr.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/opening-a-pr.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/opening-a-pr.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/babysit.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/babysit.md`.
 
 ## Executable tools
 
@@ -480,9 +400,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/blocks.ts`. Edi
 
 Executable supporting bootstrap.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-825707135d1d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/bootstrap.ts)
+[Read and review](index.html#R-825707135d1d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/bootstrap.ts)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/bootstrap.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/bootstrap.ts`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/bootstrap.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/bootstrap.ts`.
 
 ### Tool implementation · budget.ts
 
@@ -510,9 +430,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/backends/cfg.ts`. Edit owne
 
 Executable supporting check-plan.mjs. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-27043403d630) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/check-plan.mjs)
+[Read and review](index.html#R-27043403d630) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/check-plan.mjs)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/check-plan.mjs`. Edit owner: `overrides/pstack/skills/poteto-mode/scripts/check-plan.mjs`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/check-plan.mjs`. Edit owner: `overrides/pstack/skills/poteto-mode/scripts/check-plan.mjs`.
 
 ### Tool implementation · check.ts
 
@@ -530,9 +450,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/check.ts`. Edit
 
 Executable supporting cli.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-7e63f8b054a3) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/cli.ts)
+[Read and review](index.html#R-7e63f8b054a3) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/cli.ts)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/cli.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/cli.ts`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/cli.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/cli.ts`.
 
 ### Tool implementation · config.ts
 
@@ -590,9 +510,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/fold.ts`. Edit 
 
 Executable supporting github.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-a96840ca9db2) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/github.ts)
+[Read and review](index.html#R-a96840ca9db2) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/github.ts)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/github.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/github.ts`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/github.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/github.ts`.
 
 ### Tool implementation · inline.ts
 
@@ -790,9 +710,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/backends/plain-text.ts`. Ed
 
 Executable supporting policy.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-3e28ab8e62fc) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/policy.ts)
+[Read and review](index.html#R-3e28ab8e62fc) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/policy.ts)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/policy.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/policy.ts`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/policy.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/policy.ts`.
 
 ### Tool implementation · proof-chart.ts
 
@@ -850,9 +770,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/passes/regions.ts`. Edit ow
 
 Executable supporting render.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-472a93a3c7fa) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/render.ts)
+[Read and review](index.html#R-472a93a3c7fa) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/render.ts)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/render.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/render.ts`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/render.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/render.ts`.
 
 ### Tool implementation · report.ts
 
@@ -960,9 +880,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/lean/passes/trust.ts`. Edit
 
 Executable supporting types.ts. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-ca8de9219deb) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/types.ts)
+[Read and review](index.html#R-ca8de9219deb) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/types.ts)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/types.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/types.ts`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/types.ts`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/types.ts`.
 
 ### Tool implementation · value.ts
 
@@ -1020,9 +940,9 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/lean/frontends/view.ts`. Ed
 
 Executable supporting watch-pr. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-64b9ae58f1d0) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/watch-pr)
+[Read and review](index.html#R-64b9ae58f1d0) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/watch-pr)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/watch-pr`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/watch-pr`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/watch-pr`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/watch-pr/watch-pr`.
 
 ### Tool implementation · worker.ts
 
@@ -1040,21 +960,21 @@ Source: `plugin/lib/pstack/skills/statechart/scripts/worker.ts`. Edit owner: `up
 
 Executable supporting worktree-audit.sh. These checks or limits apply only when this tool is invoked. The code is included so enforced requirements are reviewable alongside prose.
 
-[Read and review](index.html#R-ce6dbb89b097) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/worktree-audit.sh)
+[Read and review](index.html#R-ce6dbb89b097) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/worktree-audit.sh)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/scripts/worktree-audit.sh`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/worktree-audit.sh`.
+Source: `plugin/lib/pstack/skills/poteto-mode/scripts/worktree-audit.sh`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/scripts/worktree-audit.sh`.
 
 ## Investigation
 
 ### Answer without changing the project
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
 Read-only investigation stays read-only; use evidence and only the deeper workflows that help answer the question.
 
-[Read and review](index.html#R-4f57feb3a048) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/investigation.md)
+[Read and review](index.html#R-1e970dbfa108) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/investigation.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/investigation.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/investigation.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/investigation.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/investigation.md`.
 
 ### Check what else a change could break
 
@@ -1082,9 +1002,9 @@ Source: `plugin/lib/pstack/skills/reframe/SKILL.md`. Edit owner: `upstream/pstac
 
 Instrument the running system and deliver a diagnosis. A request for diagnosis does not automatically authorize a fix.
 
-[Read and review](index.html#R-4e98fc035a5d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/runtime-forensics.md)
+[Read and review](index.html#R-4e98fc035a5d) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/runtime-forensics.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/runtime-forensics.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/runtime-forensics.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/runtime-forensics.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/runtime-forensics.md`.
 
 ### Diagnose a saved profiling trace
 
@@ -1092,9 +1012,9 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/runtime-forensics.md`. Ed
 
 Analyze the supplied artifact, separate evidence from causal guesses, and report the diagnosis.
 
-[Read and review](index.html#R-c3c3397f740c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/trace-forensics.md)
+[Read and review](index.html#R-c3c3397f740c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/trace-forensics.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/trace-forensics.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/trace-forensics.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/trace-forensics.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/trace-forensics.md`.
 
 ### Find the reason behind a decision
 
@@ -1142,51 +1062,31 @@ Source: `plugin/lib/pstack/skills/recall/SKILL.md`. Edit owner: `upstream/pstack
 
 Inspect the actual workspace and previous evidence, preserve decisions, and resume from verified state.
 
-[Read and review](index.html#R-02ca873561be) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/session-pickup.md)
+[Read and review](index.html#R-02ca873561be) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/session-pickup.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/session-pickup.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/session-pickup.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/session-pickup.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/session-pickup.md`.
 
 ### Understand the current code
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Trace the relevant behavior. Kishu permits direct investigation and reuses findings instead of always starting another agent.
+Use the upstream investigation and explanation roles to trace the current behavior.
 
-[Read and review](index.html#R-af488fe0f401) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/how/SKILL.md)
+[Read and review](index.html#R-440350471f82) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/how/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/how/SKILL.md`. Edit owner: `overrides/pstack/skills/how/SKILL.md`.
-
-### Answer without changing the project · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Read-only investigation stays read-only; use evidence and only the deeper workflows that help answer the question.
-
-[Read and review](index.html#R-7e68ce50c021) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/investigation.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/investigation.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/investigation.md`.
-
-### Understand the current code · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Trace the relevant behavior. Kishu permits direct investigation and reuses findings instead of always starting another agent.
-
-[Read and review](index.html#R-30fb19518382) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/how/SKILL.md)
-
-Source: `upstream/pstack/pstack/skills/how/SKILL.md`. Edit owner: `overrides/pstack/skills/how/SKILL.md`.
+Source: `plugin/lib/pstack/skills/how/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/how/SKILL.md`.
 
 ## Long-running work
 
 ### Continue a task until its condition is met
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
 Kishu limits side fixes to the authorized goal and preserves decision gates. Continued execution requires actual host support; no fictional wakeups.
 
-[Read and review](index.html#R-e4921ce89d3c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/autonomous-run.md)
+[Read and review](index.html#R-e4921ce89d3c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/autonomous-run.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/autonomous-run.md`. Edit owner: `src/patches.json`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/autonomous-run.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autonomous-run.md`.
 
 ### Prepare a queue for the user to land
 
@@ -1194,19 +1094,19 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/autonomous-run.md`. Edit 
 
 Runs an authorized multi-PR queue while reserving merge ownership for the user.
 
-[Read and review](index.html#R-6d463442b329) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/autopilot-stack.md)
+[Read and review](index.html#R-6d463442b329) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/autopilot-stack.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/autopilot-stack.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autopilot-stack.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/autopilot-stack.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autopilot-stack.md`.
 
 ### Run an authorized queue through merge
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Uses PR owners and independent verifiers under an explicit grant. The universal comment/deslop passes were removed, but substantial program machinery remains.
+Run an authorized queue with PR owners, review passes and independent verification.
 
-[Read and review](index.html#R-8a1a8cce26b4) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/autopilot-full.md)
+[Read and review](index.html#R-8a1a8cce26b4) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/autopilot-full.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/autopilot-full.md`. Edit owner: `src/patches.json`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/autopilot-full.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autopilot-full.md`.
 
 ### Stop work without losing its state
 
@@ -1214,61 +1114,31 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/autopilot-full.md`. Edit 
 
 Capture enough state to resume safely and honor the user's stop across active workers.
 
-[Read and review](index.html#R-1e237720ca29) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/pause-safely.md)
+[Read and review](index.html#R-1e237720ca29) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/pause-safely.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/pause-safely.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/pause-safely.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/pause-safely.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/pause-safely.md`.
 
 ### Write an executable multi-PR plan
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Produces a plan before execution. The selected workflow requires ten live lanes and interaction review. Kishu permits an explained Not applicable performance block; relevant performance checks use grounded acceptance criteria without inventing numeric caps.
+Plan dependencies, PR boundaries, unit, live and performance checks and interaction review. Stop for the operator before implementing.
 
-[Read and review](index.html#R-63f9daaa4dee) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/multi-phase-plan.md)
+[Read and review](index.html#R-63f9daaa4dee) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/multi-phase-plan.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`.
-
-### Continue a task until its condition is met · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu limits side fixes to the authorized goal and preserves decision gates. Continued execution requires actual host support; no fictional wakeups.
-
-[Read and review](index.html#R-949bb1587932) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/autonomous-run.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autonomous-run.md`. Edit owner: `src/patches.json`.
-
-### Run an authorized queue through merge · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Uses PR owners and independent verifiers under an explicit grant. The universal comment/deslop passes were removed, but substantial program machinery remains.
-
-[Read and review](index.html#R-4013a8340fae) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/autopilot-full.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/autopilot-full.md`. Edit owner: `src/patches.json`.
-
-### Write an executable multi-PR plan · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Produces a plan before execution. The selected workflow requires ten live lanes and interaction review. Kishu permits an explained Not applicable performance block; relevant performance checks use grounded acceptance criteria without inventing numeric caps.
-
-[Read and review](index.html#R-1856948a395e) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`. Edit owner: `overrides/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`.
 
 ## Models & setup
 
 ### Choose delegated models and effort
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
 Kishu's setup resolves actual host capabilities and saves per-role choices. These choices affect delegates, not the current parent chat's model.
 
-[Read and review](index.html#R-3115bdb0efea) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/setup-pstack/SKILL.md)
+[Read and review](index.html#R-177d93b084f8) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/setup-pstack/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/setup-pstack/SKILL.md`. Edit owner: `overrides/pstack/skills/setup-pstack/SKILL.md`.
+Source: `plugin/lib/pstack/skills/setup-pstack/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/setup-pstack/SKILL.md`.
 
 ### Kishu · adapters / claude code
 
@@ -1276,7 +1146,7 @@ Source: `plugin/lib/pstack/skills/setup-pstack/SKILL.md`. Edit owner: `overrides
 
 Kishu's own entrypoint, setup/update instructions, or host mapping. Host capabilities and explicit user choices constrain inherited workflows. Setup is not run on ordinary tasks.
 
-[Read and review](index.html#R-eb53db63affd) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/claude-code.md)
+[Read and review](index.html#R-dcb590481dfc) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/claude-code.md)
 
 Source: `src/adapters/claude-code.md`. Edit owner: `src/adapters/claude-code.md`.
 
@@ -1286,7 +1156,7 @@ Source: `src/adapters/claude-code.md`. Edit owner: `src/adapters/claude-code.md`
 
 Kishu's own entrypoint, setup/update instructions, or host mapping. Host capabilities and explicit user choices constrain inherited workflows. Setup is not run on ordinary tasks.
 
-[Read and review](index.html#R-7e40ba29389c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/codex.md)
+[Read and review](index.html#R-242dc3d91ee9) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/codex.md)
 
 Source: `src/adapters/codex.md`. Edit owner: `src/adapters/codex.md`.
 
@@ -1296,7 +1166,7 @@ Source: `src/adapters/codex.md`. Edit owner: `src/adapters/codex.md`.
 
 Kishu's own entrypoint, setup/update instructions, or host mapping. Host capabilities and explicit user choices constrain inherited workflows. Setup is not run on ordinary tasks.
 
-[Read and review](index.html#R-1768fc25cb54) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/cursor.md)
+[Read and review](index.html#R-6c2df3c2e9d6) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/cursor.md)
 
 Source: `src/adapters/cursor.md`. Edit owner: `src/adapters/cursor.md`.
 
@@ -1316,7 +1186,7 @@ Source: `src/adapters/generic.md`. Edit owner: `src/adapters/generic.md`.
 
 Kishu's own entrypoint, setup/update instructions, or host mapping. Host capabilities and explicit user choices constrain inherited workflows. Setup is not run on ordinary tasks.
 
-[Read and review](index.html#R-7b35ad7404f2) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/admin-entrypoint.md)
+[Read and review](index.html#R-fd711476f76f) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/admin-entrypoint.md)
 
 Source: `src/admin-entrypoint.md`. Edit owner: `src/admin-entrypoint.md`.
 
@@ -1326,9 +1196,29 @@ Source: `src/admin-entrypoint.md`. Edit owner: `src/admin-entrypoint.md`.
 
 Kishu's own entrypoint, setup/update instructions, or host mapping. Host capabilities and explicit user choices constrain inherited workflows. Setup is not run on ordinary tasks.
 
-[Read and review](index.html#R-826f225845d7) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/entrypoint.md)
+[Read and review](index.html#R-d0ebf6355bdc) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/entrypoint.md)
 
 Source: `src/entrypoint.md`. Edit owner: `src/entrypoint.md`.
+
+### Kishu · guides / hosts
+
+**current · Kishu addition · Command or host-specific**
+
+Kishu's own entrypoint, setup/update instructions, or host mapping. Host capabilities and explicit user choices constrain inherited workflows. Setup is not run on ordinary tasks.
+
+[Read and review](index.html#R-b77475b89bde) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/guides/hosts.md)
+
+Source: `src/guides/hosts.md`. Edit owner: `src/guides/hosts.md`.
+
+### Kishu · guides / models
+
+**current · Kishu addition · Command or host-specific**
+
+Kishu's own entrypoint, setup/update instructions, or host mapping. Host capabilities and explicit user choices constrain inherited workflows. Setup is not run on ordinary tasks.
+
+[Read and review](index.html#R-ca0f868040dd) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/src/guides/models.md)
+
+Source: `src/guides/models.md`. Edit owner: `src/guides/models.md`.
 
 ### Kishu · guides / setup
 
@@ -1354,41 +1244,31 @@ Source: `src/guides/update.md`. Edit owner: `src/guides/update.md`.
 
 **reference · Inherited pstack · Reference only**
 
-Inherited help may describe upstream defaults. Current Kishu setup, model adapters, and router take precedence; treat this as supporting documentation.
+Route questions about installation, workflows and principles. Use the active host adapter for command spelling.
 
-[Read and review](index.html#R-dafd568e3d6e) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-help/SKILL.md)
+[Read and review](index.html#R-a1f4c692c4c3) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-help/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/kishu-help/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-help/SKILL.md`.
+Source: `plugin/lib/pstack/skills/poteto-help/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-help/SKILL.md`.
 
 ### Upstream setup and workflow advice · prompting
 
 **reference · Inherited pstack · Reference only**
 
-Inherited help may describe upstream defaults. Current Kishu setup, model adapters, and router take precedence; treat this as supporting documentation.
+Route questions about installation, workflows and principles. Use the active host adapter for command spelling.
 
-[Read and review](index.html#R-f28cf99b0bc9) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-help/references/prompting.md)
+[Read and review](index.html#R-f28cf99b0bc9) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-help/references/prompting.md)
 
-Source: `plugin/lib/pstack/skills/kishu-help/references/prompting.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-help/references/prompting.md`.
+Source: `plugin/lib/pstack/skills/poteto-help/references/prompting.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-help/references/prompting.md`.
 
 ### Upstream setup and workflow advice · recipes
 
 **reference · Inherited pstack · Reference only**
 
-Inherited help may describe upstream defaults. Current Kishu setup, model adapters, and router take precedence; treat this as supporting documentation.
+Route questions about installation, workflows and principles. Use the active host adapter for command spelling.
 
-[Read and review](index.html#R-257e5e481d0c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-help/references/recipes.md)
+[Read and review](index.html#R-257e5e481d0c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-help/references/recipes.md)
 
-Source: `plugin/lib/pstack/skills/kishu-help/references/recipes.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-help/references/recipes.md`.
-
-### Choose delegated models and effort · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu's setup resolves actual host capabilities and saves per-role choices. These choices affect delegates, not the current parent chat's model.
-
-[Read and review](index.html#R-928b6b220c83) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/setup-pstack/SKILL.md)
-
-Source: `upstream/pstack/pstack/skills/setup-pstack/SKILL.md`. Edit owner: `overrides/pstack/skills/setup-pstack/SKILL.md`.
+Source: `plugin/lib/pstack/skills/poteto-help/references/recipes.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-help/references/recipes.md`.
 
 ## Optional automation
 
@@ -1536,13 +1416,13 @@ Source: `plugin/lib/pstack/skills/principle-explain-the-number/SKILL.md`. Edit o
 
 ### Fix a measured performance problem
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Measure before and after, try simpler interventions first, and stop when the agreed target is met. Kishu relaxes automatic architecture/delegation, not the need for credible measurement.
+Measure the baseline and later results with the benchmark checklist and ground hypotheses in the code.
 
-[Read and review](index.html#R-17464d5fb7a3) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/perf-issue.md)
+[Read and review](index.html#R-17464d5fb7a3) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/perf-issue.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/perf-issue.md`. Edit owner: `src/patches.json`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/perf-issue.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/perf-issue.md`.
 
 ### Iterate toward an agreed metric target
 
@@ -1550,51 +1430,31 @@ Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/perf-issue.md`. Edit owne
 
 Freeze a meaningful measurement, test one hypothesis at a time, and keep only real wins. An attempt floor is part of the chosen contract; the numeric example is not a global default.
 
-[Read and review](index.html#R-a7cf2106e096) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/hillclimb.md)
+[Read and review](index.html#R-a7cf2106e096) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/hillclimb.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/hillclimb.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/hillclimb.md`.
-
-### Fix a measured performance problem · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Measure before and after, try simpler interventions first, and stop when the agreed target is met. Kishu relaxes automatic architecture/delegation, not the need for credible measurement.
-
-[Read and review](index.html#R-0bbd3bf27b09) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/playbooks/perf-issue.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/playbooks/perf-issue.md`. Edit owner: `src/patches.json`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/hillclimb.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/hillclimb.md`.
 
 ## Routing
 
 ### Kishu's routing and precedence
 
-**current · Kishu override · When Kishu mode is active**
+**current · Inherited pstack · When Kishu mode is active**
 
-Select only the workflow needed, preserve scope, use meaningful tests and real proof, and apply host/model preferences. Kishu's router overrides conflicting inherited defaults; it does not rewrite executable validators.
+The original mode selects principles, workflows and delegate roles. The Kishu entrypoint adds host mappings, communication and design guidance.
 
-[Read and review](index.html#R-c8f510a31b50) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/SKILL.md)
+[Read and review](index.html#R-5bf917cedf3b) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/SKILL.md`. Edit owner: `overrides/pstack/skills/poteto-mode/SKILL.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/SKILL.md`.
 
 ### Kishu's routing and precedence · bugbot triage
 
 **current · Inherited pstack · When selected or relevant**
 
-Select only the workflow needed, preserve scope, use meaningful tests and real proof, and apply host/model preferences. Kishu's router overrides conflicting inherited defaults; it does not rewrite executable validators.
+The original mode selects principles, workflows and delegate roles. The Kishu entrypoint adds host mappings, communication and design guidance.
 
-[Read and review](index.html#R-54dfed1fd44a) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/references/bugbot-triage.md)
+[Read and review](index.html#R-54dfed1fd44a) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/references/bugbot-triage.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/references/bugbot-triage.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/references/bugbot-triage.md`.
-
-### Kishu's routing and precedence · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Select only the workflow needed, preserve scope, use meaningful tests and real proof, and apply host/model preferences. Kishu's router overrides conflicting inherited defaults; it does not rewrite executable validators.
-
-[Read and review](index.html#R-6d97c7279f4f) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/poteto-mode/SKILL.md)
-
-Source: `upstream/pstack/pstack/skills/poteto-mode/SKILL.md`. Edit owner: `overrides/pstack/skills/poteto-mode/SKILL.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/references/bugbot-triage.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/references/bugbot-triage.md`.
 
 ## Scope & autonomy
 
@@ -1612,7 +1472,7 @@ Source: `plugin/lib/pstack/skills/make-bot-ui/SKILL.md`. Edit owner: `upstream/p
 
 **current · Inherited pstack · When selected or relevant**
 
-Assemble a task-specific plan with visible evidence for ambitious work. Kishu narrows this route so ordinary generalist tasks do not acquire an engineering program.
+Assemble a plan for large, cross-cutting, unattended or unmatched work.
 
 [Read and review](index.html#R-00aea4ab7722) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/figure-it-out/SKILL.md)
 
@@ -1632,7 +1492,7 @@ Source: `plugin/lib/pstack/skills/principle-experience-first/SKILL.md`. Edit own
 
 **current · Inherited pstack · When selected or relevant**
 
-Keep a reviewable record for long or unattended work. Kishu makes a larger audit trail conditional on benefit rather than requiring it for a small edit.
+Keep a reviewable record for long or unattended work.
 
 [Read and review](index.html#R-1929460e2aa4) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/show-me-your-work/SKILL.md)
 
@@ -1642,7 +1502,7 @@ Source: `plugin/lib/pstack/skills/show-me-your-work/SKILL.md`. Edit owner: `upst
 
 **current · Inherited pstack · When selected or relevant**
 
-Keep a reviewable record for long or unattended work. Kishu makes a larger audit trail conditional on benefit rather than requiring it for a small edit.
+Keep a reviewable record for long or unattended work.
 
 [Read and review](index.html#R-e336b37c173c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/show-me-your-work/references/decision-log-template.tsv)
 
@@ -1652,7 +1512,7 @@ Source: `plugin/lib/pstack/skills/show-me-your-work/references/decision-log-temp
 
 **current · Inherited pstack · When selected or relevant**
 
-Avoid unnecessary questions while preserving product decisions and irreversible-action gates. Kishu's explicit expensive-test decision gate overrides a blanket 'never ask' reading.
+Proceed with reversible work inside the authorized scope and honor the host and operator limits.
 
 [Read and review](index.html#R-8190d4fc2442) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-never-block-on-the-human/SKILL.md)
 
@@ -1686,9 +1546,9 @@ Source: `plugin/lib/pstack/skills/no-prose/SKILL.md`. Edit owner: `upstream/psta
 
 Use a skill-authoring workflow for actual skill changes. This review records feedback without changing any installed instructions.
 
-[Read and review](index.html#R-0758bf0cbfd6) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/authoring-a-skill.md)
+[Read and review](index.html#R-0758bf0cbfd6) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/authoring-a-skill.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md`.
 
 ### Fix recurring agent mistakes
 
@@ -1778,15 +1638,15 @@ Source: `plugin/lib/pstack/skills/create-verification-skill/references/feature-m
 
 Compare rendered results for matching or migration work. This is pstack verification guidance; Impeccable's taste rules are excluded from this review.
 
-[Read and review](index.html#R-f67d837c803a) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/visual-parity.md)
+[Read and review](index.html#R-f67d837c803a) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/visual-parity.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/visual-parity.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/visual-parity.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/visual-parity.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/visual-parity.md`.
 
 ### Create a formal verification workflow
 
 **current · Inherited pstack · When selected or relevant**
 
-Model selected properties and connect the model to implementation. Formal checks have their own assumptions and setup cost; Kishu's cost gate still applies.
+Model selected properties and connect the model to the implementation. Document the assumptions and verification limits.
 
 [Read and review](index.html#R-4342f5a7951f) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/create-formal-verification-skill/SKILL.md)
 
@@ -1834,13 +1694,13 @@ Source: `plugin/lib/pstack/skills/maintain-formal-verification-skill/SKILL.md`. 
 
 ### Protect behavior with tests
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Kishu tests new or changed logic where regression is meaningful, reuses sufficient coverage, and asks before substantial testing costs. Cost alone is not permission to skip.
+Write a failing test for a clear, cheap bug reproduction. When a new test is impractical, use the closest useful check.
 
-[Read and review](index.html#R-2cba54bc7e69) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md)
+[Read and review](index.html#R-902158df0aa7) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/tdd/SKILL.md`. Edit owner: `overrides/pstack/skills/tdd/SKILL.md`.
+Source: `plugin/lib/pstack/skills/tdd/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/tdd/SKILL.md`.
 
 ### Run a controlled evaluation
 
@@ -1848,19 +1708,19 @@ Source: `plugin/lib/pstack/skills/tdd/SKILL.md`. Edit owner: `overrides/pstack/s
 
 Define the task, test setup, comparison, and evidence. Avoid claiming improvement from an insensitive or biased evaluation.
 
-[Read and review](index.html#R-44fa8558d759) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/eval.md)
+[Read and review](index.html#R-44fa8558d759) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/eval.md)
 
-Source: `plugin/lib/pstack/skills/kishu-mode/playbooks/eval.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/eval.md`.
+Source: `plugin/lib/pstack/skills/poteto-mode/playbooks/eval.md`. Edit owner: `upstream/pstack/pstack/skills/poteto-mode/playbooks/eval.md`.
 
 ### Show evidence of the actual result
 
-**current · Kishu override · When selected or relevant**
+**current · Inherited pstack · When selected or relevant**
 
-Kishu asks for the evidence relevant to the change and reuses still-valid evidence. A screenshot proves appearance, not all logic; a passing unit test does not prove appearance.
+Verify the actual artifact and use a reproducible check when possible.
 
-[Read and review](index.html#R-f74fc64644b4) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md)
+[Read and review](index.html#R-e8662b4bae2c) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md)
 
-Source: `plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md`. Edit owner: `overrides/pstack/skills/principle-prove-it-works/SKILL.md`.
+Source: `plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md`. Edit owner: `upstream/pstack/pstack/skills/principle-prove-it-works/SKILL.md`.
 
 ### Test what callers can observe
 
@@ -1892,26 +1752,6 @@ Original before Kishu's replacement or patch. Read the current version beside it
 
 Source: `upstream/pstack/pstack/skills/statechart/references/render.md`. Edit owner: `src/patches.json`.
 
-### Protect behavior with tests · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu tests new or changed logic where regression is meaningful, reuses sufficient coverage, and asks before substantial testing costs. Cost alone is not permission to skip.
-
-[Read and review](index.html#R-117fe2c9fe11) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/tdd/SKILL.md)
-
-Source: `upstream/pstack/pstack/skills/tdd/SKILL.md`. Edit owner: `overrides/pstack/skills/tdd/SKILL.md`.
-
-### Show evidence of the actual result · original upstream
-
-**replaced · Original pstack · Historical comparison**
-
-Original before Kishu's replacement or patch. Read the current version beside it; the original is not an additional active instruction. Kishu asks for the evidence relevant to the change and reuses still-valid evidence. A screenshot proves appearance, not all logic; a passing unit test does not prove appearance.
-
-[Read and review](index.html#R-c4d17ca93020) · [Source on GitHub](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/principle-prove-it-works/SKILL.md)
-
-Source: `upstream/pstack/pstack/skills/principle-prove-it-works/SKILL.md`. Edit owner: `overrides/pstack/skills/principle-prove-it-works/SKILL.md`.
-
 ## Upstream documentation
 
 ### 01 setup
@@ -1930,9 +1770,9 @@ Source: `plugin/lib/pstack/docs/guide/01-setup.md`. Edit owner: `upstream/pstack
 
 Supporting upstream documentation. It can repeat older defaults and is not a new layer of active Kishu rules. Prefer the current router, adapters, and selected workflow when they conflict.
 
-[Read and review](index.html#R-eda167ecb1e5) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/02-kishu-mode.md)
+[Read and review](index.html#R-5d0ae45ce170) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/02-poteto-mode.md)
 
-Source: `plugin/lib/pstack/docs/guide/02-kishu-mode.md`. Edit owner: `upstream/pstack/pstack/docs/guide/02-poteto-mode.md`.
+Source: `plugin/lib/pstack/docs/guide/02-poteto-mode.md`. Edit owner: `upstream/pstack/pstack/docs/guide/02-poteto-mode.md`.
 
 ### 03 understand
 
@@ -1940,7 +1780,7 @@ Source: `plugin/lib/pstack/docs/guide/02-kishu-mode.md`. Edit owner: `upstream/p
 
 Supporting upstream documentation. It can repeat older defaults and is not a new layer of active Kishu rules. Prefer the current router, adapters, and selected workflow when they conflict.
 
-[Read and review](index.html#R-3e4eada44690) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/03-understand.md)
+[Read and review](index.html#R-d4a9c5e43f17) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/03-understand.md)
 
 Source: `plugin/lib/pstack/docs/guide/03-understand.md`. Edit owner: `upstream/pstack/pstack/docs/guide/03-understand.md`.
 
@@ -1990,7 +1830,7 @@ Source: `plugin/lib/pstack/docs/guide/07-overnight.md`. Edit owner: `upstream/ps
 
 Supporting upstream documentation. It can repeat older defaults and is not a new layer of active Kishu rules. Prefer the current router, adapters, and selected workflow when they conflict.
 
-[Read and review](index.html#R-bb384372fe37) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/08-principles.md)
+[Read and review](index.html#R-ca1a34a50e38) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/08-principles.md)
 
 Source: `plugin/lib/pstack/docs/guide/08-principles.md`. Edit owner: `upstream/pstack/pstack/docs/guide/08-principles.md`.
 
@@ -2000,7 +1840,7 @@ Source: `plugin/lib/pstack/docs/guide/08-principles.md`. Edit owner: `upstream/p
 
 Supporting upstream documentation. It can repeat older defaults and is not a new layer of active Kishu rules. Prefer the current router, adapters, and selected workflow when they conflict.
 
-[Read and review](index.html#R-daf78b97feef) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/09-make-it-yours.md)
+[Read and review](index.html#R-5ca9d7c9df24) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/09-make-it-yours.md)
 
 Source: `plugin/lib/pstack/docs/guide/09-make-it-yours.md`. Edit owner: `upstream/pstack/pstack/docs/guide/09-make-it-yours.md`.
 
@@ -2030,7 +1870,7 @@ Source: `plugin/lib/pstack/README.md`. Edit owner: `upstream/pstack/pstack/READM
 
 Supporting upstream documentation. It can repeat older defaults and is not a new layer of active Kishu rules. Prefer the current router, adapters, and selected workflow when they conflict.
 
-[Read and review](index.html#R-35fbc7daf99b) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/README.md)
+[Read and review](index.html#R-15241c02417a) · [Source on GitHub](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/docs/guide/README.md)
 
 Source: `plugin/lib/pstack/docs/guide/README.md`. Edit owner: `upstream/pstack/pstack/docs/guide/README.md`.
 

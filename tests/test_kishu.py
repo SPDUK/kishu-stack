@@ -43,11 +43,20 @@ class BuildAndUpdateTests(unittest.TestCase):
                         dest = base / override.relative_to(self.root / "overrides/pstack")
                         dest.parent.mkdir(parents=True, exist_ok=True)
                         dest.write_text("Upstream original content.\n", encoding="utf-8")
-                (base / "skills/poteto-mode/SKILL.md").write_text(
-                    "---\nname: poteto-mode\n---\n## Playbooks\n- **Feature.** New behavior.\n", encoding="utf-8")
+                mode = base / "skills/poteto-mode"
+                (mode / "playbooks").mkdir()
+                (mode / "playbooks/feature.md").write_text("Feature steps.\n", encoding="utf-8")
+                (mode / "worker.md").write_text("Worker rules.\n", encoding="utf-8")
+                (base / "agents").mkdir()
+                (base / "agents/poteto-agent.md").write_text(
+                    "---\nname: poteto-agent\ndescription: Delegate.\nmodel: cursor-only\n---\nWorker.\n", encoding="utf-8")
+                (base / "docs/harness").mkdir(parents=True)
+                (base / "docs/harness/claude-code.md").write_text("Adapter.\n", encoding="utf-8")
+                (mode / "SKILL.md").write_text(
+                    "---\nname: poteto-mode\ndescription: Workflow.\n---\n## Playbooks\n- **Feature.** New behavior.\n", encoding="utf-8")
                 fallback = base / "skills/figure-it-out/SKILL.md"
                 fallback.parent.mkdir(parents=True)
-                fallback.write_text("Fixture fallback guide.\n", encoding="utf-8")
+                fallback.write_text("---\nname: figure-it-out\ndescription: Fallback.\n---\nFixture fallback guide.\n", encoding="utf-8")
             else:
                 (base / "SKILL.md").write_text(f"---\nname: {name}\n---\nSource skill.\n", encoding="utf-8")
             license_path = remote / ("pstack/LICENSE" if name == "pstack" else "LICENSE")
@@ -82,10 +91,29 @@ class BuildAndUpdateTests(unittest.TestCase):
         kishu.build(self.root, self.lock)
         self.assertEqual(before, kishu.tree_hashes(self.root / "plugin"))
         public = list((self.root / "plugin/skills").rglob("SKILL.md"))
-        self.assertEqual({p.parent.name for p in public}, {"kishu", "kishu-mode"})
-        router = kishu.read_text(self.root / "plugin/lib/pstack/skills/kishu-mode/SKILL.md")
-        self.assertIn("[Feature](playbooks/feature.md)", router)
+        self.assertEqual({p.parent.name for p in public}, {"kishu", "kishu-mode", "poteto-mode", "figure-it-out"})
+        router = kishu.read_text(self.root / "plugin/guides/catalog.md")
+        self.assertIn("[Feature](../lib/pstack/skills/poteto-mode/playbooks/feature.md)", router)
         kishu.build(self.root, self.lock, check_only=True)
+
+    def test_new_direct_skill_survives_update_and_missing_wrapper_fails(self):
+        self.remote_change("pstack", "skills/example/SKILL.md",
+                           "---\nname: example\ndescription: A new route.\n---\nUse it.\n")
+        kishu.update(self.root, self.lock)
+        plugin = self.root / "plugin"
+        wrapper = plugin / "skills/example/SKILL.md"
+        self.assertIn("../../lib/pstack/skills/example/SKILL.md", kishu.read_text(wrapper))
+        self.assertNotIn("cursor-only", kishu.read_text(plugin / "agents/poteto-agent.md"))
+        wrapper.unlink()
+        with self.assertRaisesRegex(kishu.KishuError, "catalog"):
+            kishu.validate(plugin)
+
+    def test_parity_blocks_a_local_workflow_rewrite(self):
+        kishu.write_json(self.root / "src/patches.json", [
+            {"source": "pstack", "path": "skills/poteto-mode/playbooks/feature.md",
+             "old": "Feature steps.", "new": "Skip the hard checks."}])
+        with self.assertRaisesRegex(kishu.KishuError, "parity"):
+            kishu.build(self.root, self.lock)
 
     def test_compatible_update_delivers_new_upstream_content(self):
         kishu.build(self.root, self.lock)
@@ -99,7 +127,7 @@ class BuildAndUpdateTests(unittest.TestCase):
     def test_conflicting_update_preserves_lock_build_and_checked_out_revision(self):
         kishu.build(self.root, self.lock)
         before = kishu.tree_hashes(self.root / "plugin")
-        self.remote_change("pstack", "skills/tdd/SKILL.md", "Changed upstream testing policy.\n")
+        self.remote_change("pstack", "skills/statechart/scripts/package.json", "Changed package.\n")
         with self.assertRaisesRegex(kishu.KishuError, "overlap"):
             kishu.update(self.root, self.lock)
         self.assertEqual(kishu.locked_sources(self.root), self.lock)
@@ -117,8 +145,8 @@ class BuildAndUpdateTests(unittest.TestCase):
         kishu.ensure_repositories(self.root, self.lock)
         kishu.accept_overrides(self.root, self.lock, "Keep the Kishu plan checker")
         kishu.update(self.root, self.lock)
-        packaged = self.root / "plugin/lib/pstack" / kishu.rebrand(checker_path)
-        self.assertEqual(kishu.read_text(packaged), kishu.rebrand(kishu.read_text(self.root / "overrides/pstack" / checker_path)))
+        packaged = self.root / "plugin/lib/pstack" / checker_path
+        self.assertEqual(kishu.read_text(packaged), kishu.read_text(self.root / "overrides/pstack" / checker_path))
         self.remote_change("pstack", checker_path, "New upstream checker.\n")
         with self.assertRaisesRegex(kishu.KishuError, "overlap"):
             kishu.update(self.root, self.lock)
@@ -160,7 +188,7 @@ class BuildAndUpdateTests(unittest.TestCase):
     def test_patch_ambiguity_fails_before_publishing(self):
         kishu.build(self.root, self.lock)
         before = kishu.tree_hashes(self.root / "plugin")
-        kishu.write_json(self.root / "src/patches.json", [{"source": "pstack", "path": "skills/how/SKILL.md",
+        kishu.write_json(self.root / "src/patches.json", [{"source": "pstack", "path": "skills/figure-it-out/SKILL.md",
                          "old": "No such upstream anchor", "new": "Replacement"}])
         with self.assertRaisesRegex(kishu.KishuError, "Patch needs review"):
             kishu.build(self.root, self.lock)
@@ -172,7 +200,7 @@ class BuildAndUpdateTests(unittest.TestCase):
         kishu.standalone(self.root, target)
         before = kishu.tree_hashes(target)
         self.assertEqual(list(target.rglob("SKILL.md")), [target / "SKILL.md"])
-        self.assertTrue((target / "references/pstack/skills/kishu-mode/GUIDE.md").exists())
+        self.assertTrue((target / "references/pstack/skills/poteto-mode/GUIDE.md").exists())
         self.assertTrue((target / "references/impeccable/GUIDE.md").exists())
         for name in ("modern-screenshot", "platform-design-skills"):
             self.assertEqual(
@@ -184,6 +212,9 @@ class BuildAndUpdateTests(unittest.TestCase):
         adapter = kishu.read_text(target / "adapters/codex.md")
         self.assertIn("references/impeccable/scripts/impeccable.cmd", adapter)
         self.assertNotIn("`lib/", adapter)
+        host_guide = kishu.read_text(target / "guides/hosts.md")
+        self.assertIn("references/pstack/skills/<name>/GUIDE.md", host_guide)
+        self.assertIn("references/pstack/skills/poteto-mode/GUIDE.md", kishu.read_text(target / "SKILL.md"))
         kishu.standalone(self.root, target)
         self.assertEqual(before, kishu.tree_hashes(target))
 
@@ -259,7 +290,7 @@ class RealPackageTests(unittest.TestCase):
                 self.assertIsNone(bundle.testzip())
                 self.assertEqual(bundle.namelist(), sorted(bundle.namelist()))
                 for path in ("lib/impeccable/scripts/impeccable",
-                             "lib/pstack/skills/kishu-mode/scripts/watch-pr/watch-pr",
+                             "lib/pstack/skills/poteto-mode/scripts/watch-pr/watch-pr",
                              "lib/pstack/skills/statechart/scripts/statechart"):
                     entry = bundle.getinfo("kishu/" + path)
                     self.assertEqual(entry.create_system, 3)
@@ -292,14 +323,55 @@ class RealPackageTests(unittest.TestCase):
             self.assertEqual(result.stdout.strip(), "context reached")
             self.assertEqual(result.stderr, "")
 
+    def test_kishu_mode_hands_task_selection_to_the_bundled_router(self):
+        plugin = PROJECT / "plugin"
+        entry = kishu.read_text(plugin / "skills/kishu-mode/SKILL.md")
+        self.assertIn("](../../lib/pstack/skills/poteto-mode/SKILL.md)", entry)
+        self.assertNotRegex(entry, r"playbooks/[a-z][a-z-]*\.md|\.\./[a-z-]+/SKILL\.md")
+        self.assertIn("follow pstack", entry.lower())
+
     def test_generated_routes_cover_upstream_playbooks(self):
         original = kishu.read_text(PROJECT / "upstream/pstack/pstack/skills/poteto-mode/SKILL.md")
-        runtime = PROJECT / "plugin/lib/pstack/skills/kishu-mode"
+        runtime = PROJECT / "plugin/lib/pstack/skills/poteto-mode"
         catalog = kishu.playbook_catalog(original, runtime)
-        self.assertIn(kishu.rebrand(catalog), kishu.read_text(runtime / "SKILL.md"))
+        self.assertEqual(original, kishu.read_text(runtime / "SKILL.md"))
+        self.assertIn(catalog.replace("](playbooks/", "](../lib/pstack/skills/poteto-mode/playbooks/"),
+                      kishu.read_text(PROJECT / "plugin/guides/catalog.md"))
         for playbook in (runtime / "playbooks").glob("*.md"):
             self.assertIn(f"](playbooks/{playbook.name})", catalog)
         kishu.validate(PROJECT / "plugin")
+
+    def test_native_entries_keep_the_original_metadata_and_explicit_invocation_policy(self):
+        plugin = PROJECT / "plugin"
+        upstream = PROJECT / "upstream/pstack/pstack"
+        sources = sorted((upstream / "skills").glob("*/SKILL.md"))
+        self.assertEqual({p.parent.name for p in sources} | {"kishu-mode", "kishu"},
+                         {p.parent.name for p in (plugin / "skills").glob("*/SKILL.md")})
+        for path in sources:
+            with self.subTest(skill=path.parent.name):
+                folder = plugin / "skills" / path.parent.name
+                wrapper = kishu.read_text(folder / "SKILL.md")
+                header = kishu.skill_header(path)
+                self.assertTrue(wrapper.startswith(f"---\n{header}\n---\n"))
+                self.assertLess(wrapper.index("guides/hosts.md"), wrapper.index("lib/pstack/skills/"))
+                if "disable-model-invocation: true" in header.splitlines():
+                    self.assertIn("allow_implicit_invocation: false", kishu.read_text(folder / "agents/openai.yaml"))
+        for role in (upstream / "agents").glob("*.md"):
+            public = kishu.read_text(plugin / "agents" / role.name)
+            self.assertIn(kishu.strip_frontmatter(kishu.read_text(role)), public)
+            self.assertNotRegex(public, r"(?m)^(?:model|is_background):")
+        self.assertFalse((plugin / "skills/setup-benny").exists())
+
+    def test_unlisted_playbook_fails_instead_of_silently_disappearing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp)
+            mode = library / "skills/poteto-mode"
+            (mode / "playbooks").mkdir(parents=True)
+            (mode / "SKILL.md").write_text("## Playbooks\nFeature.\n", encoding="utf-8")
+            for name in ("feature", "new-route"):
+                (mode / "playbooks" / (name + ".md")).write_text(name, encoding="utf-8")
+            with self.assertRaisesRegex(kishu.KishuError, "every upstream playbook"):
+                kishu.catalog(library)
 
     def test_notice_and_portable_line_endings_survive_distribution(self):
         source_notice = PROJECT / "upstream/impeccable/NOTICE.md"

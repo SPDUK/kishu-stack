@@ -3,11 +3,11 @@ licenses are preserved in the generated plugin. Exact revisions are recorded
 in upstreams.lock.json.
 
 - pstack, by Lauren Tan. MIT. https://github.com/cursor/plugins/tree/main/pstack
-  Bundled under lib/pstack. Kishu changes the router, selected workflows,
-  communication, testing, evidence, and host mappings. Original source stays
-  available in the upstream checkout; modifications live in overrides/ and
-  src/patches.json. Operational Poteto identifiers are renamed to Kishu;
-  original external URLs and attribution are preserved.
+  Bundled under lib/pstack. Kishu preserves the skill names, workflow text,
+  playbooks and original agent briefs. The public entries add host mappings.
+  Native agent descriptors omit Cursor-specific model and background fields.
+  Tool dependency pins, statechart compatibility changes and an optional
+  legacy plan checker live in overrides/ and src/patches.json.
 - Impeccable, by Paul Bakaus. Apache-2.0.
   https://github.com/pbakaus/impeccable
   Bundled under lib/impeccable, including its license and any upstream notices.

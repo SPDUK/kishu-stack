@@ -1,9 +1,9 @@
-# Cursor adapter
+# Cursor
 
-Use Cursor's current tools and the user-configured model-role choices. Check model availability before delegation and inherit the current model when there is no applicable choice. Never fabricate a model ID or silently substitute a same-family panel for a requested cross-family review.
+Use the plugin's registered skill names, including `/kishu-mode`, `/poteto-mode`, `/poteto-help` and `/setup-pstack`. Resolve the bundled skill tree and worker paths in this installation. Avoid a second copy from a separately installed plugin.
 
-Pstack's specialist agent names describe roles. Read the corresponding file in `lib/pstack/agents/` when the host has no registered agent type, then give that brief to an available general agent. Delegate only when the Kishu router selects a task that benefits from it.
+Use Cursor's native Task, AskQuestion, todo list, agent roles, worktrees, and supported cloud or loop tools as the workflow specifies. Pass the absolute worker and mode paths. Use the registered `poteto-agent` and `comment-sicko` roles. If a role is unavailable, provide its file in `lib/pstack/agents/` to a general agent. Set background and model fields on the call when supported. Use a fresh agent per the mode rules.
 
-The cursor-team-kit plugin is optional. Use the host's existing UI/CLI control, review, and skill-authoring facilities when a guide names an unavailable external skill. A missing optional helper does not stop unrelated work. Use only the active workspace's transcript context.
+Use the upstream defaults and `~/.cursor/rules/pstack-models.mdc` for native model setup, subject to explicit and portable preferences. Confirm slugs before passing them. Honor inheritance and the upstream fallback order. Report missing model diversity. Use only authorized workspace transcripts and installed integrations. Map unavailable team-kit commands to equivalent local tools. Keep optional automations dormant until explicitly requested.
 
-Resolve all bundled paths from the plugin root, while keeping command cwd at the user's project. The public entrypoint is `/kishu-mode`. Optional always-on activation is one small Cursor rule pointing at that entrypoint, not a second copy of its instructions.
+For optional always-on use, point one Cursor rule at Kishu mode.

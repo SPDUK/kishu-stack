@@ -21,7 +21,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARIES = {"pstack": "pstack", "impeccable": "impeccable", "i-have-adhd": "communication"}
-VERSION = "0.1.8"
+VERSION = "0.1.10"
 MARKER = ".kishu-generated.json"
 
 
@@ -169,15 +169,6 @@ def check_overrides(root: Path, lock: dict):
             raise KishuError(f"Patch needs review: {patch['source']}/{patch['path']}")
 
 
-def rebrand(text: str) -> str:
-    def convert(part):
-        return (part.replace("poteto-mode", "kishu-mode").replace("poteto-agent", "kishu-agent")
-                .replace("poteto-help", "kishu-help").replace("Poteto mode", "Kishu mode")
-                .replace("poteto's", "Kishu's"))
-    parts = re.split(r"(https?://[^\s<>\]\)]+)", text)
-    return "".join(part if index % 2 else convert(part) for index, part in enumerate(parts))
-
-
 def playbook_catalog(router: str, directory: Path) -> str:
     section = router.partition("## Playbooks\n")[2].split("\n## ", 1)[0].strip()
     rows = re.findall(r"^- \*\*([^*]+)\.\*\* (.+)$", section, re.MULTILINE)
@@ -193,8 +184,6 @@ def playbook_catalog(router: str, directory: Path) -> str:
         filename = explicit.group(1) if explicit else re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-") + ".md"
         if not (directory / "playbooks" / filename).is_file():
             raise KishuError(f"Router references missing playbook: {filename}")
-        if title == "Opening a PR":
-            description = "Prepare and open a PR when the task or agreed project workflow calls for one."
         description = re.sub(r" File: `playbooks/[^`]+`\.", "", description)
         result.append(f"- **[{title}](playbooks/{filename}).** {description}".rstrip())
     return "\n".join(result)
@@ -251,6 +240,96 @@ def normalize_text_files(directory: Path):
         path.write_bytes(text.replace(b"\n", b"\r\n") if batch else text)
 
 
+def skill_header(path: Path) -> str:
+    match = re.match(r"\A---\n(.*?)\n---\n", read_text(path), re.DOTALL)
+    name = path.parent.name if path.name == "SKILL.md" else path.stem
+    if not match or not re.fullmatch("[a-z0-9-]+", name) or len(name) > 64:
+        raise KishuError(f"Invalid pstack entry: {path}")
+    header = match[1]
+    if f"name: {name}" not in header.splitlines() or not re.search(r"^description: .+", header, re.M):
+        raise KishuError(f"Review pstack name and description: {path}")
+    return header
+
+
+def check_parity(source: Path, bundled: Path):
+    # Workflow Markdown is upstream-owned. Permit only the tool version in the render guide.
+    for path in source.rglob("*.md"):
+        relative = path.relative_to(source)
+        expected = read_text(path)
+        if relative.as_posix() == "skills/statechart/references/render.md":
+            version = read_json(bundled / "skills/statechart/scripts/package.json")["devDependencies"]["pele"]
+            expected = re.sub(r"pele@\d+\.\d+\.\d+", "pele@" + version, expected)
+        dest = bundled / relative
+        if not dest.is_file() or expected != read_text(dest):
+            raise KishuError(f"pstack parity failure: {relative}")
+
+
+def public_skill(path: Path) -> str:
+    name = path.parent.name
+    return (f"---\n{skill_header(path)}\n---\n\n"
+            "Apply [host instructions](../../guides/hosts.md) first. "
+            f"Read and follow the full [{name} workflow](../../lib/pstack/skills/{name}/SKILL.md) "
+            "with the user's arguments. Resolve its resources relative to that file.\n")
+
+
+def public_agent(path: Path) -> str:
+    # Cursor's hard-coded model slug is invalid on Claude. The parent selects a supported model.
+    header = re.sub(r"^(?:model|is_background): .+\n?", "", skill_header(path), flags=re.M).rstrip()
+    return (f"---\n{header}\n---\n\n"
+            "Read the worker file from the kickoff first. Use the parent's absolute paths and "
+            "host adapter for tools and model choices. Stay within the user's scope and permissions.\n\n"
+            + strip_frontmatter(read_text(path)))
+
+
+def catalog(library: Path) -> str:
+    mode = library / "skills/poteto-mode"
+    routes = playbook_catalog(read_text(mode / "SKILL.md"), mode)
+    linked = re.findall(r"\]\(playbooks/([^)]+)\)", routes)
+    if sorted(linked) != sorted(p.name for p in (mode / "playbooks").glob("*.md")):
+        raise KishuError("Playbook catalog must cover every upstream playbook exactly once.")
+    routes = routes.replace("](playbooks/", "](../lib/pstack/skills/poteto-mode/playbooks/")
+    rows = [f"- [{p.parent.name}](../lib/pstack/skills/{p.parent.name}/SKILL.md)"
+            for p in sorted((library / "skills").glob("*/SKILL.md"))]
+    agents = [f"- [{p.stem}](../lib/pstack/agents/{p.name})" for p in sorted((library / "agents").glob("*.md"))]
+    return "\n".join(["# Kishu catalog", "",
+        "Use [host instructions](hosts.md) first. Invoke a skill by name or give Kishu mode a playbook title and task.",
+        "", "## Playbooks", "", routes, "", "## Skills", "", *rows, "", "## Delegate roles", "", *agents, ""])
+
+
+def expose_pstack(target: Path):
+    library = target / "lib/pstack"
+    for path in (library / "skills").glob("*/SKILL.md"):
+        name = path.parent.name
+        folder = target / "skills" / name
+        if folder.exists():
+            raise KishuError(f"Public skill name collision: {name}")
+        folder.mkdir()
+        (folder / "SKILL.md").write_text(public_skill(path), encoding="utf-8")
+        if "disable-model-invocation: true" in skill_header(path).splitlines():
+            (folder / "agents").mkdir()
+            (folder / "agents/openai.yaml").write_text("policy:\n  allow_implicit_invocation: false\n", encoding="utf-8")
+    (target / "agents").mkdir()
+    for path in (library / "agents").glob("*.md"):
+        (target / "agents" / path.name).write_text(public_agent(path), encoding="utf-8")
+    (target / "guides/catalog.md").write_text(catalog(library), encoding="utf-8")
+
+
+def validate_catalog(target: Path, public: list[Path]):
+    library = target / "lib/pstack"
+    upstream = {p.parent.name: p for p in (library / "skills").glob("*/SKILL.md")}
+    required = {"kishu", "kishu-mode"} | set(upstream)
+    if {p.relative_to(target / "skills").as_posix() for p in public} != {f"{n}/SKILL.md" for n in required}:
+        raise KishuError("Public skill catalog must include Kishu and every pstack skill exactly once.")
+    for name, path in upstream.items():
+        if read_text(target / "skills" / name / "SKILL.md") != public_skill(path):
+            raise KishuError(f"Incorrect public skill route: {name}")
+    agents = {p.name: public_agent(p) for p in (library / "agents").glob("*.md")}
+    if agents != {p.name: read_text(p) for p in (target / "agents").glob("*.md")}:
+        raise KishuError("Agent catalog differs from upstream roles.")
+    if read_text(target / "guides/catalog.md") != catalog(library):
+        raise KishuError("Stale pstack catalog.")
+
+
 def build_into(root: Path, lock: dict, target: Path):
     verify_repositories(root, lock)
     check_overrides(root, lock)
@@ -278,20 +357,11 @@ def build_into(root: Path, lock: dict, target: Path):
         if text.count(patch["old"]) != 1:
             raise KishuError(f"Patch does not apply exactly once: {patch['path']}")
         path.write_text(text.replace(patch["old"], patch["new"]), encoding="utf-8")
-    router = target / "lib/pstack/skills/poteto-mode/SKILL.md"
-    original = read_text(source_file(root, "pstack", lock["sources"]["pstack"], "skills/poteto-mode/SKILL.md"))
-    communication = strip_frontmatter(read_text(target / "lib/communication/SKILL.md"))
-    communication = re.sub(r"^# Communication\n+", "", communication)
-    rendered = read_text(router).replace("{{COMMUNICATION}}", communication.rstrip())
-    rendered = rendered.replace("{{PLAYBOOKS}}", playbook_catalog(original, router.parent))
-    router.write_text(rendered, encoding="utf-8")
-    for path in (target / "lib/pstack").rglob("*"):
-        if path.is_file() and path.suffix in {".md", ".json", ".mjs", ".txt", ".ts", ".lock"}:
-            path.write_text(rebrand(read_text(path)), encoding="utf-8")
-    for path in sorted((target / "lib/pstack").rglob("*"), key=lambda p: len(p.parts), reverse=True):
-        renamed = rebrand(path.name)
-        if renamed != path.name:
-            rename_path(path, path.with_name(renamed))
+    check_parity(root / "upstream/pstack" / lock["sources"]["pstack"]["subdir"], target / "lib/pstack")
+    readme = target / "lib/pstack/README.md"
+    if readme.is_file():
+        # Strip single trailing spaces in the vendored README, retaining Markdown hard breaks.
+        readme.write_text(re.sub(r"(?m)(?<=\S) $", "", read_text(readme)), encoding="utf-8")
     entry = target / "skills/kishu-mode/SKILL.md"
     entry.parent.mkdir(parents=True)
     entry.write_text(read_text(root / "src/entrypoint.md"), encoding="utf-8")
@@ -301,6 +371,7 @@ def build_into(root: Path, lock: dict, target: Path):
     shutil.copytree(root / "src/adapters", target / "adapters")
     shutil.copytree(root / "src/guides", target / "guides")
     shutil.copytree(root / "src/scripts", target / "scripts", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    expose_pstack(target)
     metadata = {"name": "kishu", "version": VERSION,
                 "description": "Kishu mode: thoughtful work routing, a design taste engine, focused communication, meaningful tests, and useful proof.",
                 "author": {"name": "Kishu contributors"}, "license": "MIT AND Apache-2.0"}
@@ -309,7 +380,7 @@ def build_into(root: Path, lock: dict, target: Path):
                "interface": {"displayName": "Kishu", "shortDescription": "A no-fuss generalist stack for your agent",
                              "capabilities": ["Instructions"], "defaultPrompt": ["Use kishu-mode for this task."]}})
     write_json(target / ".claude-plugin/plugin.json", {**metadata, "skills": "./skills/"})
-    write_json(target / ".cursor-plugin/plugin.json", {**metadata, "displayName": "Kishu", "skills": "./skills/"})
+    write_json(target / ".cursor-plugin/plugin.json", {**metadata, "displayName": "Kishu", "skills": "./skills/", "agents": "./agents/"})
     ui = target / "skills/kishu-mode/agents/openai.yaml"
     ui.parent.mkdir(parents=True)
     ui.write_text('interface:\n  display_name: "Kishu mode"\n  short_description: "Generalist routing with useful tests and proof"\n  default_prompt: "Use $kishu:kishu-mode to complete this task."\npolicy:\n  allow_implicit_invocation: true\n', encoding="utf-8")
@@ -339,8 +410,6 @@ def guide_resources(target: Path):
 def validate_references(target: Path, paths):
     for path in paths:
         text = read_text(path)
-        if "{{COMMUNICATION}}" in text or "{{PLAYBOOKS}}" in text:
-            raise KishuError(f"Unrendered template: {path}")
         if path.suffix == ".html":
             parser = AssetReferences()
             parser.feed(text)
@@ -360,13 +429,16 @@ def validate_references(target: Path, paths):
 
 def validate(target: Path):
     public = list((target / "skills").rglob("SKILL.md"))
-    if len(public) != 2 or {p.parent.name for p in public} != {"kishu", "kishu-mode"}:
-        raise KishuError("The plugin must expose kishu-mode and the kishu setup/update dispatcher.")
+    validate_catalog(target, public)
     for kind in ("", ".codex-plugin/", ".claude-plugin/", ".cursor-plugin/"):
         manifest = read_json(target / kind / "plugin.json")
         if manifest["name"] != "kishu" or manifest["version"] != VERSION:
             raise KishuError(f"Inconsistent manifest: {kind}")
-    required = [*public, target / "lib/pstack/skills/kishu-mode/SKILL.md",
+        if kind and manifest.get("skills") != "./skills/":
+            raise KishuError(f"Missing skills directory: {kind}")
+        if kind == ".cursor-plugin/" and manifest.get("agents") != "./agents/":
+            raise KishuError("Missing Cursor agents directory.")
+    required = [*public, target / "lib/pstack/skills/poteto-mode/SKILL.md",
                 target / "lib/impeccable/SKILL.md", target / "lib/communication/SKILL.md"]
     required.extend((target / "adapters").glob("*.md"))
     required.extend(guide_resources(target))
@@ -377,9 +449,6 @@ def validate(target: Path):
     for name in ("modern-screenshot", "platform-design-skills"):
         if not (target / "lib/impeccable/third-party-licenses" / f"{name}-LICENSE.txt").is_file():
             raise KishuError(f"Missing inherited dependency license: {name}")
-    for path in (target / "lib/pstack/skills").glob("*/SKILL.md"):
-        if "poteto-mode" in re.sub(r"https?://\S+", "", read_text(path)):
-            raise KishuError(f"Unrenamed active reference: {path}")
 
 
 def rename_path(source: Path, destination: Path):
@@ -431,7 +500,7 @@ def build(root: Path, lock: dict, *, check_only=False):
                 raise KishuError("Generated plugin is stale; run build")
         else:
             publish(staged, target)
-    print(f"{'Checked' if check_only else 'Built'} Kishu {VERSION}: mode + setup/update dispatcher, three pinned sources.")
+    print(f"{'Checked' if check_only else 'Built'} Kishu {VERSION}: complete pstack catalog, three pinned sources.")
 
 
 def update(root: Path, lock: dict):
@@ -479,6 +548,8 @@ def standalone(root: Path, destination: Path):
         for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "upstreams.lock.json"):
             shutil.copyfile(source / name, target / name)
         internal = set(p.resolve() for p in (target / "references").rglob("SKILL.md"))
+        entry = read_text(source / "skills/kishu-mode/SKILL.md").replace("../../", "")
+        (target / "SKILL.md").write_text(entry, encoding="utf-8")
         for path in target.rglob("*.md"):
             text = read_text(path)
             def rewrite_link(match):
@@ -501,7 +572,8 @@ def standalone(root: Path, destination: Path):
                 file = value.split("#", 1)[0]
                 resolved = (path.parent / file).resolve()
                 from_root = (target / "references" / file.removeprefix("lib/")).resolve()
-                if resolved in internal or from_root in internal:
+                if (resolved in internal or from_root in internal or file.endswith("/skills/<name>/SKILL.md")
+                        or (path == target / "SKILL.md" and (target / "references/pstack/skills/poteto-mode" / file).resolve() in internal)):
                     value = value.replace("SKILL.md", "GUIDE.md")
                 if value.startswith(("lib/pstack/", "lib/impeccable/", "lib/communication/")):
                     value = "references/" + value.removeprefix("lib/")
@@ -510,14 +582,10 @@ def standalone(root: Path, destination: Path):
             path.write_text(text, encoding="utf-8")
         for path in internal:
             rename_path(path, path.with_name("GUIDE.md"))
-        text = read_text(source / "skills/kishu-mode/SKILL.md")
-        text = text.replace("../../lib/pstack/skills/kishu-mode/SKILL.md", "references/pstack/skills/kishu-mode/GUIDE.md")
-        text = text.replace("../../guides/", "guides/")
-        (target / "SKILL.md").write_text(text, encoding="utf-8")
         if list(target.rglob("SKILL.md")) != [target / "SKILL.md"]:
             raise KishuError("Standalone export exposes more than one skill.")
         normalize_text_files(target)
-        validate_references(target, (target / "SKILL.md", target / "references/pstack/skills/kishu-mode/GUIDE.md",
+        validate_references(target, (target / "SKILL.md", target / "references/pstack/skills/poteto-mode/GUIDE.md",
                                      target / "references/impeccable/GUIDE.md", *guide_resources(target)))
         write_manifest(target, locked_sources(root))
         publish(target, destination)

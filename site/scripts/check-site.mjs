@@ -14,6 +14,22 @@ async function collect(directory) {
 await collect(root);
 const failures = [];
 const checked = new Set();
+const manifest = JSON.parse(await readFile(new URL("../../plugin/plugin.json", import.meta.url), "utf8"));
+const tag = "v" + manifest.version;
+const clone = `git clone --branch ${tag} --single-branch ${site.repository}.git`;
+const home = documents.get(resolve(root, "index.html"));
+const guide = await readFile(resolve(root, "index.md"), "utf8");
+const readme = await readFile(new URL("../../README.md", import.meta.url), "utf8");
+if (!readme.includes(clone) || !readme.includes(`(${site.repository}/releases/tag/${tag})`)) {
+  failures.push(`README.md: the installer and release link must match ${tag}`);
+}
+if (!home.includes(`href="${site.repository}/releases/tag/${tag}">${tag} release</a>`) ||
+    !home.includes(clone) || !home.includes(`credits describe the ${tag} release`)) {
+  failures.push(`index.html: the installer and credits must match ${tag}`);
+}
+if (!guide.includes(clone) || !guide.includes(`install the ${tag} release`)) {
+  failures.push(`index.md: the installer must match ${tag}`);
+}
 for (const [path, text] of documents) {
   const label = relative(root, path);
   const html = path.endsWith(".html");

@@ -23,7 +23,7 @@ export const questions = [
   },
   {
     question: "Can I ask for a plan before Kishu writes code?",
-    answer: "Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The bundled checker validates the plan’s structure. Live checks use your configured worker model. Implementation waits for your go-ahead.",
+    answer: "Yes. Try “Plan the dashboard migration across three pull requests.” Kishu writes a Markdown checklist with each PR’s scope, dependencies, and verification steps. The plan specifies unit tests, live scenarios, and performance checks. Implementation waits for your go-ahead.",
   },
   {
     question: "How can Kishu save tokens?",

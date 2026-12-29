@@ -24,7 +24,7 @@
 
 Describe the result you want. **Kishu mode** helps your agent choose an approach, bring in the right guidance, and carry the work through to a result you can inspect.
 
-- **Less work managing the work.** One entrypoint routes the task. Small requests stay direct; deeper investigation and delegation come in when they help.
+- **Less work managing the work.** Start in Kishu mode or pick a specific workflow from the [catalog](plugin/guides/catalog.md).
 - **Design gets real attention.** Kishu's design taste engine guides composition, interaction and polish while respecting your brief and existing identity.
 - **Clear progress, less mental overhead.** ADHD-aware communication puts the outcome first, keeps decisions easy to find, and leaves room for detail when you need it.
 - **Useful proof of the result.** Relevant tests, rendered interfaces and actual checks support the work. Gaps are stated plainly.
@@ -36,10 +36,10 @@ Kishu is a resourceful generalist. Your instructions, project requirements and h
 
 Python 3.11+ is needed for the maintenance/install script. Git is needed to fetch or update upstreams. The generated `plugin/` is self-contained; installing it does not require the upstream checkouts.
 
-These commands install [Kishu v0.1.8](https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.8).
+These commands install [Kishu v0.1.10](https://github.com/SPDUK/kishu-stack/releases/tag/v0.1.10) with the full workflow catalog. If you already have this checkout, run the install command for your host in the repository root.
 
 ```sh
-git clone --branch v0.1.8 --single-branch https://github.com/SPDUK/kishu-stack.git
+git clone --branch v0.1.10 --single-branch https://github.com/SPDUK/kishu-stack.git
 cd kishu-stack
 python scripts/kishu.py install --harness codex
 ```
@@ -53,7 +53,7 @@ python scripts/kishu.py install --harness claude
 python scripts/kishu.py install --harness cursor
 ```
 
-The Claude command uses its CLI marketplace installer. The Cursor command copies the generated bundle into `~/.cursor/plugins/local/kishu`; reload Cursor and check Customize. Local imports must be allowed by any applicable organization policy. These follow the documented [Claude marketplace flow](https://code.claude.com/docs/en/plugin-marketplaces) and [Cursor local-plugin flow](https://cursor.com/docs/plugins); live loading in those two applications has not been verified in this workspace.
+The Claude command uses its CLI marketplace installer. The Cursor command copies the generated bundle into `~/.cursor/plugins/local/kishu`; reload Cursor and check Customize. Local imports must be allowed by any applicable organization policy. These follow the documented [Claude marketplace flow](https://code.claude.com/docs/en/plugin-marketplaces) and [Cursor local-plugin flow](https://cursor.com/docs/plugins); see [verification](docs/verification.md) for what has been tested on each host.
 
 For a harness that accepts standalone Agent Skills, export the complete skill into its skill directory:
 
@@ -67,11 +67,13 @@ Choose the native plugin or standalone export per harness; installing both expos
 
 ## Use it
 
+Give Kishu the task in ordinary language. It chooses the workflow and reads the relevant instructions itself.
+
 ```text
-/kishu-mode {your request}
+$kishu mode Trace how this request reaches storage and explain where it can fail.
 ```
 
-The spelling exposed by a harness varies:
+This phrasing worked in the [Codex and Claude Code routing trials](docs/verification.md#kishu-0110-routing-checks). Use the native entrypoint below to select the skill explicitly.
 
 | Harness | Native entrypoint |
 | --- | --- |
@@ -83,6 +85,21 @@ The spelling exposed by a harness varies:
 | Other skill-capable harnesses | Their native skill selector; Kishu also recognizes `/kishu-mode` in ordinary text |
 
 Codex does not gain a custom slash command merely from a skill manifest. Use its native selector for explicit activation, or the small always-on rule below.
+
+### Use a specific workflow
+
+All three native plugins expose 60 upstream skills plus Kishu mode and administration. The [catalog](plugin/guides/catalog.md) also lists 22 playbooks and two delegate roles. Keep the same task and arguments when switching hosts.
+
+| Goal | Codex | Claude Code | Cursor |
+| --- | --- | --- | --- |
+| Browse available routes | `$kishu:kishu help` | `/kishu:kishu help` | `/kishu help` |
+| Use the upstream router directly | `$kishu:poteto-mode` | `/kishu:poteto-mode` | `/poteto-mode` |
+| Compare architectures | `$kishu:architect` | `/kishu:architect` | `/architect` |
+| Configure upstream roles | `$kishu:setup-pstack` | `/kishu:setup-pstack` | `/setup-pstack` |
+
+For a specific playbook, give Kishu mode the title and your task, for example `$kishu:kishu-mode Investigation — trace how this request reaches storage`. Playbooks live inside the mode. Use the same titles with the standalone export.
+
+The host guide maps delegation, tools, model choices and paths. Claude Code and Cursor get native agent files. Codex uses equivalent role briefs with its available agent tool. Existing role choices apply before defaults. Native cloud services, timers and cross-vendor review depend on the active host and account. Optional automation sources remain dormant.
 
 ### Setup and updates
 
@@ -101,9 +118,7 @@ Cursor supports the spellings above. Codex exposes the administration skill as `
 
 ## Plan a change across pull requests
 
-Ask Kishu to “plan the dashboard migration across three pull requests.” You get a Markdown checklist showing which PRs can proceed independently, what each one changes, and how to verify it. Kishu runs its bundled checker against the plan and returns the file with the result. Implementation starts when you give the go-ahead.
-
-For this workflow, each PR's plan calls for ten live verification scenarios. An interaction change calls for your review of screenshots and video before merge. Performance checks apply when there is a concrete concern or requirement. Otherwise the plan records why they do not apply. Live verification uses your configured `swarm workers` role. [Multi-PR playbook](overrides/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md)
+Ask Kishu to plan a migration across several pull requests. The [multi-phase playbook](plugin/lib/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) lays out dependencies, unit checks, live scenarios, performance measurements and interaction review. It stops at the plan until you authorize implementation. The older ten-scenario checker is available separately for legacy plans.
 
 ## Configure models
 
@@ -115,9 +130,9 @@ $kishu:kishu-mode configure my models
 
 You can also give a specific request, such as "use my current model for every role" or "keep implementation on my chosen coding model and use a different model for reviews." The workflow discovers supported delegation models and efforts, retains current choices, and asks only for missing preferences. It does not change the model selected for the main chat.
 
-The router reads the highest-priority applicable configuration: a file explicitly referenced in user/project instructions, project `.kishu/models.md`, user `~/.kishu/models.md`, or the existing `~/.cursor/rules/pstack-models.mdc`. Current user instructions override saved preferences. A portable file can hold separate Codex, Cursor, and Claude Code sections. Missing roles inherit the current model; unsupported IDs or cross-family requests are reported rather than invented.
+Kishu checks an explicitly named file first, then project `.kishu/models.md`, user `~/.kishu/models.md`, and finally the host's native model rule. Cursor uses `~/.cursor/rules/pstack-models.mdc` and Claude Code uses `~/.claude/rules/pstack-models.md`. Current user instructions override saved preferences. A portable file can hold separate Codex, Cursor, and Claude Code sections. The workflow selects the role and supplies defaults for missing entries. Kishu reports unsupported choices and missing vendor diversity.
 
-Your model preferences live outside the generated plugin and survive plugin updates. `setup-pstack` remains the internal guide, not a second public command. Installation is a separate operation handled by `scripts/kishu.py install`.
+Your model preferences live outside the generated plugin and survive plugin updates. Use `setup-pstack` for the upstream walkthrough, including optional project verification setup. Installation is a separate operation handled by `scripts/kishu.py install`.
 
 ### Optional always-on mode
 
@@ -152,9 +167,9 @@ These are real Kishu builds for fictional products. Market data is simulated; no
 <details>
 <summary><strong>How Kishu keeps the work grounded</strong></summary>
 
-- **Kishu mode owns the routing.** It selects the workflow and references that help with the task. Ordinary work stays direct; uncertainty earns deeper investigation.
-- **Your preferences shape the work.** A bounded task does not automatically need subagents, architecture exercises, security audits, cleanup passes, or a PR. User instructions, project requirements, and harness policy come first.
-- **Test behavior that could regress.** Add or update meaningful coverage for added or changed logic, reuse existing coverage, and run affected tests and required project checks. If useful testing needs substantial setup, runtime, paid resources, or maintenance, explain its benefit and rough cost with assumptions, then ask. Expensive tests are a decision, not a silent omission.
+- **Kishu mode uses one router.** The bundled pstack router selects the workflow and fallback. Its instructions take precedence over conflicting Kishu guidance. A named skill can run directly with the same host mappings.
+- **The user sets the scope.** Project requirements and host permissions apply to every workflow and worker. A reference to publishing, merging or an external service cannot grant permission.
+- **Regression coverage follows the workflow.** The TDD skill starts with a failing test for a clear, cheap local reproduction. If a new test is impractical, use the nearest useful check and identify the gap.
 - **Show useful proof.** Visual changes call for an inspected screenshot when possible; API changes call for actual requests and responses; logic changes call for executed checks. Research uses sources and writing uses the reviewed artifact. A server-start request needs a checked status/address. Report unavailable verification honestly.
 - **Kishu's design taste engine guides interface work.** Composition, interaction, critique, and polish follow the brief. Refinements preserve the project's existing identity and reuse established design context.
 - **ADHD-aware communication keeps the result in reach.** Lead with the answer or outcome. Use plain language, short connected paragraphs, visible progress, and links to deeper detail. Surface decisions and gaps clearly; explain fully when asked. This is Kishu's default communication style, with no separate mode to activate.
@@ -166,17 +181,17 @@ These are agent instructions, not a runtime guarantee. Project tests and harness
 
 ## What's inside
 
-Kishu brings three open-source foundations together with its own working preferences. The Kishu experience is the combination: proportional workflows, meaningful tests, evidence suited to the work, preserved design context, personal model choices, and clear communication. Those preferences take precedence over conflicting inherited defaults.
+Kishu mode combines the engineering workflows below with host adapters, personal model choices, design guidance and clear communication.
 
 | Kishu capability | Foundation and credit | Kishu's adaptation |
 | --- | --- | --- |
-| Work routing and engineering playbooks | [pstack](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan · MIT | A generalist router, selective workflow loading, delegation when useful, and testing and verification sized to the task. |
+| Work routing and engineering playbooks | [pstack](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan · MIT | Original skills, playbooks, principles and agent briefs with native entrypoints and host mappings. |
 | Design taste engine | [Impeccable](https://github.com/pbakaus/impeccable), by Paul Bakaus · Apache-2.0 | Design judgment within Kishu's workflow, with existing identity respected and live copy editing kept within the host's permissions. |
 | ADHD-aware communication | [i-have-adhd](https://github.com/ayghri/i-have-adhd), by Ayoub G. · MIT | Adapted guidance for result-first answers, visible progress, useful evidence, and less process noise. Its separate startup hooks are not enabled. |
 
 Original licenses, notices, and upstream links remain in the bundle. See [third-party notices](THIRD_PARTY_NOTICES.md) and [pinned source revisions](upstreams.lock.json) for provenance. Credit does not imply endorsement by the upstream authors.
 
-[Kishu v0.1.8](docs/releases/v0.1.8.md) bundles **pstack 0.15.51**, **Impeccable 4.13.16** (engine **0.1.51**) and **i-have-adhd 0.5.0**.
+The [0.1.10 checkout](docs/verification.md#kishu-0110-routing-checks) bundles **pstack 0.15.51**, **Impeccable 4.13.16** (engine **0.1.51**) and **i-have-adhd 0.5.0**.
 
 [Publication and license notes](docs/licensing.md) cover the code, fonts and generated showcase artwork.
 
@@ -204,7 +219,7 @@ Maintenance checks need Python, Git and Node.js. `sync` fetches the exact revisi
 
 ```text
 src/                    Entrypoints, guides, updater, adapters and patches
-overrides/              Kishu versions of selected upstream files
+overrides/              Communication policy and reviewed tool fixes
 scripts/kishu.py        Build, update, install, activate and package
 tests/                  Regression tests and behavioral evaluation briefs
 plugin/                 Generated, self-contained distributable

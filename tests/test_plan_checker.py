@@ -7,7 +7,7 @@ import unittest
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-CHECKER = PROJECT / "plugin/lib/pstack/skills/kishu-mode/scripts/check-plan.mjs"
+CHECKER = PROJECT / "plugin/lib/pstack/skills/poteto-mode/scripts/check-plan.mjs"
 RULE = "Tests alone are not sufficient verification. A PR is verified only when its unit and live boxes and any applicable perf boxes are all checked."
 
 

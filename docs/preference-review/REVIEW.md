@@ -12,19 +12,19 @@ This plan is generated; keep your notes in the page or FEEDBACK.md so rebuilding
 
 When should measurement help a decision, and when does it become unnecessary work?
 
-### Ten live lanes remain; performance checks depend on the change
+### The planner and the optional Kishu checker use different criteria
 
-**Type:** Enforced when invoked
+**Type:** Selected workflow
 
-**What it means:** The selected multi-phase planner requires unit verification, exactly ten numbered live lanes, and review of interaction changes. Its performance block accepts Not applicable. with a specific reason and no boxes. Applicable performance verification retains its named boxes and uses a credible concern, existing requirement, or actual platform constraint.
+**What it means:** The pstack planner requires unit, live and performance checks for each PR. It specifies a concrete live scenario, a measured trunk baseline and a failure threshold. Interaction changes require operator review.
 
-**Effect on your work:** The executable checker enforces the explained performance exemption as well as the remaining live and review gates. A plan can still be rejected for missing mandatory lanes or review evidence. This workflow does not apply automatically to every chat, and it does not impose universal numeric performance caps.
+**Effect on your work:** The separate legacy checker still expects ten live lanes and accepts an explained performance exemption. Running it is optional. It cannot certify compliance with the current playbook.
 
-**Consider:** Review whether ten live lanes suit the long-running work you select. Keep performance verification tied to the actual change, explain non-applicability, and derive numeric criteria from a relevant requirement, constraint, or agreed target.
+**Consider:** Use the upstream planner for new work. Reserve the old checker for plans that deliberately follow its format.
 
-[Read exact instructions and leave feedback](index.html#R-821e05f4a903). Topic ID: `plan-gates`.
+[Read exact instructions and leave feedback](index.html#R-51599ab881fe). Topic ID: `plan-gates`.
 
-Evidence: [R-821e05f4a903](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/multi-phase-plan.md#L13), [R-c4cdfd6336ba](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/check-plan.mjs#L156), [R-64d7a723e506](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/check-plan.mjs#L5), [R-bc460826d2ac](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/check-plan.mjs#L169).
+Evidence: [R-51599ab881fe](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md#L8), [R-c4cdfd6336ba](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/check-plan.mjs#L156), [R-64d7a723e506](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/check-plan.mjs#L5), [R-bc460826d2ac](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/check-plan.mjs#L169).
 
 ### The benchmark checklist checks measurement quality
 
@@ -66,7 +66,7 @@ Evidence: [R-9fb26f841a57](https://github.com/SPDUK/kishu-stack/blob/main/plugin
 
 [Read exact instructions and leave feedback](index.html#R-2700c826767c). Topic ID: `perf-target`.
 
-Evidence: [R-2700c826767c](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/perf-issue.md#L16), [R-f7956338c381](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/perf-issue.md#L6).
+Evidence: [R-2700c826767c](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/perf-issue.md#L16), [R-f7956338c381](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/perf-issue.md#L6).
 
 ### Optimization loops can require a minimum number of attempts
 
@@ -80,7 +80,7 @@ Evidence: [R-2700c826767c](https://github.com/SPDUK/kishu-stack/blob/main/plugin
 
 [Read exact instructions and leave feedback](index.html#R-ff9cf9be8767). Topic ID: `hillclimb-floor`.
 
-Evidence: [R-ff9cf9be8767](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/hillclimb.md#L7), [R-3227377b1daf](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/hillclimb.md#L18).
+Evidence: [R-ff9cf9be8767](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/hillclimb.md#L7), [R-3227377b1daf](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/hillclimb.md#L18).
 
 ### Statechart has actual exploration and drawing limits
 
@@ -126,21 +126,21 @@ Evidence: [R-b8cad0705205](https://github.com/SPDUK/kishu-stack/blob/main/plugin
 
 [Read exact instructions and leave feedback](index.html#R-efea760b54ab). Topic ID: `capability-vs-polish`.
 
-Evidence: [R-efea760b54ab](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-experience-first/SKILL.md#L12), [R-2e0d8488101c](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-subtract-before-you-add/SKILL.md#L13), [R-5e5638edf544](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/SKILL.md#L19).
+Evidence: [R-efea760b54ab](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-experience-first/SKILL.md#L12), [R-2e0d8488101c](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-subtract-before-you-add/SKILL.md#L13), [R-0b20e265460a](https://github.com/SPDUK/kishu-stack/blob/main/src/guides/hosts.md#L5).
 
 ### Autonomy must preserve the user's gates and scope
 
-**Type:** Kishu override
+**Type:** Host mapping
 
-**What it means:** Kishu restricts side discoveries to necessary authorized work and preserves the expensive-test decision gate. Its router removes automatic security audits, comment deletion, PRs, and unrelated skill repair.
+**What it means:** Autonomous runs include related fixes and a checkable exit condition. User scope, project rules and permissions still govern every step.
 
 **Effect on your work:** The inherited Never Block on the Human principle is subordinate to these exceptions and host permissions. A reversible action alone is not unlimited authority.
 
 **Consider:** Likely keep. Review the exact cases where you want a decision versus an autonomous assumption.
 
-[Read exact instructions and leave feedback](index.html#R-e2ec9c2b24e1). Topic ID: `scope-and-gates`.
+[Read exact instructions and leave feedback](index.html#R-f0db09be5c6e). Topic ID: `scope-and-gates`.
 
-Evidence: [R-e2ec9c2b24e1](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/playbooks/autonomous-run.md#L9), [R-b95057a0b051](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-never-block-on-the-human/SKILL.md#L11).
+Evidence: [R-f0db09be5c6e](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/playbooks/autonomous-run.md#L9), [R-b95057a0b051](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-never-block-on-the-human/SKILL.md#L11).
 
 ## 3. Code design & maintainability
 
@@ -148,17 +148,17 @@ Useful engineering instincts, with a few strong opinions worth making explicit.
 
 ### Selecting Architect still means at least two designs
 
-**Type:** Optional workflow
+**Type:** Inherited preference
 
-**What it means:** Kishu removed the rule that crossing a function boundary automatically activates Architect. Inside Architect, two structurally distinct candidates are still required.
+**What it means:** Poteto mode routes work across a function boundary to Architect. It asks for two different shapes and a decision based on ownership and caller complexity.
 
 **Effect on your work:** Architect can sketch both designs directly. A large or contested design uses Arena for the comparison.
 
 **Consider:** Decide whether two candidates should be mandatory only when competing approaches are genuinely unresolved or when the user asks for comparison.
 
-[Read exact instructions and leave feedback](index.html#R-3a56ce90a7ca). Topic ID: `architecture-minimum`.
+[Read exact instructions and leave feedback](index.html#R-80a0832d8c34). Topic ID: `architecture-minimum`.
 
-Evidence: [R-3a56ce90a7ca](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/architect/SKILL.md#L9), [R-2552d7d56acd](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/SKILL.md#L15), [R-324ca3cdc3f9](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-exhaust-the-design-space/SKILL.md#L1).
+Evidence: [R-80a0832d8c34](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/architect/SKILL.md#L9), [R-2da54dbf11ec](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/SKILL.md#L22), [R-324ca3cdc3f9](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-exhaust-the-design-space/SKILL.md#L1).
 
 ### Smallest change and first-principles redesign can pull apart
 
@@ -202,51 +202,51 @@ Evidence: [R-3f577192e2c5](https://github.com/SPDUK/kishu-stack/blob/main/plugin
 
 Evidence: [R-3ecc6cae3e36](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/typescript-best-practices/SKILL.md#L27), [R-8ad9fffd76d4](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/typescript-best-practices/SKILL.md#L20), [R-1a91dfe8912e](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/typescript-best-practices/SKILL.md#L28), [R-0cfc608599e5](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/typescript-best-practices/SKILL.md#L29).
 
-### The optional comment reviewer has a strong deletion bias
+### The review workflow favors removing comments
 
-**Type:** Optional workflow
+**Type:** Inherited preference
 
 **What it means:** Comment Sicko keeps only specific exceptions, deletes uncertain comments, and flags internal surprises for code redesign.
 
-**Effect on your work:** Kishu stopped running it before every review. If selected, it can still turn a comment cleanup into pressure for a refactor. Legal headers and public API contracts are explicit exceptions.
+**Effect on your work:** Poteto mode calls no-comments before review. Its specialist flags workarounds and treats legal headers and public API contracts as exceptions.
 
-**Consider:** Consider retaining useful non-obvious rationale and requiring concrete value before restructuring code. Or keep this specialist explicitly opt-in with its current personality.
+**Consider:** Check how the workflow handles rationale and project-specific documentation requirements.
 
 [Read exact instructions and leave feedback](index.html#R-115b47fa6a00). Topic ID: `comment-removal`.
 
-Evidence: [R-115b47fa6a00](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/agents/comment-sicko.md#L22), [R-4d73ca170b9d](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/no-comments/SKILL.md#L20), [R-5e5638edf544](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/SKILL.md#L19).
+Evidence: [R-115b47fa6a00](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/agents/comment-sicko.md#L22), [R-4d73ca170b9d](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/no-comments/SKILL.md#L20), [R-be4f4c1b192d](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/SKILL.md#L24).
 
 ## 4. Tests & visible proof
 
 Keep quality high while matching verification to the behavior and its risk.
 
-### Kishu already replaces automatic expensive-test skipping
+### Regression tests depend on a practical test path
 
-**Type:** Kishu override
+**Type:** Inherited preference
 
-**What it means:** Test logic that could regress, reuse sufficient coverage, run affected checks, and ask when useful coverage has substantial setup, runtime, service, or maintenance cost.
+**What it means:** TDD calls for a failing regression test when requested or when a bug has a clear, cheap local test path.
 
-**Effect on your work:** A declined or unavailable test remains a visible coverage gap. This policy intentionally replaces the upstream cheap-test-only bias.
+**Effect on your work:** When writing a test would require substantial unrelated setup, the workflow uses the closest useful verification and describes the gap.
 
-**Consider:** Likely keep. Review the meaning of substantial cost and what an estimate should include, without adding a fixed budget that silently makes the decision for you.
+**Consider:** Check the project test requirements first and confirm that the fallback exercises the original failure.
 
-[Read exact instructions and leave feedback](index.html#R-d5df73cfda40). Topic ID: `kishu-tests`.
+[Read exact instructions and leave feedback](index.html#R-746f366c8c0e). Topic ID: `kishu-tests`.
 
-Evidence: [R-d5df73cfda40](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L14), [R-21a51dcf0c4d](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L16), [R-117fe2c9fe11](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/tdd/SKILL.md#L1), [R-e7bd6aa230a6](https://github.com/cursor/plugins/blob/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/tdd/SKILL.md#L26).
+Evidence: [R-746f366c8c0e](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L9), [R-91e96282f363](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L11), [R-902158df0aa7](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L1), [R-8f7ba5fe51b3](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/tdd/SKILL.md#L26).
 
-### Evidence should match the claim and can be reused
+### Verify the real artifact
 
-**Type:** Kishu override
+**Type:** Inherited preference
 
-**What it means:** Visual changes get inspected rendered evidence where possible; APIs get actual calls and responses; logic gets executed checks. Evidence is rerun when invalidated, not merely on the next message.
+**What it means:** Inspect the actual value, exercise the feature or read the diff. Script the check when possible.
 
-**Effect on your work:** This adds useful proof without making every task produce screenshots, videos, benchmarks, and a report. It does not substitute a screenshot for meaningful tests.
+**Effect on your work:** A build alone cannot establish that the feature behaves correctly.
 
-**Consider:** Likely keep. Review any workflow that separately reimposes a larger evidence package regardless of the change.
+**Consider:** State exactly what was exercised and what remains unverified.
 
-[Read exact instructions and leave feedback](index.html#R-a2a8fb0e139a). Topic ID: `kishu-proof`.
+[Read exact instructions and leave feedback](index.html#R-160adb67219b). Topic ID: `kishu-proof`.
 
-Evidence: [R-a2a8fb0e139a](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md#L10), [R-38c01ae5aebf](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md#L12).
+Evidence: [R-160adb67219b](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md#L9), [R-0a91102539e7](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/principle-prove-it-works/SKILL.md#L11).
 
 ### Migration and verification principles need compatible boundaries
 
@@ -268,17 +268,17 @@ These influence how the work is carried out, not what your software is allowed t
 
 ### Configured model roles do not change the main chat model
 
-**Type:** Kishu override
+**Type:** Host mapping
 
 **What it means:** Kishu resolves user/project configuration, checks available models, passes effort separately in Codex, and inherits the parent where appropriate.
 
-**Effect on your work:** Upstream leaf skills still mention their bundled model defaults and cross-family panels. Kishu's router and adapters govern them; an unavailable family must be disclosed, not invented.
+**Effect on your work:** pstack selects the delegate role and applies its effort rules. Kishu maps the selected role to a supported host model and reports unavailable model families.
 
 **Consider:** Keep capability-aware selection. Review any per-role cost policy separately from the software's performance. Your private local model file is not copied into this shareable catalog.
 
-[Read exact instructions and leave feedback](index.html#R-59cc76650833). Topic ID: `models-and-delegation`.
+[Read exact instructions and leave feedback](index.html#R-823b70f785a5). Topic ID: `models-and-delegation`.
 
-Evidence: [R-59cc76650833](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/SKILL.md#L46), [R-2b7f04b637de](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/codex.md#L7), [R-92c62dc18c9a](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/arena/SKILL.md#L28).
+Evidence: [R-823b70f785a5](https://github.com/SPDUK/kishu-stack/blob/main/src/guides/hosts.md#L9), [R-28b6582b1ee9](https://github.com/SPDUK/kishu-stack/blob/main/src/adapters/codex.md#L7), [R-92c62dc18c9a](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/arena/SKILL.md#L28).
 
 ### Phase and turn budgets should organize work, not shrink the goal
 
@@ -310,7 +310,7 @@ PR monitoring and issue automation have operational defaults of their own.
 
 [Read exact instructions and leave feedback](index.html#R-7e63f8b054a3). Topic ID: `watcher-limits`.
 
-Evidence: [R-7e63f8b054a3](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/kishu-mode/scripts/watch-pr/cli.ts#L1).
+Evidence: [R-7e63f8b054a3](https://github.com/SPDUK/kishu-stack/blob/main/plugin/lib/pstack/skills/poteto-mode/scripts/watch-pr/cli.ts#L1).
 
 ### Benny's time budgets belong to a separate optional automation
 
@@ -340,4 +340,4 @@ Use the [source inventory](INVENTORY.md) to pick a topic, or search **All instru
 4. Check representative behavior: a small edit, a logic change needing tests, an expensive-test decision, a performance request, and an explicitly rigorous long-running task.
 5. Show the resulting diff and proof before reporting the revision complete. Publish or install it only under the applicable authorization.
 
-Snapshot: Kishu 0.1.8; source-content SHA-256 49388c68953d5a691a7d6b090dfd0e1f398e2576bbb657561016130948cef2b8; pstack 21fd23b108e61ccfbc99f48a07a3168dbec8e052. Kishu links open current main; exact captured text and hashes are retained in the review. Impeccable and the ADHD communication policy are outside this review.
+Snapshot: Kishu 0.1.10; source-content SHA-256 9a106d5d7e90fea4dd9a47d0697d0da15f93b2bb81dd8e215b848e8584a6a600; pstack 21fd23b108e61ccfbc99f48a07a3168dbec8e052. Kishu links open current main; exact captured text and hashes are retained in the review. Impeccable and the ADHD communication policy are outside this review.

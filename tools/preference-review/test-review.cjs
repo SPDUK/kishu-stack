@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const core = require("./review-core.js");
 const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, "../../docs/preference-review/catalog.json"), "utf8"));
-const rule = catalog.rules.find(item => item.text.includes("**Verification.** Tests alone"));
+const rule = catalog.rules.find(item => item.text.includes("Tests alone are not sufficient verification"));
 const note = { decision: "Only on request", feedback: "Keep useful checks, avoid ten lanes by default.", proposed: "Choose lanes for the actual change.", updated: "2026-11-03T00:00:00Z" };
 
 test("feedback survives export/import with exact instruction and source provenance", () => {
@@ -65,7 +65,7 @@ test("unresolved imports remain available in the next backup and readable export
 
 test("search and filters distinguish effective instructions, originals, and feedback", () => {
   const source = core.indexCatalog(catalog).sources.get(rule.source);
-  const filters = { query: "ten lanes", edition: "all", group: "", source: "", status: "", finding: false };
+  const filters = { query: "trunk baseline", edition: "all", group: "", source: "", status: "", finding: false };
   assert.equal(core.matches(rule, source, filters, {}, new Set()), true);
   assert.equal(core.matches(rule, source, { ...filters, edition: "reference" }, {}, new Set()), false);
   assert.equal(core.matches(rule, source, { ...filters, status: "noted" }, {}, new Set()), false);
